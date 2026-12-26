@@ -1,0 +1,102 @@
+.chiku-display { font-family: 'Orbitron', sans-serif; }
+.chiku-layer { position: fixed; inset: 0; }
+.chiku-backdrop {
+  z-index: 55;
+  overflow: hidden;
+  background: #080808;
+  opacity: calc(1 - var(--reveal, 0));
+}
+/* amber light behind CHIKU; follows him, and floods outward on the reveal */
+.chiku-light {
+  position: absolute;
+  left: var(--cx, 50%);
+  top: var(--cy, 55%);
+  width: 130vmax;
+  height: 130vmax;
+  margin: -65vmax 0 0 -65vmax;
+  background: radial-gradient(closest-side, rgba(255, 122, 0, 0.34), rgba(255, 122, 0, 0.12) 32%, rgba(255, 179, 71, 0.04) 55%, transparent 75%);
+  opacity: var(--light, 0);
+  transform: scale(calc(0.7 + var(--light, 0) * 0.3 + var(--reveal, 0) * 1.6));
+}
+.chiku-floor {
+  position: absolute;
+  inset: 62% 0 0;
+  background: linear-gradient(transparent, #111 45%, #080808);
+  opacity: calc(var(--light, 0) * 0.55);
+  mask-image: radial-gradient(60% 100% at var(--cx, 50%) 0, #000, transparent);
+  -webkit-mask-image: radial-gradient(60% 100% at var(--cx, 50%) 0, #000, transparent);
+}
+.chiku-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.72)); }
+.chiku-dust {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #ffb347;
+  opacity: 0;
+  animation: chiku-dust 9s linear infinite;
+}
+@keyframes chiku-dust {
+  0% { transform: translate(0, 0); opacity: 0; }
+  25% { opacity: 0.5; }
+  75% { opacity: 0.35; }
+  100% { transform: translate(40px, -160px); opacity: 0; }
+}
+
+.chiku-ui { z-index: 65; color: #fff; opacity: calc(1 - var(--reveal, 0) * 2.2); }
+.chiku-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 179, 71, 0.35);
+  background: rgba(8, 8, 8, 0.72);
+  font-size: 14px;
+  color: #fff;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.chiku-button:hover { border-color: #ff7a00; background: rgba(255, 122, 0, 0.14); }
+.chiku-button:focus-visible { outline: 2px solid #ffb347; outline-offset: 3px; }
+
+.chiku-title { position: absolute; left: 7vw; top: 50%; transform: translateY(-58%); }
+.chiku-title p { opacity: 0; transform: translateY(16px); transition: opacity 0.22s, transform 0.22s; }
+.chiku-title[data-show='true'] p { opacity: 1; transform: none; transition: opacity 0.5s, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+.chiku-title[data-show='true'] .chiku-name { transition-delay: 0.06s; }
+.chiku-title[data-show='true'] .chiku-tag { transition-delay: 0.18s; }
+.chiku-title[data-show='true'] .chiku-line { transition-delay: 0.32s; }
+.chiku-hindi { font-size: clamp(20px, 2.2vw, 32px); font-weight: 600; color: #ffb347; line-height: 1.5; }
+.chiku-name { font-size: clamp(64px, 10.5vw, 176px); font-weight: 900; line-height: 1; color: #ff7a00; letter-spacing: -0.02em; }
+.chiku-name span { color: #fff; }
+.chiku-tag { font-size: clamp(18px, 2.2vw, 34px); font-weight: 600; margin-top: 0.5em; }
+.chiku-line { font-size: clamp(13px, 1.1vw, 17px); color: #b8b8b8; margin-top: 0.8em; }
+
+/* dialogue: words rise in one after another, then the line lifts away */
+.chiku-say {
+  font-size: clamp(27px, 3.4vw, 50px);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px #000, 0 0 5px #000;
+  transition: opacity 0.2s ease-in, transform 0.2s ease-in;
+}
+.chiku-say[data-leaving='true'] { opacity: 0; transform: translateY(-12px); }
+.chiku-say span { display: inline-block; white-space: pre; opacity: 0; animation: chiku-rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+@keyframes chiku-rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: none; } }
+.chiku-wait { opacity: 0; animation: chiku-rise 0.5s 0.9s forwards; } /* only if loading is slow enough to notice */
+
+@media (max-width: 767px), (max-aspect-ratio: 1/1) {
+  .chiku-title { left: 0; right: 0; top: 11vh; transform: none; text-align: center; }
+  .chiku-name { font-size: clamp(56px, 19vw, 130px); }
+  .chiku-line { font-size: 13px; }
+}
+
+/* the robot's own canvas, borrowed for the entrance */
+.companion-stage { position: fixed !important; inset: 0 !important; width: 100% !important; height: 100% !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .chiku-dust { display: none; }
+  .chiku-title p, .chiku-say, .chiku-say[data-leaving='true'] { transform: none; }
+  @keyframes chiku-rise { from { opacity: 0; } to { opacity: 1; } }
+}
