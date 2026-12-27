@@ -59,18 +59,6 @@ export default function Hero({ onBook }) {
         }}
       />
 
-      {/* Profile photo — top right */}
-      <motion.img
-        src="/public%60/IMG_2954.jpeg"
-        alt="Abhishek Dubey"
-        onError={(e) => { e.currentTarget.style.display = 'none'; }}
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.5, duration: 0.8 }}
-        className="absolute right-6 top-24 md:right-16 md:top-28 w-32 h-32 md:w-48 md:h-48 rounded-full object-cover z-10"
-        style={{ border: '3px solid rgba(0,245,255,0.5)', boxShadow: '0 0 60px rgba(0,245,255,0.3)' }}
-      />
-
       <div className="relative z-10 max-w-3xl px-6 sm:px-8 md:px-12 w-full ">
         {/* Status badge */}
         <motion.div
