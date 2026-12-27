@@ -1,9 +1,9 @@
 // Everything you are likely to tweak lives here.
 export const companionConfig = {
   name: 'CHIKU',
-  opening: "Hey! I'm CHIKU, your AI sidekick. Abhishek built me, but I run this place. What do you want to see?",
+  opening: "Hey! I'm CHIKU, your AI sidechick. Abhishek built me, but I run this place. What do you want to see?",
   afterIntro: "I'll be right here. Poke me when you want the inside story.",
-  apiUrl: '/api', // serves /chat and /booking
+apiUrl: import.meta.env.VITE_API_URL || '/api',
   zIndex: 45, // above the page, below the mobile menu button (50) and loader (9999)
   size: { desktop: { width: 176, height: 220 }, mobile: { width: 108, height: 135 } },
   position: { right: 14, bottom: 4 },
