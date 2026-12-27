@@ -49,16 +49,19 @@ export class MusicController extends EventTarget {
   // The browser's own loop has no gap; 'ended' covers the other cases.
   applyLoop() { if (this.audio) this.audio.loop = this.state.loop === 'one' || (this.state.loop === 'all' && this.playlist.length === 1); }
 
-  async play(index = this.state.index) {
-    if (!this.playlist.length) return;
+  // silent: autoplay attempts that the browser blocks fail quietly (no error shown), returns false.
+  async play(index = this.state.index, { silent = false } = {}) {
+    if (!this.playlist.length) return false;
     this.setup();
     const src = this.playlist[index].src, changed = this.audio.getAttribute('src') !== src || this.state.status === 'error';
     this.wanted = true; this.applyLoop();
     if (changed) { this.audio.src = src; this.set({ index }); this.emit('TRACK_CHANGE', { track: this.track, index }); }
     this.set({ status: 'loading', error: null });
-    try { await this.context?.resume(); await this.audio.play(); } catch (e) {
-      if (e.name === 'AbortError') return; // replaced by a newer request
+    try { await this.context?.resume(); await this.audio.play(); return true; } catch (e) {
+      if (e.name === 'AbortError') return false; // replaced by a newer request
+      if (silent && e.name === 'NotAllowedError') { this.wanted = false; this.set({ status: 'idle', error: null }); return false; }
       this.fail(e.name === 'NotAllowedError' ? 'The browser blocked playback. Press play again.' : "This track couldn't be played.");
+      return false;
     }
   }
 
