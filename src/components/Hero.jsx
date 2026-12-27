@@ -63,10 +63,11 @@ export default function Hero({ onBook }) {
       <motion.img
         src="/profile.jpg"
         alt="Abhishek Dubey"
+        onError={(e) => { e.currentTarget.style.display = 'none'; }}
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.5, duration: 0.8 }}
-        className="absolute right-6 top-6 md:right-12 md:top-10 w-28 h-28 md:w-40 md:h-40 rounded-full object-cover z-20"
+        className="absolute right-6 top-24 md:right-16 md:top-28 w-32 h-32 md:w-48 md:h-48 rounded-full object-cover z-10"
         style={{ border: '3px solid rgba(0,245,255,0.5)', boxShadow: '0 0 60px rgba(0,245,255,0.3)' }}
       />
 
