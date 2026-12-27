@@ -215,7 +215,7 @@ export default function Hero({ onBook }) {
         >
           {[
             { href: 'https://github.com/Abhishek102501', icon: Github, label: 'GitHub' },
-            { href: 'https://linkedin.com/in/abhishek-dubey', icon: Linkedin, label: 'LinkedIn' },
+            { href: 'https://linkedin.com/in/abhishek-dubey-jd', icon: Linkedin, label: 'LinkedIn' },
             { href: 'https://leetcode.com/u/AbhishekDubey2003/', icon: Code2, label: 'LeetCode' },
             { href: 'https://www.instagram.com/abhishek.dubey09/', icon: Instagram, label: 'Instagram' },
             { href: 'mailto:abhi.shek.897984@gmail.com', icon: Mail, label: 'Email' },

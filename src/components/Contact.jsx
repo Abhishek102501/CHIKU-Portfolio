@@ -13,8 +13,8 @@ const links = [
   },
   {
     label: 'LinkedIn',
-    value: 'https://linkedin.com/in/abhishek-dubey',
-    href: 'https://linkedin.com/in/abhishek-dubey',
+    value: 'https://linkedin.com/in/abhishek-dubey-jd',
+    href: 'https://linkedin.com/in/abhishek-dubey-jd',
     icon: Linkedin,
     color: '#0A66C2',
   },
@@ -44,7 +44,7 @@ const links = [
 export default function Contact() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
-  const [form, setForm] = useState({ name: '', email: '', message: '' });
+  const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' });
   const [sent, setSent] = useState(false);
 
 const [sendError, setSendError] = useState('');
@@ -58,15 +58,18 @@ const handleSubmit = async (e) => {
       import.meta.env.VITE_EMAILJS_SERVICE_ID,
       import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
       {
+        from_name: form.name,
+        reply_to: form.email,
         user_name: form.name,
         user_email: form.email,
+        subject: form.subject,
         message: form.message,
       },
       import.meta.env.VITE_EMAILJS_PUBLIC_KEY
     );
 
     setSent(true);
-    setForm({ name: '', email: '', message: '' });
+    setForm({ name: '', email: '', subject: '', message: '' });
   } catch (error) {
     setSendError(
       "Message couldn't be sent right now — please email me directly instead."
@@ -209,7 +212,7 @@ const handleSubmit = async (e) => {
                   type="text"
                   id="contact-name"
                   aria-label="Your Name"
-                  placeholder="Your Name"
+                  placeholder="Your Name" autoComplete="name"
                   required
                   value={form.name}
                   onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
@@ -230,7 +233,7 @@ const handleSubmit = async (e) => {
                   type="email"
                   id="contact-email"
                   aria-label="Your Email"
-                  placeholder="your@gmail.com"
+                  placeholder="you@company.com" autoComplete="email"
                   required
                   value={form.email}
                   onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
@@ -239,6 +242,24 @@ const handleSubmit = async (e) => {
                     background: 'rgba(255,255,255,0.04)',
                     border: '1px solid rgba(255,255,255,0.08)',
                   }}
+                  onFocus={e => e.target.style.borderColor = 'rgba(0,245,255,0.4)'}
+                  onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.08)'}
+                />
+              </div>
+
+              {/* Subject */}
+              <div className="relative">
+                <MessageSquare size={14} className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-600" />
+                <input
+                  type="text"
+                  id="contact-subject"
+                  aria-label="Subject"
+                  placeholder="Subject — role / opportunity"
+                  required
+                  value={form.subject}
+                  onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}
+                  className="w-full pl-10 pr-4 py-3 rounded-lg text-sm font-mono text-slate-300 placeholder-slate-600 outline-none transition-all"
+                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)' }}
                   onFocus={e => e.target.style.borderColor = 'rgba(0,245,255,0.4)'}
                   onBlur={e => e.target.style.borderColor = 'rgba(255,255,255,0.08)'}
                 />
