@@ -61,7 +61,7 @@ export default function Hero({ onBook }) {
 
       {/* Profile photo — top right */}
       <motion.img
-        src="/profile.jpg"
+        src="/public%60/IMG_2954.jpeg"
         alt="Abhishek Dubey"
         onError={(e) => { e.currentTarget.style.display = 'none'; }}
         initial={{ opacity: 0, scale: 0.9 }}
