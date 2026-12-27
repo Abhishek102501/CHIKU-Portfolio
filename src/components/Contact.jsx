@@ -158,7 +158,7 @@ const handleSubmit = async (e) => {
                 <div>
                   <p className="text-emerald-400 font-mono text-sm font-semibold">Available for Opportunities</p>
                   <p className="text-slate-500 text-xs font-mono mt-0.5">
-                    Actively looking for SDE roles & internships
+                    Actively looking for SDE roles & internships · can join within 15 days · open to Remote, Delhi NCR, Bengaluru, Hyderabad, Pune
                   </p>
                 </div>
               </div>

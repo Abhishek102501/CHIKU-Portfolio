@@ -6,12 +6,12 @@ const education = [
   {
     degree: 'Master of Computer Applications (MCA)',
     org: 'KIET Group of Institutions, Ghaziabad',
-    period: 'October 2025 — May 2027',
+    period: 'October 2025 — May 2027 · SGPA 8.56/10',
   },
   {
     degree: 'Bachelor of Computer Applications (BCA)',
     org: 'Anand Engineering College, Agra',
-    period: 'September 2022 — May 2025',
+    period: 'September 2022 — May 2025 · CGPA 7.0/10',
   },
 ];
 
@@ -109,7 +109,7 @@ export default function Education() {
               </div>
             </div>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Covers cloud concepts, core AWS services, security, architecture, pricing and support.
+              Covers cloud concepts, core AWS services, security, architecture, pricing and support. Also certified: Automation Anywhere Certified Essentials Automation Professional; Infosys Springboard API Testing and Selenium WebDriver.
             </p>
           </motion.div>
         </div>

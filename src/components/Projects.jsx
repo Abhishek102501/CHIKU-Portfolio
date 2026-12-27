@@ -120,6 +120,24 @@ const otherProjects = [
     github: 'https://github.com/Abhishek102501/orbit.ai',
     demo: 'https://orbit-ai-git-main-abhishek102501s-projects.vercel.app/',
   },
+  {
+    title: 'CampusBridge',
+    icon: Sparkle,
+    color: '#00f5ff',
+    description:
+      'University-admin automation platform combining multi-agent workflows, RAG over institutional documents and RPA to handle student service requests end to end.',
+    tech: ['Python', 'FastAPI', 'RAG', 'Multi-Agent', 'RPA'],
+    github: 'https://github.com/Abhishek102501/CampusBridge',
+  },
+  {
+    title: 'Vantora CRM',
+    icon: Shirt,
+    color: '#FFA116',
+    description:
+      'Java CRM backend for managing customers, leads and sales pipelines with clean layered architecture and REST APIs.',
+    tech: ['Java', 'Spring Boot', 'REST APIs', 'MySQL'],
+    github: 'https://github.com/Abhishek102501/Vantora-CRM',
+  },
 ];
 
 function LinkRow({ github, demo, demoLabel = 'Live Demo', color }) {
