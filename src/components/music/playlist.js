@@ -2,7 +2,7 @@
 // bpm keeps the robot exactly on tempo (leave it out and it listens for the beat instead).
 // color is the "r,g,b" of the background grid while the track plays.
 export const playlist = [
-  { title: 'Redline', artist: 'Original loop made for this site', src: '/music/redline.mp3', bpm: 140, color: '255,45,66' },
+  { title: 'Drift Phonk', artist: 'Sub_Clair (Pixabay)', src: '/music/drift-phonk.mp3', color: '168,85,247' },
 ];
 
 export const INITIAL_VOLUME = 0.35; // 0 to 1
