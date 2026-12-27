@@ -1,14 +1,14 @@
 // CHIKU's silent entrance script. Text only: he says it with body language. Times are seconds on the
 // intro clock. `animation` is a state in companion/robot/states.js.
 export const chikuDialogue = [
-  { id: 'hello', start: 1, end: 2.5, text: "Hey! I'm CHIKU.", animation: 'greeting' },
-  { id: 'identity', start: 2.5, end: 4, text: 'Your AI sidekick.', animation: 'confident', brand: true }, // brand: show the large title
-  { id: 'explore', start: 4, end: 5.5, text: 'Ready to explore?', animation: 'curious' },
-  { id: 'finish', start: 5.5, end: 6.5, text: "Let's go.", animation: 'welcoming' },
+  { id: 'hello', start: 0.3, end: 1.2, text: "Hey! I'm CHIKU.", animation: 'greeting' },
+  { id: 'identity', start: 1.2, end: 2.1, text: 'Your AI sidekick.', animation: 'confident', brand: true }, // brand: show the large title
+  { id: 'explore', start: 2.1, end: 2.9, text: 'Ready to explore?', animation: 'curious' },
+  { id: 'finish', start: 2.9, end: 3.4, text: "Let's go.", animation: 'welcoming' },
 ];
 
-export const REVEAL_AT = 6.3; // the portfolio starts to appear
-export const REVEAL_LENGTH = 1.7;
+export const REVEAL_AT = 2.9; // the portfolio starts to appear
+export const REVEAL_LENGTH = 1.0;
 
 export const SUBTITLE = 'YOUR AI SIDEKICK';
 export const TAGLINE = 'BUILT TO THINK. DESIGNED TO INTERACT.';

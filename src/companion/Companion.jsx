@@ -212,8 +212,8 @@ export default function Companion({ activeSection, musicController, dancing = tr
         <AnimatePresence>
           {bubble && !open && !busy && !menu && (
             <motion.div key={bubble} initial={{ opacity: 0, y: 8, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.25 }}
-              className="absolute flex items-start pointer-events-auto rounded-2xl w-[min(250px,70vw)]"
-              style={{ bottom: '94%', [onLeft ? 'left' : 'right']: 4, background: 'rgba(4,11,18,.96)', border: '1px solid rgba(0,245,255,.3)', boxShadow: '0 10px 30px rgba(0,0,0,.5)' }}>
+              className="absolute flex items-start pointer-events-auto rounded-2xl w-[min(220px,62vw)]"
+              style={{ bottom: '102%', [onLeft ? 'left' : 'right']: 0, background: 'rgba(4,11,18,.96)', border: '1px solid rgba(0,245,255,.3)', boxShadow: '0 10px 30px rgba(0,0,0,.5)' }}>
               <button type="button" onClick={openChat} className="flex-1 text-left pl-3.5 py-2.5 text-[13px] leading-snug text-slate-100">{bubble}</button>
               <button type="button" onClick={() => setBubble(null)} aria-label="Dismiss" className="w-9 h-9 grid place-items-center text-slate-400 hover:text-white shrink-0"><X size={14} /></button>
             </motion.div>
