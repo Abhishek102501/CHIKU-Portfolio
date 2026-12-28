@@ -181,9 +181,6 @@ export default function Hero({ onBook }) {
 
           <motion.a
             href="/AbhishekResume.pdf"
-            download="AbhishekDubey_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.97 }}
             className="flex items-center gap-2 px-6 py-3 rounded-lg text-slate-300 text-xs font-mono tracking-widest hover:text-white transition-colors"
