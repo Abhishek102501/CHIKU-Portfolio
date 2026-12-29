@@ -27,4 +27,8 @@ const devApi = (env) => ({
 
 export default defineConfig(({ mode }) => ({
   plugins: [react(), devApi(loadEnv(mode, process.cwd(), ''))],
+  build: {
+    // Vendor chunks cache across deploys, so repeat visits only refetch app code.
+    rollupOptions: { output: { manualChunks: { react: ['react', 'react-dom'], motion: ['framer-motion'], icons: ['lucide-react'] } } },
+  },
 }))

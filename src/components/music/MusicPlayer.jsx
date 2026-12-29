@@ -31,8 +31,9 @@ export default function MusicPlayer({ controller, dancing, onDancing, invite }) 
   useEffect(() => {
     if (!controller.playlist.length || sessionStorage.getItem(CHOICE_KEY)) { preview.current = 'done'; return undefined; }
     let alive = true;
+    // No autoplay attempt on visit: browsers block sound anyway, and the attempt
+    // would download the whole track competing with page load. Start on first interaction.
     const start = () => { if (alive && controller.snapshot().status === 'idle') controller.play(undefined, { silent: true }); };
-    start();
     const onInteract = (e) => { if (!root.current?.contains(e.target)) start(); };
     const events = ['pointerdown', 'touchstart', 'keydown'];
     events.forEach((ev) => document.addEventListener(ev, onInteract, { passive: true }));
@@ -67,7 +68,7 @@ export default function MusicPlayer({ controller, dancing, onDancing, invite }) 
   if (!tracks.length && !import.meta.env.DEV) return null; // nothing to play yet, so nothing to show visitors
 
   return (
-    <div ref={root} className="fixed right-4 top-4 z-[44] flex flex-col items-end"
+    <div ref={root} className="fixed right-4 top-4 z-[44] flex flex-col items-end" onPointerEnter={() => controller.preload?.()} onFocus={() => controller.preload?.()}
       onKeyDown={(e) => { if (e.key === 'Escape' && open) { setOpen(false); toggle.current?.focus(); } }}>
       <div className="flex items-center gap-1 p-1 rounded-full" style={surface}>
         <PlayButton controller={controller} status={status} className="w-10 h-10" />

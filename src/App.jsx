@@ -1,18 +1,21 @@
-import { useCallback, useEffect, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ParticleBackground from './components/ParticleBackground';
 import ScrollProgress from './components/ScrollProgress';
 import Sidebar from './components/Sidebar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Experience from './components/Experience';
-import Projects from './components/Projects';
-import OpenSource from './components/OpenSource';
-import Skills from './components/Skills';
-import Education from './components/Education';
-import Contact from './components/Contact';
-import Footer from './components/Footer';
 import PortfolioCompanion from './companion';
+
+// Below-the-fold sections load as separate chunks after the hero paints,
+// so first load only pays for what is on screen.
+const About = lazy(() => import('./components/About'));
+const Experience = lazy(() => import('./components/Experience'));
+const Projects = lazy(() => import('./components/Projects'));
+const OpenSource = lazy(() => import('./components/OpenSource'));
+const Skills = lazy(() => import('./components/Skills'));
+const Education = lazy(() => import('./components/Education'));
+const Contact = lazy(() => import('./components/Contact'));
+const Footer = lazy(() => import('./components/Footer'));
 import ChikuIntro from './components/chiku/ChikuIntro';
 import { introSeen, markIntroSeen } from './components/chiku/introSession';
 import BeatGrid from './components/music/BeatGrid';
@@ -24,7 +27,7 @@ const SECTIONS = ['hero','about','experience','projects','opensource','skills','
 
 export default function App() {
   const [activeSection, setActiveSection] = useState('hero');
-  const [loaded, setLoaded] = useState(false);
+  const [loaded] = useState(true); // no artificial loader delay: paint as soon as React mounts
   const [music] = useState(() => new MusicController(playlist, INITIAL_VOLUME));
   const [dancing, setDancing] = useState(true);
 
@@ -48,15 +51,12 @@ export default function App() {
   }, [blocked]);
 
   useEffect(() => {
-    const t = setTimeout(() => setLoaded(true), 300);
-    return () => clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    const observers = [];
-    SECTIONS.forEach((id) => {
+    const observers = [], seen = new Set();
+    const watch = () => SECTIONS.forEach((id) => {
+      if (seen.has(id)) return;
       const el = document.getElementById(id);
       if (!el) return;
+      seen.add(id);
       const obs = new IntersectionObserver(
         ([entry]) => { if (entry.isIntersecting) setActiveSection(id); },
         { threshold: 0.3 }
@@ -64,7 +64,10 @@ export default function App() {
       obs.observe(el);
       observers.push(obs);
     });
-    return () => observers.forEach((o) => o.disconnect());
+    watch();
+    const retry = setInterval(() => { watch(); if (seen.size === SECTIONS.length) clearInterval(retry); }, 500);
+    const stop = setTimeout(() => clearInterval(retry), 15000);
+    return () => { clearInterval(retry); clearTimeout(stop); observers.forEach((o) => o.disconnect()); };
   }, [loaded]);
 
   return (
@@ -106,14 +109,16 @@ export default function App() {
         <Sidebar active={activeSection} />
         <motion.main className="relative z-10" initial={false} animate={{ y: covered ? 70 : 0 }} transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}>
           <Hero onBook={() => setBooking({})} />
-          <About />
-          <Experience />
-          <Projects />
-          <OpenSource />
-          <Skills />
-          <Education />
-          <Contact />
-          <Footer />
+          <Suspense fallback={<div aria-hidden="true" style={{ minHeight: '100vh' }} />}>
+            <About />
+            <Experience />
+            <Projects />
+            <OpenSource />
+            <Skills />
+            <Education />
+            <Contact />
+            <Footer />
+          </Suspense>
         </motion.main>
       </motion.div>
 

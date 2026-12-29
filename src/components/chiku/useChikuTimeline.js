@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 
 export const PHASES = ['INTRO_LOADING', 'AWAKENING', 'GREETING', 'INTRODUCTION', 'PLAYFUL_REVEAL', 'ENTERING_PORTFOLIO'];
-const LOAD_LIMIT = 4; // seconds to wait for the 3D robot before starting without him
+const LOAD_LIMIT = 2; // seconds to wait for the 3D robot before starting without him
 
 const phaseAt = (t, revealAt) => (t >= revealAt ? 5 : t >= 4 ? 4 : t >= 2.5 ? 3 : t >= 1 ? 2 : 1);
 
