@@ -353,7 +353,7 @@ export default function Projects() {
   };
 
   return (
-    <section id="projects" className="relative py-24 grid-bg pl-6 sm:pl-10 md:pl-24">
+    <section id="projects" className="relative py-12 grid-bg pl-6 sm:pl-10 md:pl-24">
       <div
         className="absolute inset-0 pointer-events-none"
         style={{
@@ -366,7 +366,7 @@ export default function Projects() {
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           animate={inView ? { opacity: 1, x: 0 } : {}}
-          className="mb-12"
+          className="mb-6"
         >
           <p className="text-xs font-mono text-cyan-400/60 tracking-[0.3em] uppercase mb-2">03 / Projects</p>
           <h2 className="vm-heading">
@@ -389,7 +389,7 @@ export default function Projects() {
               {shelves.map((row, rowIdx) => (
                 <div key={rowIdx} className="vm-shelf-row">
                   <div
-                    className="vm-shelf-items"
+                    className={`vm-shelf-items vm-shelf-items--${row.length}`}
                     style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}
                   >
                     {row.map((project) => (

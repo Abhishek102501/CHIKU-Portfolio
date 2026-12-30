@@ -6,7 +6,7 @@
   align-items: center;
   gap: 14px;
   font-family: 'Syne', sans-serif;
-  font-size: clamp(2rem, 5vw, 3rem);
+  font-size: clamp(1.7rem, 4vw, 2.35rem);
   font-weight: 800;
   color: #fff;
   line-height: 1.1;
@@ -19,17 +19,19 @@
   box-shadow: 0 0 14px rgba(0, 245, 255, 0.8);
 }
 .vm-heading-sub {
-  margin-top: 10px;
+  margin-top: 6px;
   margin-left: 19px;
   color: #94a3b8;
-  font-size: 0.95rem;
+  font-size: 0.88rem;
 }
 
 /* ---------- Machine body ---------- */
 .vm-machine {
   position: relative;
-  border-radius: 26px;
-  padding: clamp(14px, 3vw, 30px);
+  max-width: 1060px;
+  margin-inline: auto;
+  border-radius: 22px;
+  padding: clamp(10px, 1.8vw, 18px);
   background:
     linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.02) 30%, rgba(0,0,0,0.45) 85%),
     linear-gradient(180deg, #3a4149, #22272e 45%, #161a1f);
@@ -42,15 +44,15 @@
 }
 .vm-upper {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 248px;
-  gap: clamp(14px, 2.5vw, 26px);
+  grid-template-columns: minmax(0, 1fr) 238px;
+  gap: clamp(10px, 1.8vw, 18px);
 }
 
 /* ---------- Glass cabinet + shelves ---------- */
 .vm-cabinet {
   position: relative;
   border-radius: 18px;
-  padding: clamp(12px, 2.4vw, 24px) clamp(10px, 2vw, 22px) 8px;
+  padding: 12px clamp(8px, 1.4vw, 16px) 4px;
   background:
     radial-gradient(ellipse 90% 60% at 50% 0%, rgba(0,245,255,0.10), transparent 60%),
     linear-gradient(180deg, #0b1218, #060a0e 70%);
@@ -71,14 +73,14 @@
 .vm-shelf-items {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(8px, 1.8vw, 20px);
+  gap: clamp(6px, 1.2vw, 14px);
   align-items: end;
   padding: 0 clamp(2px, 1vw, 10px);
 }
-.vm-slot { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.vm-slot { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
 .vm-shelf {
-  height: 14px;
-  margin: 6px -6px 14px;
+  height: 10px;
+  margin: 4px -6px 9px;
   border-radius: 4px;
   background: linear-gradient(180deg, #565f6a, #2b3138 55%, #14181d);
   border-top: 1px solid rgba(255,255,255,0.35);
@@ -86,8 +88,8 @@
 }
 .vm-shelf-row:last-child .vm-shelf { margin-bottom: 6px; }
 .vm-slot-light {
-  width: 26px;
-  height: 12px;
+  width: 24px;
+  height: 9px;
   border-radius: 7px;
   background: #10151a;
   border: 1px solid rgba(255,255,255,0.18);
@@ -110,14 +112,16 @@
   --vm-accent: var(--neon-cyan);
   position: relative;
   width: 100%;
-  max-width: 190px;
-  aspect-ratio: 0.92;
+  max-width: 176px;
+  aspect-ratio: 1.38;
   display: flex;
   text-align: left;
   cursor: pointer;
   border-radius: 6px 10px 10px 6px;
   color: #e2e8f0;
   background:
+    radial-gradient(ellipse 95% 62% at 82% 118%, color-mix(in srgb, var(--vm-accent) 48%, transparent), transparent 68%),
+    repeating-linear-gradient(115deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 9px),
     linear-gradient(160deg, color-mix(in srgb, var(--vm-accent) 26%, #0a141c), #081018 62%),
     #081018;
   border: 1px solid color-mix(in srgb, var(--vm-accent) 45%, transparent);
@@ -165,9 +169,9 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
-  gap: 7px;
-  padding: 12px;
+  justify-content: flex-start;
+  gap: 4px;
+  padding: 10px 11px;
   color: var(--vm-accent);
 }
 .vm-box-face::after {
@@ -184,25 +188,35 @@
 .vm-box-title {
   font-family: 'Syne', sans-serif;
   font-weight: 800;
-  font-size: clamp(0.78rem, 1.7vw, 1.12rem);
-  line-height: 1.15;
+  font-size: clamp(0.8rem, 1.45vw, 1.02rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
   color: #fff;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
 }
 .vm-box-sub {
   font-family: 'JetBrains Mono', monospace;
   font-size: 9.5px;
   letter-spacing: 0.06em;
   color: rgba(226,232,240,0.62);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
+/* Narrower boxes on the 4-project shelf: smaller type so single-word
+   titles (BrandVerse) never break mid-word. */
+.vm-shelf-items--4 .vm-box-title { font-size: clamp(0.72rem, 1.25vw, 0.9rem); }
+.vm-shelf-items--4 .vm-box-face { padding: 9px; }
+.vm-box-face svg { width: 21px; height: 21px; }
 .vm-box-glow { display: none; }
 
 /* ---------- Control panel ---------- */
-.vm-panel { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.vm-panel { display: flex; flex-direction: column; gap: 10px; min-width: 0; margin-right: 52px; }
 .vm-select {
-  border-radius: 16px;
-  padding: 14px;
+  border-radius: 14px;
+  padding: 10px;
   background: linear-gradient(180deg, #05090d, #0a1118);
   border: 1px solid rgba(255,255,255,0.14);
   box-shadow: inset 0 0 24px rgba(0,0,0,0.8);
@@ -211,13 +225,14 @@
   font-family: 'Syne', sans-serif;
   font-weight: 700;
   color: #a5f3fc;
-  margin-bottom: 10px;
+  margin-bottom: 7px;
+  font-size: 0.95rem;
 }
 .vm-select-list {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  max-height: 384px;
+  gap: 4px;
+  max-height: 302px;
   overflow-y: auto;
   padding-right: 2px;
 }
@@ -225,16 +240,16 @@
   --vm-accent: var(--neon-cyan);
   display: flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   width: 100%;
-  padding: 9px 11px;
+  padding: 5.5px 9px;
   border-radius: 10px;
   cursor: pointer;
   text-align: left;
   color: #cbd5e1;
   background: rgba(255,255,255,0.03);
   border: 1px solid transparent;
-  font-size: 0.82rem;
+  font-size: 0.78rem;
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .vm-select-item svg { color: var(--vm-accent); flex-shrink: 0; }
@@ -245,7 +260,7 @@
   color: #fff;
   box-shadow: 0 0 16px rgba(0,255,135,0.28);
 }
-.vm-select-name { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.2; }
+.vm-select-name { flex: 1; min-width: 0; overflow-wrap: break-word; word-break: normal; line-height: 1.15; }
 .vm-radio {
   flex-shrink: 0;
   width: 14px;
@@ -263,12 +278,12 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 22px 14px;
+  gap: 3px;
+  padding: 13px 10px;
   border-radius: 16px;
   cursor: pointer;
   font-family: 'Syne', sans-serif;
-  font-size: 1.12rem;
+  font-size: 1.02rem;
   font-weight: 800;
   color: #03251a;
   background: linear-gradient(180deg, #6cffb8, #00e68a 60%, #00c974);
@@ -285,9 +300,9 @@
 /* ---------- Tray ---------- */
 .vm-tray {
   position: relative;
-  margin-top: clamp(16px, 2.6vw, 28px);
-  border-radius: 18px;
-  padding: clamp(26px, 4vw, 44px) clamp(16px, 5vw, 64px) clamp(20px, 3.4vw, 36px);
+  margin-top: clamp(10px, 1.6vw, 16px);
+  border-radius: 16px;
+  padding: 22px clamp(16px, 3vw, 34px) 18px clamp(98px, 10.5vw, 126px);
   background:
     radial-gradient(ellipse 80% 46% at 50% 0%, rgba(255,236,190,0.16), transparent 62%),
     linear-gradient(180deg, #05080b, #0b1015 78%);
@@ -337,7 +352,7 @@
   --vm-accent: var(--neon-green);
   position: relative;
   border-radius: 14px;
-  padding: clamp(20px, 3.4vw, 34px);
+  padding: clamp(15px, 2.2vw, 22px);
   background:
     linear-gradient(150deg, color-mix(in srgb, var(--vm-accent) 20%, #07131b), #06121a 58%),
     #06121a;
@@ -345,11 +360,11 @@
   box-shadow: 0 22px 44px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.16);
   transform: perspective(1100px) rotateX(2.5deg);
 }
-.vm-tray-head { display: flex; align-items: flex-start; gap: 15px; flex-wrap: wrap; margin-bottom: 14px; }
+.vm-tray-head { display: flex; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 9px; }
 .vm-tray-icon {
   display: grid;
   place-items: center;
-  padding: 11px;
+  padding: 8px;
   border-radius: 12px;
   color: var(--vm-accent);
   background: color-mix(in srgb, var(--vm-accent) 14%, transparent);
@@ -357,7 +372,7 @@
 }
 .vm-tray-head h3 {
   font-family: 'Syne', sans-serif;
-  font-size: clamp(1.35rem, 3.4vw, 2rem);
+  font-size: clamp(1.2rem, 2.6vw, 1.55rem);
   font-weight: 800;
   color: #fff;
   line-height: 1.12;
@@ -374,8 +389,8 @@
   border: 1px solid color-mix(in srgb, var(--vm-accent) 60%, transparent);
   background: color-mix(in srgb, var(--vm-accent) 12%, transparent);
 }
-.vm-tray-desc { color: #cbd5e1; line-height: 1.65; max-width: 760px; }
-.vm-flow { margin-top: 20px; }
+.vm-tray-desc { color: #cbd5e1; line-height: 1.5; font-size: 0.93rem; max-width: 760px; }
+.vm-flow { margin-top: 13px; }
 .vm-flow-label, .vm-details { font-family: 'JetBrains Mono', monospace; }
 .vm-flow-label {
   font-size: 10px;
@@ -401,10 +416,10 @@
 .vm-flow-step svg { color: var(--vm-accent); }
 .vm-flow-arrow { color: #475569; }
 .vm-details {
-  margin-top: 20px;
+  margin-top: 13px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 22px;
+  gap: 5px 20px;
   list-style: none;
 }
 .vm-details li {
@@ -416,24 +431,24 @@
   line-height: 1.45;
 }
 .vm-details svg { color: var(--vm-accent); flex-shrink: 0; margin-top: 3px; }
-.vm-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.vm-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
 .vm-chip {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.74rem;
-  padding: 6px 13px;
+  padding: 4px 11px;
   border-radius: 999px;
   color: #e2e8f0;
   background: rgba(0,0,0,0.32);
   border: 1px solid rgba(255,255,255,0.28);
 }
-.vm-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.vm-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 15px; }
 .vm-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 46px;
-  padding: 11px 24px;
+  min-height: 39px;
+  padding: 8px 20px;
   border-radius: 11px;
   font-family: 'Syne', sans-serif;
   font-weight: 800;
@@ -458,24 +473,24 @@
 
 .vm-robot {
   position: absolute;
-  left: clamp(2px, 1.6vw, 22px);
-  bottom: 6px;
-  width: clamp(62px, 11vw, 118px);
+  left: clamp(8px, 1.4vw, 18px);
+  bottom: 12px;
+  width: clamp(58px, 7vw, 80px);
   height: auto;
   z-index: 5;
   filter: drop-shadow(0 12px 16px rgba(0,0,0,0.6));
   pointer-events: none;
 }
-.vm-base { display: flex; justify-content: center; padding-top: 16px; }
+.vm-base { display: flex; justify-content: center; padding-top: 9px; }
 .vm-speaker {
   width: min(420px, 70%);
-  height: 14px;
+  height: 10px;
   border-radius: 8px;
   background-image: radial-gradient(circle, rgba(0,0,0,0.85) 2.2px, transparent 2.8px);
   background-size: 13px 7px;
   opacity: 0.8;
 }
-.vm-next { display: flex; justify-content: center; margin-top: 34px; }
+.vm-next { display: flex; justify-content: center; margin-top: 20px; }
 .vm-next a {
   display: inline-flex;
   align-items: center;
@@ -493,31 +508,61 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 860px) {
   .vm-upper { grid-template-columns: minmax(0, 1fr); }
-  .vm-panel { flex-direction: column; }
+  .vm-panel { margin-right: 0; }
+  /* Select: compact 2-column grid — no cut-off horizontal chips. */
   .vm-select-list {
-    flex-direction: row;
-    flex-wrap: nowrap;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     max-height: none;
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-bottom: 6px;
-    scrollbar-width: thin;
+    overflow: visible;
   }
-  .vm-select-item { width: auto; flex: 0 0 auto; }
-  .vm-dispense { flex-direction: row; padding: 17px 14px; }
+  .vm-select-item { width: auto; font-size: 0.76rem; padding: 6px 8px; }
+  /* Reserve right clearance so the fixed companion robot never covers
+     the Dispense label. */
+  .vm-dispense { flex-direction: row; padding: 12px 78px 12px 14px; }
   .vm-vents { display: none; }
-  .vm-tray { padding-left: clamp(14px, 4vw, 34px); padding-right: clamp(14px, 4vw, 34px); }
-  .vm-robot { width: 58px; opacity: 0.92; }
+  .vm-tray { padding: 18px 12px 14px; }
+  /* No mascot overlap on mobile at all. */
+  .vm-robot { display: none; }
 }
-@media (max-width: 560px) {
-  .vm-box-spine { flex-basis: 14px; font-size: 7.5px; }
-  .vm-box-face { padding: 8px; gap: 4px; }
-  .vm-box-face svg { width: 19px; height: 19px; }
+@media (max-width: 640px) {
+  .vm-machine { padding: 10px; border-radius: 18px; }
+  .vm-cabinet { padding: 10px 8px 6px; }
+  /* Shelves become readable 2-column product tiles: wide enough that
+     no title ever breaks mid-word. */
+  .vm-shelf-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 7px;
+    padding: 0;
+  }
+  .vm-shelf-row { margin-bottom: 7px; }
+  .vm-shelf, .vm-slot-light { display: none; }
+  .vm-box {
+    aspect-ratio: auto;
+    height: 54px;
+    max-width: none;
+    border-radius: 9px;
+  }
+  .vm-box-spine { display: none; }
+  .vm-box-face {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+  }
+  .vm-box-face svg { width: 18px; height: 18px; flex-shrink: 0; }
+  .vm-box-title, .vm-shelf-items--4 .vm-box-title {
+    font-size: 0.82rem;
+    line-height: 1.12;
+    overflow-wrap: normal;
+    word-break: normal;
+    hyphens: none;
+  }
   .vm-box-sub { display: none; }
   .vm-details { grid-template-columns: minmax(0, 1fr); }
   .vm-badge { margin-left: 0; }
-  .vm-btn { flex: 1 1 140px; }
-  .vm-robot { display: none; }
+  .vm-btn { flex: 1 1 130px; }
+  .vm-tray-desc { font-size: 0.88rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
