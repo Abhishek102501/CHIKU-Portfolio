@@ -1,117 +1,118 @@
-import { useRef, useState } from 'react';
-import { motion, useInView } from 'framer-motion';
+import { useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
 import {
-  Github, ExternalLink, Mountain, FileSearch, ArrowRight,
+  Github, ExternalLink, Mountain, FileSearch, ArrowRight, ArrowDown,
   Satellite, Waves, TrendingUp, Upload, Scissors, Sparkles,
   Database, MessageSquare, Shirt, Sparkle, Users, UtensilsCrossed,
-  NotebookPen, Radio, Bot,
+  NotebookPen, Radio, Bot, Download, Landmark, Orbit, Briefcase,
 } from 'lucide-react';
+import './Projects.css';
 
-const featured = {
-  title: 'NER-SHIELD',
-  subtitle: 'AI Landslide Risk Intelligence & Early Warning Platform',
-  description:
-    "An AI-driven landslide risk, early-warning and emergency-response platform for India's North Eastern Region, built for Smart India Hackathon 2026 (SIH26001, Ministry of DoNER).",
-  tech: ['Next.js', 'React', 'TypeScript', 'MapLibre GL', 'Three.js', 'Spring Boot', 'FastAPI', 'PostgreSQL/PostGIS'],
-  pipeline: [
-    { icon: Satellite, label: 'U-Net', sub: 'Satellite image segmentation' },
-    { icon: Waves, label: 'LSTM', sub: 'Rainfall forecasting' },
-    { icon: TrendingUp, label: 'XGBoost', sub: 'Risk scoring' },
-  ],
-  stack: [
-    { label: 'Frontend', value: 'Next.js + MapLibre GL risk maps + Three.js terrain visualization' },
-    { label: 'Backend', value: 'Java 21 + Spring Boot' },
-    { label: 'AI Microservice', value: 'Python + FastAPI' },
-    { label: 'Data', value: 'PostgreSQL / PostGIS geospatial storage' },
-  ],
-  github: 'https://github.com/Abhishek102501/NER-SHIELD',
-  demo: 'https://frontend1-six-xi.vercel.app',
-};
-
-const studix = {
-  title: 'Studix',
-  subtitle: 'AI-Powered Collaborative Learning Platform',
-  icon: Users,
-  color: '#00f5ff',
-  description:
-    'A learning platform with notes, real-time study rooms, peer messaging and AI study assistance with chat summaries.',
-  tech: ['React', 'Vite', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO', 'Redis', 'Firebase', 'Groq API', 'Supabase Storage', 'Render'],
-  flowLabel: 'Inside a study room',
-  architecture: [
-    { icon: NotebookPen, label: 'Shared Notes' },
-    { icon: Radio, label: 'Live Study Rooms' },
-    { icon: MessageSquare, label: 'Peer Messaging' },
-    { icon: Bot, label: 'AI Study Assistant' },
-  ],
-  details: [
-    'Real-time messaging with Socket.IO + Redis adapter',
-    'Node.js/Express backend with Firebase Auth',
-    'Separate frontend and backend services on Render',
-    'MongoDB Atlas and Redis in production',
-  ],
-  github: 'https://github.com/Abhishek102501/Studix-Web-App',
-  // demo: 'https://…', // add the Render link here and the Live Demo button appears
-};
-
-const catering = {
-  title: 'Lala Trivedi Catering Service',
-  subtitle: 'Live Business Website for a Catering Client',
-  badge: 'FREELANCE · JUN – JUL 2026',
-  icon: UtensilsCrossed,
-  color: '#FFA116',
-  description:
-    'Freelance frontend for a catering business: the React + Vite site its customers use to explore services and cuisines and ask for a quote.',
-  tech: ['React', 'Vite', 'Vercel'],
-  details: [
-    'Services, cuisines and gallery sections',
-    'Testimonials, FAQ and contact sections',
-    'Quote-request modal',
-    'Deployed on Vercel',
-  ],
-  demo: 'https://www.lalatrivedicateringservice.com',
-  demoLabel: 'Visit Live Site',
-};
-
-const inquora = {
-  icon: FileSearch,
-  color: '#00ff87',
-  flowLabel: 'Architecture',
-  isPipeline: true,
-  title: 'Inquora',
-  subtitle: 'Retrieval-Augmented PDF Q&A Application',
-  description:
-    'Full-stack RAG application where users upload a PDF and ask questions, returning grounded answers with page-level citations.',
-  tech: ['Python', 'FastAPI', 'Next.js', 'MongoDB Atlas Vector Search', 'Gemini API'],
-  architecture: [
-    { icon: Upload, label: 'PyMuPDF Extraction' },
-    { icon: Scissors, label: 'Recursive Chunking' },
-    { icon: Sparkles, label: 'Gemini Embeddings' },
-    { icon: Database, label: 'MongoDB Atlas Vector Search' },
-    { icon: MessageSquare, label: 'Gemini Generation' },
-  ],
-  details: [
-    '~10 REST endpoints',
-    'Document upload & management',
-    'Chat with conversation history',
-    'JWT per-user access control',
-  ],
-  github: 'https://github.com/Abhishek102501/Inquora',
-  demo: 'https://inquora-puce.vercel.app',
-};
-
-const otherProjects = [
+/* All projects previously shown in this section, preserved with their
+   truthful links/descriptions, plus Alumnx FDE Agent.
+   CampusBridge's GitHub repo was deleted, so its dead link is removed.
+   Alumnx has no deployed demo yet — shown honestly as "Demo soon". */
+const projects = [
   {
+    id: 'alumnx',
     title: 'Alumnx FDE Agent',
+    subtitle: 'AI agent · Job matching · Analytics',
     icon: Bot,
     color: '#00ff87',
+    badge: 'NEW',
     description:
-      'WhatsApp-style AI agent for the Alumnx FDE Talent Hunt: knowledge-base chat with citations and token/cost tracking, resume upload with MCP job matching and re-ranking, and an analytics dashboard separating human vs AI sentiment.',
-    tech: ['FastAPI', 'React', 'SQLite', 'MCP', 'Gemini', 'Render'],
+      'WhatsApp-style AI agent for Alumnx AI Labs: knowledge-base chat with citations and honest not-in-KB replies, resume-to-jobs matching via MCP with its own re-ranking, and an analytics dashboard separating human feedback from AI sentiment — with token/cost tracking per query.',
+    tech: ['FastAPI', 'React', 'Gemini', 'MCP', 'SQLite', 'BM25 RAG'],
+    details: [
+      'KB-grounded answers with section citations',
+      'Resume upload → MCP jobs → re-ranked match cards',
+      'Human vs AI sentiment kept separate',
+      'Stage-wise token & cost ledger',
+    ],
     github: 'https://github.com/Abhishek102501/alumnx-fde-agent',
-    demo: 'https://alumnx-fde-agent-jk0i.onrender.com',
+    demoSoon: true,
   },
   {
+    id: 'studix',
+    title: 'Studix',
+    subtitle: 'AI-Powered Collaborative Learning Platform',
+    icon: Users,
+    color: '#00f5ff',
+    description:
+      'A learning platform with notes, real-time study rooms, peer messaging and AI study assistance with chat summaries.',
+    tech: ['React', 'Vite', 'Node.js', 'Express.js', 'MongoDB Atlas', 'Socket.IO', 'Redis', 'Firebase', 'Groq API', 'Supabase Storage', 'Render'],
+    flowLabel: 'Inside a study room',
+    architecture: [
+      { icon: NotebookPen, label: 'Shared Notes' },
+      { icon: Radio, label: 'Live Study Rooms' },
+      { icon: MessageSquare, label: 'Peer Messaging' },
+      { icon: Bot, label: 'AI Study Assistant' },
+    ],
+    details: [
+      'Real-time messaging with Socket.IO + Redis adapter',
+      'Node.js/Express backend with Firebase Auth',
+      'Separate frontend and backend services on Render',
+      'MongoDB Atlas and Redis in production',
+    ],
+    github: 'https://github.com/Abhishek102501/Studix-Web-App',
+  },
+  {
+    id: 'inquora',
+    title: 'Inquora',
+    subtitle: 'Retrieval-Augmented PDF Q&A Application',
+    icon: FileSearch,
+    color: '#00ff87',
+    description:
+      'Full-stack RAG application where users upload a PDF and ask questions, returning grounded answers with page-level citations.',
+    tech: ['Python', 'FastAPI', 'Next.js', 'MongoDB Atlas Vector Search', 'Gemini API'],
+    flowLabel: 'Architecture',
+    isPipeline: true,
+    architecture: [
+      { icon: Upload, label: 'PyMuPDF Extraction' },
+      { icon: Scissors, label: 'Recursive Chunking' },
+      { icon: Sparkles, label: 'Gemini Embeddings' },
+      { icon: Database, label: 'MongoDB Atlas Vector Search' },
+      { icon: MessageSquare, label: 'Gemini Generation' },
+    ],
+    details: [
+      '~10 REST endpoints',
+      'Document upload & management',
+      'Chat with conversation history',
+      'JWT per-user access control',
+    ],
+    github: 'https://github.com/Abhishek102501/Inquora',
+    demo: 'https://inquora-puce.vercel.app',
+  },
+  {
+    id: 'ner-shield',
+    title: 'NER-SHIELD',
+    subtitle: 'AI Landslide Risk Intelligence & Early Warning Platform',
+    icon: Mountain,
+    color: '#00f5ff',
+    badge: 'FEATURED · SIH26001',
+    description:
+      "An AI-driven landslide risk, early-warning and emergency-response platform for India's North Eastern Region, built for Smart India Hackathon 2026 (SIH26001, Ministry of DoNER).",
+    tech: ['Next.js', 'React', 'TypeScript', 'MapLibre GL', 'Three.js', 'Spring Boot', 'FastAPI', 'PostgreSQL/PostGIS'],
+    flowLabel: 'ML pipeline',
+    isPipeline: true,
+    architecture: [
+      { icon: Satellite, label: 'U-Net — Satellite image segmentation' },
+      { icon: Waves, label: 'LSTM — Rainfall forecasting' },
+      { icon: TrendingUp, label: 'XGBoost — Risk scoring' },
+    ],
+    details: [
+      'Frontend: Next.js + MapLibre GL risk maps + Three.js terrain visualization',
+      'Backend: Java 21 + Spring Boot',
+      'AI Microservice: Python + FastAPI',
+      'Data: PostgreSQL / PostGIS geospatial storage',
+    ],
+    github: 'https://github.com/Abhishek102501/NER-SHIELD',
+    demo: 'https://frontend1-six-xi.vercel.app',
+  },
+  {
+    id: 'brandverse',
     title: 'BrandVerse',
+    subtitle: 'Fashion Discovery Platform',
     icon: Shirt,
     color: '#bf00ff',
     description:
@@ -121,8 +122,29 @@ const otherProjects = [
     demo: 'https://brand-verse-ten.vercel.app/',
   },
   {
+    id: 'catering',
+    title: 'Lala Trivedi Catering Service',
+    subtitle: 'Live Business Website for a Catering Client',
+    icon: UtensilsCrossed,
+    color: '#FFA116',
+    badge: 'FREELANCE · JUN – JUL 2026',
+    description:
+      'Freelance frontend for a catering business: the React + Vite site its customers use to explore services and cuisines and ask for a quote.',
+    tech: ['React', 'Vite', 'Vercel'],
+    details: [
+      'Services, cuisines and gallery sections',
+      'Testimonials, FAQ and contact sections',
+      'Quote-request modal',
+      'Deployed on Vercel',
+    ],
+    demo: 'https://www.lalatrivedicateringservice.com',
+    demoLabel: 'Visit Live Site',
+  },
+  {
+    id: 'orbit',
     title: 'orbit.ai',
-    icon: Sparkle,
+    subtitle: 'AI Tool Discovery Platform',
+    icon: Orbit,
     color: '#00ff87',
     description:
       'An AI tool discovery platform for finding, exploring, and comparing AI tools, built as a React port with context-based state management and persisted user preferences.',
@@ -131,17 +153,21 @@ const otherProjects = [
     demo: 'https://orbit-ai-git-main-abhishek102501s-projects.vercel.app/',
   },
   {
+    id: 'campusbridge',
     title: 'CampusBridge',
-    icon: Sparkle,
+    subtitle: 'University-Admin Automation',
+    icon: Landmark,
     color: '#00f5ff',
     description:
       'University-admin automation platform combining multi-agent workflows, RAG over institutional documents and RPA to handle student service requests end to end.',
     tech: ['Python', 'FastAPI', 'RAG', 'Multi-Agent', 'RPA'],
-    github: 'https://github.com/Abhishek102501/CampusBridge',
+    // GitHub repo was deleted (empty placeholder) — no dead link shown.
   },
   {
+    id: 'vantora',
     title: 'Vantora CRM',
-    icon: Shirt,
+    subtitle: 'Java CRM Backend',
+    icon: Briefcase,
     color: '#FFA116',
     description:
       'Java CRM backend for managing customers, leads and sales pipelines with clean layered architecture and REST APIs.',
@@ -150,310 +176,161 @@ const otherProjects = [
   },
 ];
 
-function LinkRow({ github, demo, demoLabel = 'Live Demo', color }) {
-  if (!github && !demo) {
-    return (
-      <p className="text-[11px] font-mono text-slate-600 italic">
-        Source private — hackathon / academic project
-      </p>
-    );
-  }
+const shelves = [projects.slice(0, 3), projects.slice(3, 6), projects.slice(6, 9)];
+
+function RobotMascot() {
   return (
-    <div className="flex gap-3">
-      {github && (
-        <a
-          href={github}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono transition-all text-slate-400 hover:text-white"
-          style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)' }}
-        >
-          <Github size={13} />
-          GitHub
-        </a>
-      )}
-      {demo && (
-        <a
-          href={demo}
-          target="_blank"
-          rel="noreferrer"
-          className="flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-mono flex-1 justify-center transition-all"
-          style={{ background: `${color}20`, border: `1px solid ${color}50`, color }}
-        >
-          <ExternalLink size={13} />
-          {demoLabel}
-          <ArrowRight size={12} />
-        </a>
-      )}
-    </div>
+    <svg className="vm-robot" viewBox="0 0 120 150" role="img" aria-label="CHIKU robot mascot">
+      <line x1="42" y1="26" x2="34" y2="8" stroke="#f59e0b" strokeWidth="4" strokeLinecap="round" />
+      <line x1="78" y1="26" x2="86" y2="8" stroke="#f59e0b" strokeWidth="4" strokeLinecap="round" />
+      <circle cx="33" cy="7" r="6" fill="#ffb020" />
+      <circle cx="87" cy="7" r="6" fill="#ffb020" />
+      <ellipse cx="60" cy="52" rx="42" ry="34" fill="#f97316" />
+      <ellipse cx="60" cy="52" rx="42" ry="34" fill="url(#vmRobotShade)" />
+      <defs>
+        <radialGradient id="vmRobotShade" cx="35%" cy="25%" r="90%">
+          <stop offset="0%" stopColor="#fff" stopOpacity="0.35" />
+          <stop offset="55%" stopColor="#fff" stopOpacity="0" />
+          <stop offset="100%" stopColor="#000" stopOpacity="0.35" />
+        </radialGradient>
+      </defs>
+      <circle cx="18" cy="54" r="8" fill="#ea580c" />
+      <circle cx="102" cy="54" r="8" fill="#ea580c" />
+      <circle cx="44" cy="50" r="13" fill="#082f3a" />
+      <circle cx="76" cy="50" r="13" fill="#082f3a" />
+      <circle cx="44" cy="50" r="8" fill="#00cfff" />
+      <circle cx="76" cy="50" r="8" fill="#00cfff" />
+      <circle cx="41" cy="46" r="3" fill="#e0fbff" />
+      <circle cx="73" cy="46" r="3" fill="#e0fbff" />
+      <path d="M50 70 Q60 78 70 70" stroke="#7c2d12" strokeWidth="3" fill="none" strokeLinecap="round" />
+      <rect x="42" y="88" width="36" height="30" rx="12" fill="#f97316" />
+      <circle cx="60" cy="102" r="7" fill="#00e5ff" />
+      <path d="M44 94 Q24 104 18 122" stroke="#ea580c" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <path d="M76 94 Q96 88 106 74" stroke="#ea580c" strokeWidth="9" fill="none" strokeLinecap="round" />
+      <rect x="42" y="118" width="13" height="20" rx="6" fill="#ea580c" />
+      <rect x="65" y="118" width="13" height="20" rx="6" fill="#ea580c" />
+      <ellipse cx="46" cy="142" rx="11" ry="5" fill="#c2410c" />
+      <ellipse cx="74" cy="142" rx="11" ry="5" fill="#c2410c" />
+    </svg>
   );
 }
 
-function FeaturedProject({ inView }) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-      className="relative overflow-hidden rounded-2xl mb-10"
-      style={{
-        border: '1px solid rgba(0,245,255,0.25)',
-        background: 'linear-gradient(160deg, rgba(0,245,255,0.06), rgba(6,18,30,0.6))',
-      }}
-    >
-      {/* Terrain-inspired backdrop */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-70"
-        style={{
-          backgroundImage:
-            'linear-gradient(rgba(0,245,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0,245,255,0.05) 1px, transparent 1px)',
-          backgroundSize: '40px 40px',
-          maskImage: 'linear-gradient(to bottom, black, transparent 90%)',
-        }}
-      />
-      <div
-        className="absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(circle, rgba(0,245,255,0.15), transparent 65%)' }}
-      />
-      <div
-        className="absolute bottom-0 left-0 w-full h-32 pointer-events-none"
-        style={{
-          background: 'linear-gradient(to top, rgba(0,255,135,0.08), transparent)',
-          clipPath: 'polygon(0 100%, 0 60%, 15% 40%, 30% 65%, 45% 30%, 60% 55%, 75% 20%, 90% 50%, 100% 35%, 100% 100%)',
-        }}
-      />
-
-      <div className="relative p-8 md:p-12">
-        <div className="flex flex-wrap items-center gap-3 mb-5">
-          <span
-            className="text-[10px] font-mono tracking-[0.25em] px-3 py-1.5 rounded-full"
-            style={{ background: 'rgba(0,245,255,0.15)', border: '1px solid rgba(0,245,255,0.4)', color: '#00f5ff' }}
-          >
-            FEATURED PROJECT
-          </span>
-          <span className="text-[10px] font-mono tracking-[0.2em] text-slate-500">
-            SIH26001 · MINISTRY OF DoNER
-          </span>
-        </div>
-
-        <div className="flex items-start gap-4 mb-4">
-          <div
-            className="p-3.5 rounded-xl flex-shrink-0"
-            style={{ background: 'rgba(0,245,255,0.12)', border: '1px solid rgba(0,245,255,0.35)' }}
-          >
-            <Mountain size={26} style={{ color: '#00f5ff' }} />
-          </div>
-          <div>
-            <h3
-              className="text-2xl md:text-3xl font-black text-white"
-              style={{ fontFamily: 'Orbitron, monospace' }}
-            >
-              {featured.title}
-            </h3>
-            <p className="text-sm md:text-base font-mono mt-1" style={{ color: '#00f5ff' }}>
-              {featured.subtitle}
-            </p>
-          </div>
-        </div>
-
-        <p className="text-slate-300 leading-relaxed max-w-3xl mb-8">
-          {featured.description}
-        </p>
-
-        {/* ML pipeline */}
-        <div className="grid sm:grid-cols-3 gap-4 mb-8">
-          {featured.pipeline.map(({ icon: Icon, label, sub }, i) => (
-            <div key={label} className="flex items-center gap-3">
-              <div
-                className="flex items-center gap-3 p-4 rounded-xl glass-card flex-1"
-                style={{ border: '1px solid rgba(0,245,255,0.2)' }}
-              >
-                <Icon size={18} style={{ color: '#00ff87' }} className="flex-shrink-0" />
-                <div>
-                  <p className="text-sm font-semibold text-white font-mono">{label}</p>
-                  <p className="text-[11px] text-slate-500">{sub}</p>
-                </div>
-              </div>
-              {i < featured.pipeline.length - 1 && (
-                <ArrowRight size={16} className="hidden sm:block text-slate-700 flex-shrink-0" />
-              )}
-            </div>
-          ))}
-        </div>
-
-        {/* Stack breakdown */}
-        <div className="grid sm:grid-cols-2 gap-3 mb-8">
-          {featured.stack.map(({ label, value }) => (
-            <div key={label} className="p-4 rounded-xl" style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.06)' }}>
-              <p className="text-[10px] font-mono tracking-widest uppercase mb-1" style={{ color: '#00f5ff' }}>{label}</p>
-              <p className="text-slate-300 text-sm">{value}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Tech badges */}
-        <div className="flex flex-wrap gap-2 mb-8">
-          {featured.tech.map(t => (
-            <span
-              key={t}
-              className="text-[11px] font-mono px-3 py-1 rounded-full"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)', color: '#94a3b8' }}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <LinkRow github={featured.github} demo={featured.demo} color="#00f5ff" />
-      </div>
-    </motion.div>
-  );
-}
-
-function ShowcaseCard({ project, inView, delay = 0 }) {
-  const { icon: Icon, color } = project;
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 50 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.7, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="glass-card relative overflow-hidden hover-glow"
-      style={{ border: `1px solid ${color}33` }}
-    >
-      <div
-        className="absolute top-0 left-0 w-full h-0.5"
-        style={{ background: `linear-gradient(90deg, ${color}, transparent)` }}
-      />
-      <div className="p-7 md:p-8">
-        <div className="flex items-start justify-between mb-5">
-          <div className="flex items-start gap-4">
-            <div
-              className="p-3 rounded-xl flex-shrink-0"
-              style={{ background: `${color}1f`, border: `1px solid ${color}59` }}
-            >
-              <Icon size={22} style={{ color }} />
-            </div>
-            <div>
-              <h3 className="text-xl font-bold text-white" style={{ fontFamily: 'Syne, sans-serif' }}>
-                {project.title}
-              </h3>
-              <p className="text-xs font-mono mt-1" style={{ color }}>{project.subtitle}</p>
-              {project.badge && (
-                <span className="inline-block mt-3 text-[10px] font-mono tracking-[0.15em] px-2.5 py-1 rounded-full" style={{ background: `${color}1a`, border: `1px solid ${color}66`, color }}>
-                  {project.badge}
-                </span>
-              )}
-            </div>
-          </div>
-        </div>
-
-        <p className="text-slate-400 text-sm leading-relaxed mb-6 max-w-2xl">
-          {project.description}
-        </p>
-
-        {/* Architecture flow */}
-        {project.architecture && <div className="mb-6">
-          <p className="text-[10px] font-mono text-slate-600 tracking-widest uppercase mb-3">{project.flowLabel}</p>
-          <div className="flex flex-wrap items-center gap-2">
-            {project.architecture.map(({ icon: StepIcon, label }, i) => (
-              <div key={label} className="flex items-center gap-2">
-                <div
-                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-mono text-slate-300"
-                  style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.1)' }}
-                >
-                  <StepIcon size={13} style={{ color }} />
-                  {label}
-                </div>
-                {project.isPipeline && i < project.architecture.length - 1 && (
-                  <ArrowRight size={12} className="text-slate-700 flex-shrink-0" />
-                )}
-              </div>
-            ))}
-          </div>
-        </div>}
-
-        {/* Details */}
-        <div className="grid sm:grid-cols-2 gap-2 mb-6">
-          {project.details.map(d => (
-            <span key={d} className="text-slate-500 text-xs font-mono flex items-center gap-2">
-              <ArrowRight size={10} style={{ color, flexShrink: 0 }} />
-              {d}
-            </span>
-          ))}
-        </div>
-
-        {/* Tech */}
-        <div className="flex flex-wrap gap-1.5 mb-6">
-          {project.tech.map(t => (
-            <span
-              key={t}
-              className="text-[10px] font-mono px-2 py-0.5 rounded"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8' }}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <LinkRow github={project.github} demo={project.demo} demoLabel={project.demoLabel} color={color} />
-      </div>
-    </motion.div>
-  );
-}
-
-function OtherProjectCard({ project, inView, index }) {
+function ProjectBox({ project, selected, onSelect }) {
   const Icon = project.icon;
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.15 + 0.25, ease: [0.16, 1, 0.3, 1] }}
-      whileHover={{ y: -4 }}
-      className="glass-card relative overflow-hidden hover-glow flex flex-col"
-      style={{ border: `1px solid ${project.color}25` }}
+    <button
+      type="button"
+      role="radio"
+      aria-checked={selected}
+      aria-label={`Select ${project.title}`}
+      onClick={() => onSelect(project.id)}
+      className={`vm-box${selected ? ' vm-box--selected' : ''}`}
+      style={{ '--vm-accent': project.color }}
     >
-      <div
-        className="absolute top-0 left-0 w-full h-0.5"
-        style={{ background: `linear-gradient(90deg, ${project.color}, transparent)` }}
-      />
-      <div className="p-6 md:p-7 flex flex-col h-full">
-        <div className="flex items-center gap-3 mb-4">
-          <div
-            className="p-2.5 rounded-xl flex-shrink-0"
-            style={{ background: `${project.color}15`, border: `1px solid ${project.color}40` }}
-          >
-            <Icon size={20} style={{ color: project.color }} />
-          </div>
-          <h3 className="text-lg font-bold text-white" style={{ fontFamily: 'Syne, sans-serif' }}>
-            {project.title}
-          </h3>
+      <span className="vm-box-spine" aria-hidden="true">{project.title}</span>
+      <span className="vm-box-face">
+        <Icon size={26} aria-hidden="true" />
+        <span className="vm-box-title">{project.title}</span>
+        <span className="vm-box-sub">{project.tech.slice(0, 2).join(' · ')}</span>
+      </span>
+      <span className="vm-box-glow" aria-hidden="true" />
+    </button>
+  );
+}
+
+function TrayCard({ project }) {
+  const Icon = project.icon;
+  return (
+    <article className="vm-tray-card" style={{ '--vm-accent': project.color }} aria-live="polite">
+      <div className="vm-tray-head">
+        <span className="vm-tray-icon"><Icon size={24} aria-hidden="true" /></span>
+        <div>
+          <h3>{project.title}</h3>
+          <p className="vm-tray-subtitle">{project.subtitle}</p>
         </div>
-
-        <p className="text-slate-400 text-sm leading-relaxed mb-5 flex-1">
-          {project.description}
-        </p>
-
-        <div className="flex flex-wrap gap-1.5 mb-6">
-          {project.tech.map(t => (
-            <span
-              key={t}
-              className="text-[10px] font-mono px-2 py-0.5 rounded"
-              style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.1)', color: '#94a3b8' }}
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-
-        <LinkRow github={project.github} demo={project.demo} color={project.color} />
+        {project.badge && <span className="vm-badge">{project.badge}</span>}
       </div>
-    </motion.div>
+
+      <p className="vm-tray-desc">{project.description}</p>
+
+      {project.architecture && (
+        <div className="vm-flow">
+          <p className="vm-flow-label">{project.flowLabel}</p>
+          <div className="vm-flow-steps">
+            {project.architecture.map(({ icon: StepIcon, label }, i) => (
+              <span key={label} className="vm-flow-step-wrap">
+                <span className="vm-flow-step"><StepIcon size={13} aria-hidden="true" />{label}</span>
+                {project.isPipeline && i < project.architecture.length - 1 && (
+                  <ArrowRight size={12} className="vm-flow-arrow" aria-hidden="true" />
+                )}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {project.details && (
+        <ul className="vm-details">
+          {project.details.map((d) => (
+            <li key={d}><ArrowRight size={10} aria-hidden="true" />{d}</li>
+          ))}
+        </ul>
+      )}
+
+      <div className="vm-chips">
+        {project.tech.map((t) => <span key={t} className="vm-chip">{t}</span>)}
+      </div>
+
+      <div className="vm-links">
+        {project.github && (
+          <a href={project.github} target="_blank" rel="noreferrer" className="vm-btn vm-btn--github">
+            <Github size={15} aria-hidden="true" /> GitHub
+          </a>
+        )}
+        {project.demo && (
+          <a href={project.demo} target="_blank" rel="noreferrer" className="vm-btn vm-btn--demo">
+            <ExternalLink size={15} aria-hidden="true" /> {project.demoLabel || 'Live Demo'}
+          </a>
+        )}
+        {project.demoSoon && (
+          <span className="vm-btn vm-btn--soon" aria-disabled="true" title="Deployment in progress">
+            <ExternalLink size={15} aria-hidden="true" /> Demo soon
+          </span>
+        )}
+        {!project.github && !project.demo && (
+          <p className="vm-no-links">Repository not public — happy to walk through it on request.</p>
+        )}
+      </div>
+    </article>
   );
 }
 
 export default function Projects() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: '-100px' });
+  const reduceMotion = useReducedMotion();
+  const [selectedId, setSelectedId] = useState('alumnx');
+  const [dispensedId, setDispensedId] = useState('alumnx');
+  const [dispensing, setDispensing] = useState(false);
+  const timer = useRef(null);
+
+  const selected = projects.find((p) => p.id === selectedId);
+  const dispensed = projects.find((p) => p.id === dispensedId);
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const dispense = () => {
+    if (dispensing) return;
+    if (selectedId === dispensedId || reduceMotion) {
+      setDispensedId(selectedId);
+      return;
+    }
+    setDispensing(true);
+    timer.current = setTimeout(() => {
+      setDispensedId(selectedId);
+      setDispensing(false);
+    }, 750);
+  };
 
   return (
     <section id="projects" className="relative py-24 grid-bg pl-6 sm:pl-10 md:pl-24">
@@ -472,22 +349,120 @@ export default function Projects() {
           className="mb-12"
         >
           <p className="text-xs font-mono text-cyan-400/60 tracking-[0.3em] uppercase mb-2">03 / Projects</p>
-          <h2 className="section-heading text-3xl md:text-4xl text-white">
-            Things I've Built<span style={{ color: '#00f5ff' }}>.</span>
+          <h2 className="vm-heading">
+            <span className="vm-heading-bar" aria-hidden="true" />
+            Projects
           </h2>
+          <p className="vm-heading-sub">Pick a project from the shelf, hit dispense, and it drops into the tray.</p>
         </motion.div>
 
-        <div className="space-y-6 mb-10">
-          <ShowcaseCard project={studix} inView={inView} />
-          <ShowcaseCard project={catering} inView={inView} delay={0.1} />
-        </div>
-        <FeaturedProject inView={inView} />
-        <ShowcaseCard project={inquora} inView={inView} delay={0.15} />
+        <motion.div
+          initial={{ opacity: 0, y: 50 }}
+          animate={inView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+          className="vm-machine"
+        >
+          <div className="vm-upper">
+            {/* Glass cabinet with shelves */}
+            <div className="vm-cabinet" role="radiogroup" aria-label="Projects on the shelves">
+              <div className="vm-glass" aria-hidden="true" />
+              {shelves.map((row, rowIdx) => (
+                <div key={rowIdx} className="vm-shelf-row">
+                  <div className="vm-shelf-items">
+                    {row.map((project) => (
+                      <div key={project.id} className="vm-slot">
+                        <ProjectBox
+                          project={project}
+                          selected={project.id === selectedId}
+                          onSelect={setSelectedId}
+                        />
+                        <span
+                          className={`vm-slot-light${project.id === selectedId ? ' vm-slot-light--on' : ''}`}
+                          aria-hidden="true"
+                        />
+                      </div>
+                    ))}
+                  </div>
+                  <div className="vm-shelf" aria-hidden="true" />
+                </div>
+              ))}
+            </div>
 
-        <div className="grid md:grid-cols-2 gap-6 mt-6">
-          {otherProjects.map((project, i) => (
-            <OtherProjectCard key={project.title} project={project} inView={inView} index={i} />
-          ))}
+            {/* Control panel */}
+            <div className="vm-panel">
+              <div className="vm-select" role="radiogroup" aria-label="Select a project">
+                <p className="vm-select-title">Select</p>
+                <div className="vm-select-list">
+                  {projects.map((project) => {
+                    const Icon = project.icon;
+                    const isSelected = project.id === selectedId;
+                    return (
+                      <button
+                        key={project.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={isSelected}
+                        onClick={() => setSelectedId(project.id)}
+                        className={`vm-select-item${isSelected ? ' vm-select-item--selected' : ''}`}
+                        style={{ '--vm-accent': project.color }}
+                      >
+                        <Icon size={15} aria-hidden="true" />
+                        <span className="vm-select-name">{project.title}</span>
+                        <span className="vm-radio" aria-hidden="true" />
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={dispense}
+                disabled={dispensing}
+                className="vm-dispense"
+                aria-label={`Dispense ${selected.title}`}
+              >
+                <Download size={20} aria-hidden="true" />
+                {dispensing ? 'Dispensing…' : 'Dispense Project'}
+              </button>
+
+              <div className="vm-vents" aria-hidden="true"><span /><span /><span /><span /></div>
+            </div>
+          </div>
+
+          {/* Dispensing tray */}
+          <div className="vm-tray">
+            <div className="vm-tray-light" aria-hidden="true" />
+            {dispensing && (
+              <div
+                className="vm-drop"
+                style={{ '--vm-accent': selected.color }}
+                aria-hidden="true"
+              >
+                <selected.icon size={22} />
+                <span>{selected.title}</span>
+              </div>
+            )}
+            <motion.div
+              key={dispensed.id}
+              initial={reduceMotion ? false : { opacity: 0, y: -26, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <TrayCard project={dispensed} />
+            </motion.div>
+            <RobotMascot />
+          </div>
+
+          <div className="vm-base" aria-hidden="true">
+            <span className="vm-speaker" />
+          </div>
+        </motion.div>
+
+        <div className="vm-next">
+          <a href="#opensource">
+            Next section <ArrowDown size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>
