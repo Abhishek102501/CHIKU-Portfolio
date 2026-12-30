@@ -101,6 +101,16 @@ const inquora = {
 
 const otherProjects = [
   {
+    title: 'Alumnx FDE Agent',
+    icon: Bot,
+    color: '#00ff87',
+    description:
+      'WhatsApp-style AI agent for the Alumnx FDE Talent Hunt: knowledge-base chat with citations and token/cost tracking, resume upload with MCP job matching and re-ranking, and an analytics dashboard separating human vs AI sentiment.',
+    tech: ['FastAPI', 'React', 'SQLite', 'MCP', 'Gemini', 'Render'],
+    github: 'https://github.com/Abhishek102501/alumnx-fde-agent',
+    demo: 'https://alumnx-fde-agent-jk0i.onrender.com',
+  },
+  {
     title: 'BrandVerse',
     icon: Shirt,
     color: '#bf00ff',
