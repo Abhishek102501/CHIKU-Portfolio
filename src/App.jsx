@@ -10,7 +10,7 @@ import PortfolioCompanion from './companion';
 // so first load only pays for what is on screen.
 const About = lazy(() => import('./components/About'));
 const Experience = lazy(() => import('./components/Experience'));
-const Projects = lazy(() => import('./components/Projects'));
+const Projects = lazy(() => import('./components/projects/ProjectsSection'));
 const OpenSource = lazy(() => import('./components/OpenSource'));
 const Skills = lazy(() => import('./components/Skills'));
 const Education = lazy(() => import('./components/Education'));
@@ -59,7 +59,7 @@ export default function App() {
       seen.add(id);
       const obs = new IntersectionObserver(
         ([entry]) => { if (entry.isIntersecting) setActiveSection(id); },
-        { threshold: 0.3 }
+        { rootMargin: '-45% 0px -45% 0px' } // whichever section crosses mid-screen, however tall it is
       );
       obs.observe(el);
       observers.push(obs);

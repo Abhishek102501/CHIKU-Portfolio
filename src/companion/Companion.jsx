@@ -7,6 +7,7 @@ import ChatPanel from './ChatPanel';
 import BookingExperience from './booking/BookingExperience';
 import { useChikuVoice } from './voice/useChikuVoice';
 import { connectMusic } from './robot/musicAdapter';
+import { commentaryOn, onChikuSay } from './say';
 
 const store = {
   get: (k) => { try { return sessionStorage.getItem(`companion:${k}`); } catch { return null; } },
@@ -137,7 +138,7 @@ export default function Companion({ activeSection, musicController, dancing = tr
   // One remark per section per visit
   useEffect(() => {
     const line = cfg.remarks[activeSection];
-    if (!line || hidden || busy || menu || openRef.current || webgl !== 'ready' || store.get(`seen-${activeSection}`)) return undefined;
+    if (!line || (activeSection === 'projects' && !commentaryOn()) || hidden || busy || menu || openRef.current || webgl !== 'ready' || store.get(`seen-${activeSection}`)) return undefined;
     const t = setTimeout(() => {
       if (openRef.current) return;
       store.set(`seen-${activeSection}`, '1'); setBubble(line);
@@ -148,9 +149,19 @@ export default function Companion({ activeSection, musicController, dancing = tr
 
   useEffect(() => {
     if (!bubble) return undefined;
-    const t = setTimeout(() => setBubble(null), 9000);
+    const t = setTimeout(() => setBubble(null), activeSection === 'projects' ? 5000 : 9000); // short where cards sit behind it
     return () => clearTimeout(t);
   }, [bubble]);
+
+  // Lines sent by the page, such as a remark about the project just picked. null clears the bubble.
+  const free = !hidden && !busy && !menu && !open;
+  useEffect(() => onChikuSay((line) => {
+    if (!line) { setBubble(null); return; }
+    if (!free) return;
+    setBubble(line);
+    const me = canvas.current?.getBoundingClientRect();
+    act()?.play('pointing', { direction: { x: me && me.left + me.width / 2 < window.innerWidth / 2 ? 1 : -1, y: 0.55 } });
+  }), [free]);
 
   const openMenu = () => { setBubble(null); setMenu(true); act()?.poke(); act()?.play('greeting'); };
   const openChat = () => { setBubble(null); setMenu(false); setOpen(true); act()?.poke(); if (!act()?.busy) act()?.play('happy'); };
