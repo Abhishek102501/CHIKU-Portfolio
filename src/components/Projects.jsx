@@ -1,20 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import {
+  AnimatePresence, motion, animate, useMotionValue, useMotionValueEvent, useReducedMotion,
+} from 'framer-motion';
 import {
   Github, ExternalLink, Mountain, FileSearch, ArrowRight, ArrowDown,
   Satellite, Waves, TrendingUp, Upload, Scissors, Sparkles, X,
   Database, MessageSquare, Shirt, Users, UtensilsCrossed, ChevronLeft,
   NotebookPen, Radio, Bot, Landmark, Orbit, Briefcase, Stethoscope,
-  ChevronRight, Expand, Lock,
+  ChevronRight, Lock, Maximize2,
 } from 'lucide-react';
 import './Projects.css';
 
-/* CHIKU's Project Vault — holographic archive terminal.
-   Project data preserved from the previous showcase (truthful links only):
-   CampusBridge repo was deleted (no dead link), Alumnx demo not deployed yet
-   ("Demo soon"), GitHub Doctor is a CLI (source only). No screenshots exist
-   in the repo, so the display uses an architecture/identity visual built
-   from each project's real stack — never a fake screenshot. */
+/* CHIKU Project Orbit — 3D circular album carousel.
+   Real circular math: each card sits on a circle (angle = offset * 36deg,
+   x = R*sin, z = R*(cos-1), rotateY = angle), offset wrapped to [-5, 5] so
+   rotation loops infinitely in both directions with no jump. Position is a
+   continuous float driven by drag inertia + spring snapping.
+   Project data preserved truthfully: CampusBridge repo deleted (no dead
+   link), Alumnx demo not deployed ("Demo soon"), GitHub Doctor is a CLI
+   (source only). No screenshots exist in the repo, so card artwork is a
+   premium project-identity visual from each project's real stack/icon —
+   never a fake screenshot. */
 const projects = [
   {
     id: 'alumnx', title: 'Alumnx FDE Agent', category: 'AI Agent', status: 'DEMO SOON',
@@ -120,82 +126,70 @@ const projects = [
   },
 ];
 
+const COUNT = projects.length;
+const STEP_DEG = 360 / COUNT;
 const STATUS_CLASS = { LIVE: 'live', 'OPEN SOURCE': 'open', SOURCE: 'source', 'DEMO SOON': 'soon', 'REPO PRIVATE': 'private' };
 
-function ProjectDirectory({ selectedId, onSelect, listRef }) {
-  return (
-    <nav className="vault-directory" aria-label="Project directory">
-      <p className="vault-panel-label">Project Directory</p>
-      <div className="vault-dir-list" role="listbox" aria-label="Projects" ref={listRef}>
-        {projects.map((p, i) => {
-          const Icon = p.icon;
-          const active = p.id === selectedId;
-          return (
-            <button key={p.id} type="button" role="option" aria-selected={active}
-              data-project-id={p.id} onClick={() => onSelect(p.id)}
-              className={`vault-dir-item${active ? ' is-active' : ''}`}
-              style={{ '--vault-accent': p.color }}>
-              <span className="vault-dir-index">{String(i + 1).padStart(2, '0')}</span>
-              <Icon size={16} aria-hidden="true" className="vault-dir-icon" />
-              <span className="vault-dir-text">
-                <span className="vault-dir-name">{p.title}</span>
-                <span className="vault-dir-cat">{p.category} · {p.tech[0]}</span>
-              </span>
-              <span className={`vault-status vault-status--${STATUS_CLASS[p.status]}`}>{p.status}</span>
-              <span className="vault-dir-bar" aria-hidden="true" />
-            </button>
-          );
-        })}
-      </div>
-    </nav>
-  );
+/* Wrap an index offset to the shortest path around the circle: [-5, 5]. */
+function wrapOffset(offset) {
+  let o = offset % COUNT;
+  if (o > COUNT / 2) o -= COUNT;
+  if (o < -COUNT / 2) o += COUNT;
+  return o;
 }
+const indexAt = (pos) => ((Math.round(pos) % COUNT) + COUNT) % COUNT;
 
-/* Identity/architecture visual — clearly a schematic, not a screenshot. */
-function HolographicVisual({ project }) {
+/* Premium identity artwork (no repo screenshots exist): orbit ring, icon
+   core, real stack nodes — clearly an identity visual, not a screenshot. */
+function ProjectArtwork({ project, large = false }) {
   const Icon = project.icon;
   const nodes = project.architecture || project.tech.slice(0, 4).map((t) => ({ icon: null, label: t }));
   return (
-    <div className="vault-visual" style={{ '--vault-accent': project.color }} aria-hidden="true">
-      <div className="vault-visual-grid" />
-      <div className="vault-visual-core">
-        <span className="vault-visual-ring" />
-        <span className="vault-visual-icon"><Icon size={34} /></span>
+    <div className={`orbit-art${large ? ' orbit-art--large' : ''}`} style={{ '--orbit-accent': project.color }} aria-hidden="true">
+      <div className="orbit-art-grid" />
+      <div className="orbit-art-glow" />
+      <div className="orbit-art-core">
+        <span className="orbit-art-ring" />
+        <span className="orbit-art-ring orbit-art-ring--2" />
+        <span className="orbit-art-icon"><Icon size={large ? 52 : 40} /></span>
       </div>
-      <div className="vault-visual-nodes">
-        {nodes.map(({ icon: NodeIcon, label }, i) => (
-          <span key={label} className="vault-node" style={{ '--node-i': i }}>
-            {NodeIcon ? <NodeIcon size={12} /> : <span className="vault-node-dot" />}
-            {label}
-            {project.isPipeline && i < nodes.length - 1 && <ArrowRight size={11} className="vault-node-arrow" />}
+      <div className="orbit-art-nodes">
+        {nodes.slice(0, large ? 5 : 4).map(({ icon: NodeIcon, label }, i) => (
+          <span key={label} className="orbit-node" style={{ '--node-i': i }}>
+            {NodeIcon ? <NodeIcon size={11} /> : <span className="orbit-node-dot" />}
+            <span className="orbit-node-label">{label}</span>
+            {project.isPipeline && i < nodes.length - 1 && <ArrowRight size={10} className="orbit-node-arrow" />}
           </span>
         ))}
       </div>
-      <p className="vault-visual-tag">{project.flowLabel || 'System schematic'}</p>
+      <span className="orbit-art-tag">{project.flowLabel || project.category}</span>
+      <span className="orbit-art-shine" />
     </div>
   );
 }
 
-function ProjectLinks({ project }) {
+function ProjectLinks({ project, big = false }) {
   return (
-    <div className="vault-links">
+    <div className={`orbit-links${big ? ' orbit-links--big' : ''}`}>
       {project.github && (
-        <a href={project.github} target="_blank" rel="noreferrer" className="vault-btn vault-btn--github">
+        <a href={project.github} target="_blank" rel="noreferrer" className="orbit-btn orbit-btn--github"
+          onClick={(e) => e.stopPropagation()}>
           <Github size={16} aria-hidden="true" /> GitHub
         </a>
       )}
       {project.demo && (
-        <a href={project.demo} target="_blank" rel="noreferrer" className="vault-btn vault-btn--demo">
+        <a href={project.demo} target="_blank" rel="noreferrer" className="orbit-btn orbit-btn--demo"
+          onClick={(e) => e.stopPropagation()}>
           <ExternalLink size={16} aria-hidden="true" /> {project.demoLabel || 'Live Demo'}
         </a>
       )}
       {project.demoSoon && (
-        <span className="vault-btn vault-btn--soon" aria-disabled="true" title="Deployment in progress">
+        <span className="orbit-btn orbit-btn--soon" aria-disabled="true" title="Deployment in progress">
           <ExternalLink size={16} aria-hidden="true" /> Demo soon
         </span>
       )}
       {!project.github && !project.demo && (
-        <span className="vault-btn vault-btn--soon" aria-disabled="true">
+        <span className="orbit-btn orbit-btn--soon" aria-disabled="true">
           <Lock size={15} aria-hidden="true" /> Repository not public
         </span>
       )}
@@ -203,118 +197,91 @@ function ProjectLinks({ project }) {
   );
 }
 
-function HolographicDisplay({ project, scanning, reduceMotion, onExpand }) {
+/* One album card positioned on the circle by real circular transforms. */
+function OrbitCard({ project, offset, radius, expanded, dimmed, reduceMotion, onActivate }) {
+  const angle = offset * STEP_DEG;
+  const rad = (angle * Math.PI) / 180;
+  const x = Math.sin(rad) * radius;
+  const z = (Math.cos(rad) - 1) * radius;
+  const abs = Math.abs(offset);
+  const visible = abs <= 3.4;
+  const centered = abs < 0.5;
   return (
-    <div className="vault-display" style={{ '--vault-accent': project.color }}>
-      {scanning && !reduceMotion && <div className="vault-scanline" aria-hidden="true" />}
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.article key={project.id} className="vault-display-inner" aria-live="polite"
-          initial={reduceMotion ? false : { opacity: 0, y: 10, filter: 'blur(4px)' }}
-          animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          exit={reduceMotion ? undefined : { opacity: 0, y: -8, filter: 'blur(4px)' }}
-          transition={{ duration: reduceMotion ? 0 : 0.32, ease: [0.16, 1, 0.3, 1] }}>
-          <HolographicVisual project={project} />
-          <div className="vault-display-body">
-            <div className="vault-display-head">
-              <div>
-                <h3>{project.title}</h3>
-                <p className="vault-subtitle">{project.subtitle}</p>
-              </div>
-              {project.badge && <span className="vault-badge">{project.badge}</span>}
-            </div>
-            <p className="vault-desc">{project.description}</p>
-            {project.details && (
-              <ul className="vault-highlights">
-                {project.details.slice(0, 3).map((d) => (
-                  <li key={d}><ArrowRight size={11} aria-hidden="true" />{d}</li>
-                ))}
-              </ul>
-            )}
-            <div className="vault-chips">
-              {project.tech.slice(0, 6).map((t) => <span key={t} className="vault-chip">{t}</span>)}
-              {project.tech.length > 6 && <span className="vault-chip vault-chip--more">+{project.tech.length - 6}</span>}
-            </div>
-            <div className="vault-display-actions">
-              <ProjectLinks project={project} />
-              <button type="button" className="vault-expand" onClick={onExpand}
-                aria-haspopup="dialog" aria-label={`Open full case study for ${project.title}`}>
-                <Expand size={15} aria-hidden="true" /> Case study
-              </button>
-            </div>
-          </div>
-        </motion.article>
-      </AnimatePresence>
-    </div>
+    <motion.button
+      type="button"
+      className={`orbit-card${centered ? ' is-centered' : ''}`}
+      style={{
+        '--orbit-accent': project.color,
+        transform: `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, 0, ${z.toFixed(1)}px) rotateY(${angle.toFixed(2)}deg)`,
+        zIndex: 100 - Math.round(abs * 10),
+        opacity: expanded || !visible ? 0 : dimmed ? 0.25 : Math.max(0.18, 1 - abs * 0.26),
+        filter: `brightness(${(1 - Math.min(abs, 3) * 0.16).toFixed(2)})${dimmed && !reduceMotion ? ' blur(3px)' : ''}`,
+        pointerEvents: visible && !expanded ? 'auto' : 'none',
+        visibility: visible ? 'visible' : 'hidden',
+      }}
+      onClick={() => onActivate(project, offset)}
+      aria-label={centered ? `Expand ${project.title}` : `Bring ${project.title} to center`}
+      aria-hidden={!visible}
+      tabIndex={visible ? 0 : -1}
+      data-project-id={project.id}
+    >
+      <motion.span className="orbit-card-art" layoutId={reduceMotion ? undefined : `orbit-art-${project.id}`}>
+        <ProjectArtwork project={project} />
+      </motion.span>
+      <span className="orbit-card-meta">
+        <motion.span className="orbit-card-title" layoutId={reduceMotion ? undefined : `orbit-title-${project.id}`}>
+          {project.title}
+        </motion.span>
+        <span className="orbit-card-sub">{project.category} · {project.tech.slice(0, 2).join(' · ')}</span>
+        <span className="orbit-card-foot">
+          <span className={`orbit-status orbit-status--${STATUS_CLASS[project.status]}`}>{project.status}</span>
+          {project.github && <Github size={13} aria-hidden="true" className="orbit-card-avail" />}
+          {project.demo && <ExternalLink size={13} aria-hidden="true" className="orbit-card-avail" />}
+          {centered && <span className="orbit-card-open"><Maximize2 size={12} aria-hidden="true" /> Open</span>}
+        </span>
+      </span>
+      <span className="orbit-card-reflection" aria-hidden="true" />
+    </motion.button>
   );
 }
 
-/* CHIKU presence: typographic console + status light. The real CHIKU is the
-   site's Three.js companion; no imitation robot is drawn here. */
-function ChikuVaultAssistant({ project, activated, scanning }) {
-  const message = !activated
-    ? 'Vault standby…'
-    : scanning
-      ? 'Retrieving project information…'
-      : project.chiku;
-  return (
-    <aside className="vault-chiku" aria-label="CHIKU, vault operator">
-      <p className="vault-panel-label">Vault Operator</p>
-      <p className="vault-chiku-name">CHIKU<span>.</span></p>
-      <p className="vault-chiku-role">
-        <span className={`vault-chiku-light${activated ? ' is-on' : ''}`} aria-hidden="true" />
-        {activated ? 'Archive online' : 'Standby'}
-      </p>
-      <div className="vault-chiku-msg" aria-live="polite">
-        <p>“{message}”</p>
-      </div>
-      <dl className="vault-chiku-meta">
-        <div><dt>Record</dt><dd>{project.title}</dd></div>
-        <div><dt>Class</dt><dd>{project.category}</dd></div>
-        <div><dt>Access</dt><dd>{project.status}</dd></div>
-      </dl>
-    </aside>
-  );
-}
-
-function ProjectDetailsDialog({ project, onClose }) {
+/* Expanded showcase: grows in-place inside the section, sharing artwork and
+   title elements with the card it came from. Not a modal or new page. */
+function ExpandedProject({ project, reduceMotion, onClose }) {
   const closeRef = useRef(null);
-  useEffect(() => {
-    closeRef.current?.focus();
-    const onKey = (e) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', onKey);
-    const prevOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', onKey);
-      document.documentElement.style.overflow = prevOverflow;
-    };
-  }, [onClose]);
-  if (!project) return null;
-  const Icon = project.icon;
+  useEffect(() => { closeRef.current?.focus(); }, []);
   return (
-    <div className="vault-dialog-backdrop" onClick={onClose}>
-      <div className="vault-dialog" role="dialog" aria-modal="true"
-        aria-label={`${project.title} case study`} onClick={(e) => e.stopPropagation()}
-        style={{ '--vault-accent': project.color }}>
-        <button ref={closeRef} type="button" className="vault-dialog-close" onClick={onClose} aria-label="Close case study">
-          <X size={18} aria-hidden="true" />
-        </button>
-        <div className="vault-display-head">
-          <span className="vault-dialog-icon"><Icon size={22} aria-hidden="true" /></span>
-          <div>
-            <h3>{project.title}</h3>
-            <p className="vault-subtitle">{project.subtitle}</p>
-          </div>
-          <span className={`vault-status vault-status--${STATUS_CLASS[project.status]}`}>{project.status}</span>
+    <motion.article
+      className="orbit-expanded"
+      style={{ '--orbit-accent': project.color }}
+      initial={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.86, y: 24 }}
+      animate={{ opacity: 1, scale: 1, y: 0 }}
+      exit={reduceMotion ? { opacity: 0 } : { opacity: 0, scale: 0.88, y: 18 }}
+      transition={reduceMotion ? { duration: 0.12 } : { type: 'spring', stiffness: 210, damping: 26 }}
+      aria-label={`${project.title} details`}
+    >
+      <button ref={closeRef} type="button" className="orbit-close" onClick={onClose}
+        aria-label={`Close ${project.title} and return to carousel`}>
+        <X size={18} aria-hidden="true" />
+      </button>
+      <motion.div className="orbit-expanded-art" layoutId={reduceMotion ? undefined : `orbit-art-${project.id}`}>
+        <ProjectArtwork project={project} large />
+      </motion.div>
+      <div className="orbit-expanded-body">
+        <div className="orbit-expanded-head">
+          <motion.h3 layoutId={reduceMotion ? undefined : `orbit-title-${project.id}`}>{project.title}</motion.h3>
+          <span className={`orbit-status orbit-status--${STATUS_CLASS[project.status]}`}>{project.status}</span>
+          {project.badge && <span className="orbit-badge">{project.badge}</span>}
         </div>
-        <p className="vault-desc">{project.description}</p>
+        <p className="orbit-expanded-sub">{project.subtitle}</p>
+        <p className="orbit-expanded-desc">{project.description}</p>
         {project.architecture && (
           <>
-            <p className="vault-panel-label">{project.flowLabel}</p>
-            <div className="vault-flow">
+            <p className="orbit-panel-label">{project.flowLabel || 'Architecture'}</p>
+            <div className="orbit-flow">
               {project.architecture.map(({ icon: StepIcon, label }, i) => (
-                <span key={label} className="vault-flow-step-wrap">
-                  <span className="vault-flow-step"><StepIcon size={13} aria-hidden="true" />{label}</span>
+                <span key={label} className="orbit-flow-wrap">
+                  <span className="orbit-flow-step"><StepIcon size={13} aria-hidden="true" />{label}</span>
                   {project.isPipeline && i < project.architecture.length - 1 && <ArrowRight size={12} aria-hidden="true" />}
                 </span>
               ))}
@@ -323,167 +290,240 @@ function ProjectDetailsDialog({ project, onClose }) {
         )}
         {project.details && (
           <>
-            <p className="vault-panel-label">Key highlights</p>
-            <ul className="vault-highlights vault-highlights--full">
-              {project.details.map((d) => <li key={d}><ArrowRight size={11} aria-hidden="true" />{d}</li>)}
+            <p className="orbit-panel-label">Features &amp; technical highlights</p>
+            <ul className="orbit-highlights">
+              {project.details.map((d) => (
+                <li key={d}><ArrowRight size={11} aria-hidden="true" />{d}</li>
+              ))}
             </ul>
           </>
         )}
-        <p className="vault-panel-label">Technology</p>
-        <div className="vault-chips">
-          {project.tech.map((t) => <span key={t} className="vault-chip">{t}</span>)}
+        <p className="orbit-panel-label">Technology</p>
+        <div className="orbit-chips">
+          {project.tech.map((t) => <span key={t} className="orbit-chip">{t}</span>)}
         </div>
-        <ProjectLinks project={project} />
+        <ProjectLinks project={project} big />
         {!project.github && !project.demo && (
-          <p className="vault-note">Repository not public — happy to walk through it on request.</p>
+          <p className="orbit-note">Repository not public — happy to walk through it on request.</p>
         )}
       </div>
-    </div>
-  );
-}
-
-function MobileProjectSelector({ selectedId, onSelect, index, onStep }) {
-  const listRef = useRef(null);
-  useEffect(() => {
-    listRef.current?.querySelector(`[data-project-id="${selectedId}"]`)
-      ?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }, [selectedId]);
-  return (
-    <div className="vault-mobile-selector">
-      <button type="button" className="vault-step" onClick={() => onStep(-1)} aria-label="Previous project">
-        <ChevronLeft size={20} aria-hidden="true" />
-      </button>
-      <div className="vault-mobile-list" ref={listRef} role="listbox" aria-label="Projects">
-        {projects.map((p) => {
-          const Icon = p.icon;
-          const active = p.id === selectedId;
-          return (
-            <button key={p.id} type="button" role="option" aria-selected={active}
-              data-project-id={p.id} onClick={() => onSelect(p.id)}
-              className={`vault-mobile-chip${active ? ' is-active' : ''}`}
-              style={{ '--vault-accent': p.color }}>
-              <Icon size={15} aria-hidden="true" />{p.title}
-            </button>
-          );
-        })}
-      </div>
-      <button type="button" className="vault-step" onClick={() => onStep(1)} aria-label="Next project">
-        <ChevronRight size={20} aria-hidden="true" />
-      </button>
-      <span className="vault-mobile-count" aria-hidden="true">{index + 1} / {projects.length}</span>
-    </div>
+    </motion.article>
   );
 }
 
 export default function Projects() {
-  const sectionRef = useRef(null);
-  const dirListRef = useRef(null);
   const reduceMotion = useReducedMotion();
-  const [activated, setActivated] = useState(false);
-  const [inViewport, setInViewport] = useState(false);
-  const [selectedId, setSelectedId] = useState('alumnx');
-  const [scanning, setScanning] = useState(false);
-  const [dialogOpen, setDialogOpen] = useState(false);
-  const scanTimer = useRef(null);
+  const stageRef = useRef(null);
+  const pos = useMotionValue(0);            // continuous position, in project units
+  const [renderPos, setRenderPos] = useState(0);
+  const [expandedId, setExpandedId] = useState(null);
+  const [stageW, setStageW] = useState(960);
+  const animRef = useRef(null);
+  const dragRef = useRef(null);
+  const suppressClick = useRef(false);
+  const expandTimer = useRef(null);
+  const wheelTimer = useRef(null);
 
-  const index = useMemo(() => projects.findIndex((p) => p.id === selectedId), [selectedId]);
-  const project = projects[index] || projects[0];
+  useMotionValueEvent(pos, 'change', (v) => setRenderPos(v));
 
-  /* Activation once on first visibility; inViewport pauses ambient motion. */
   useEffect(() => {
-    const el = sectionRef.current;
+    const el = stageRef.current;
     if (!el) return undefined;
-    const obs = new IntersectionObserver(([entry]) => {
-      setInViewport(entry.isIntersecting);
-      if (entry.isIntersecting) setActivated(true);
-    }, { threshold: 0.18 });
-    obs.observe(el);
-    return () => obs.disconnect();
+    const ro = new ResizeObserver(([entry]) => setStageW(entry.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
   }, []);
 
-  useEffect(() => () => clearTimeout(scanTimer.current), []);
+  useEffect(() => () => {
+    animRef.current?.stop();
+    clearTimeout(expandTimer.current);
+    clearTimeout(wheelTimer.current);
+  }, []);
 
-  const select = useCallback((id) => {
-    setSelectedId((prev) => {
-      if (prev === id) return prev;
-      if (!reduceMotion) {
-        setScanning(true);
-        clearTimeout(scanTimer.current);
-        scanTimer.current = setTimeout(() => setScanning(false), 480);
-      }
-      return id;
+  const cardW = Math.max(196, Math.min(296, stageW * 0.30));
+  const radius = cardW * 1.62;
+  const pxPerCard = cardW * 0.82;
+  const selectedIndex = indexAt(renderPos);
+  const selected = projects[selectedIndex];
+  const expanded = expandedId ? projects.find((p) => p.id === expandedId) : null;
+
+  const springTo = useCallback((target, velocity = 0) => {
+    animRef.current?.stop();
+    if (reduceMotion) { pos.set(target); return; }
+    animRef.current = animate(pos, target, {
+      type: 'spring', stiffness: 130, damping: 24, mass: 0.9,
+      velocity, restDelta: 0.001, restSpeed: 0.01,
     });
-  }, [reduceMotion]);
+  }, [pos, reduceMotion]);
 
   const step = useCallback((dir) => {
-    const next = projects[(index + dir + projects.length) % projects.length];
-    select(next.id);
-  }, [index, select]);
+    setExpandedId(null);
+    springTo(Math.round(pos.get()) + dir);
+  }, [pos, springTo]);
 
-  /* Arrow-key navigation within the directory / mobile selector. */
-  const onKeyDown = (e) => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowRight' && e.key !== 'ArrowUp' && e.key !== 'ArrowLeft') return;
-    const target = e.target.closest('[data-project-id]');
-    if (!target) return;
-    e.preventDefault();
-    const dir = (e.key === 'ArrowDown' || e.key === 'ArrowRight') ? 1 : -1;
-    const next = projects[(index + dir + projects.length) % projects.length];
-    select(next.id);
-    requestAnimationFrame(() => {
-      sectionRef.current?.querySelectorAll(`[data-project-id="${next.id}"]`)
-        .forEach((el) => { if (el.offsetParent !== null) el.focus(); });
-    });
+  const goToIndex = useCallback((i) => {
+    const target = pos.get() + wrapOffset(i - pos.get());
+    springTo(Math.round(target));
+    return target;
+  }, [pos, springTo]);
+
+  const activate = useCallback((project, offset) => {
+    if (suppressClick.current) return;
+    const i = projects.findIndex((p) => p.id === project.id);
+    if (Math.abs(offset) >= 0.5) {
+      goToIndex(i);
+      clearTimeout(expandTimer.current);
+      expandTimer.current = setTimeout(() => setExpandedId(project.id), reduceMotion ? 0 : 420);
+    } else {
+      setExpandedId(project.id);
+    }
+  }, [goToIndex, reduceMotion]);
+
+  /* Drag with inertia: pointer velocity carries into a spring snap. */
+  const onPointerDown = (e) => {
+    if (expandedId || e.button > 0) return;
+    animRef.current?.stop();
+    clearTimeout(expandTimer.current);
+    dragRef.current = {
+      id: e.pointerId, startX: e.clientX, startPos: pos.get(),
+      lastX: e.clientX, lastT: performance.now(), velocity: 0, moved: 0,
+    };
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+  };
+  const onPointerMove = (e) => {
+    const d = dragRef.current;
+    if (!d || e.pointerId !== d.id) return;
+    const dx = e.clientX - d.startX;
+    d.moved = Math.max(d.moved, Math.abs(dx));
+    const now = performance.now();
+    const dt = Math.max(1, now - d.lastT);
+    const instV = (-(e.clientX - d.lastX) / pxPerCard) / (dt / 1000); // cards/sec
+    d.velocity = d.velocity * 0.7 + instV * 0.3;
+    d.lastX = e.clientX; d.lastT = now;
+    pos.set(d.startPos - dx / pxPerCard);
+  };
+  const endDrag = (e) => {
+    const d = dragRef.current;
+    if (!d || e.pointerId !== d.id) return;
+    dragRef.current = null;
+    if (d.moved > 7) {
+      suppressClick.current = true;
+      setTimeout(() => { suppressClick.current = false; }, 60);
+    }
+    if (reduceMotion) { pos.set(Math.round(pos.get())); return; }
+    const projected = pos.get() + d.velocity * 0.16; // momentum carry
+    springTo(Math.round(projected), d.velocity);
   };
 
-  const touch = useRef(null);
-  const onTouchStart = (e) => { touch.current = e.touches[0].clientX; };
-  const onTouchEnd = (e) => {
-    if (touch.current == null) return;
-    const dx = e.changedTouches[0].clientX - touch.current;
-    touch.current = null;
-    if (Math.abs(dx) > 56) step(dx < 0 ? 1 : -1);
+  /* Trackpad horizontal gesture; vertical page scroll is never hijacked. */
+  const onWheel = (e) => {
+    if (expandedId) return;
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    animRef.current?.stop();
+    pos.set(pos.get() + e.deltaX / (pxPerCard * 1.6));
+    clearTimeout(wheelTimer.current);
+    wheelTimer.current = setTimeout(() => springTo(Math.round(pos.get())), 130);
+  };
+
+  const onKeyDown = (e) => {
+    if (e.key === 'Escape' && expandedId) { setExpandedId(null); return; }
+    if (expandedId) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    else if (e.key === 'Enter' && e.target === stageRef.current) {
+      e.preventDefault(); setExpandedId(selected.id);
+    }
   };
 
   return (
-    <section id="projects" ref={sectionRef} className="relative py-12 grid-bg pl-6 sm:pl-10 md:pl-24">
+    <section id="projects" className="relative py-12 grid-bg pl-6 sm:pl-10 md:pl-24">
       <div className="absolute inset-0 pointer-events-none" style={{
         background: 'radial-gradient(ellipse 50% 50% at 90% 20%, rgba(191,0,255,0.05) 0%, transparent 60%)',
       }} />
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-12" onKeyDown={onKeyDown}>
-        <div className="mb-5">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-12">
+        <div className="mb-4">
           <p className="text-xs font-mono text-cyan-400/60 tracking-[0.3em] uppercase mb-2">03 / Projects</p>
-          <h2 className="vault-heading"><span className="vault-heading-bar" aria-hidden="true" />CHIKU’s Project Vault</h2>
-          <p className="vault-heading-sub">Vault unlocked. Explore Abhishek’s work — select a record, CHIKU retrieves it.</p>
+          <h2 className="orbit-heading"><span className="orbit-heading-bar" aria-hidden="true" />CHIKU Project Orbit</h2>
+          <p className="orbit-heading-sub" aria-live="polite">
+            <span className="orbit-chiku-tag">CHIKU</span> {expanded ? expanded.chiku : 'Spin the orbit, tap a project — I’ll open it up.'}
+          </p>
         </div>
 
-        <div className={`vault-terminal${activated ? ' is-activated' : ''}${inViewport && !reduceMotion ? ' is-live' : ''}`}
-          style={{ '--vault-accent': project.color }}>
-          <div className="vault-terminal-top" aria-hidden="true">
-            <span className="vault-top-dot" /><span className="vault-top-dot" /><span className="vault-top-dot vault-top-dot--orange" />
-            <span className="vault-top-title">CHIKU // PROJECT VAULT</span>
-            <span className="vault-top-status">{activated ? 'ARCHIVE ONLINE' : 'STANDBY'}</span>
-          </div>
+        <div
+          ref={stageRef}
+          className={`orbit-stage${expanded ? ' is-expanded' : ''}`}
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Projects carousel. Drag, swipe, or use arrow keys. Press Enter to expand the centered project."
+          tabIndex={0}
+          onKeyDown={onKeyDown}
+          onPointerDown={onPointerDown}
+          onPointerMove={onPointerMove}
+          onPointerUp={endDrag}
+          onPointerCancel={endDrag}
+          onWheel={onWheel}
+          style={{ '--orbit-accent': (expanded || selected).color, '--orbit-card-w': `${cardW}px` }}
+        >
+          <div className="orbit-floor" aria-hidden="true" />
+          <div className="orbit-ring" aria-hidden="true" />
+          {projects.map((p, i) => (
+            <OrbitCard
+              key={p.id}
+              project={p}
+              offset={wrapOffset(i - renderPos)}
+              radius={radius}
+              expanded={expandedId === p.id}
+              dimmed={Boolean(expanded)}
+              reduceMotion={reduceMotion}
+              onActivate={activate}
+            />
+          ))}
 
-          <MobileProjectSelector selectedId={selectedId} onSelect={select} index={index} onStep={step} />
+          <AnimatePresence>
+            {expanded && (
+              <ExpandedProject
+                key={expanded.id}
+                project={expanded}
+                reduceMotion={reduceMotion}
+                onClose={() => setExpandedId(null)}
+              />
+            )}
+          </AnimatePresence>
 
-          <div className="vault-body" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-            <ProjectDirectory selectedId={selectedId} onSelect={select} listRef={dirListRef} />
-            <HolographicDisplay project={project} scanning={scanning}
-              reduceMotion={reduceMotion} onExpand={() => setDialogOpen(true)} />
-            <ChikuVaultAssistant project={project} activated={activated} scanning={scanning} />
-          </div>
-
-          <div className="vault-terminal-base" aria-hidden="true">
-            <span className="vault-base-line" />
-          </div>
+          {!expanded && (
+            <>
+              <button type="button" className="orbit-arrow orbit-arrow--prev" onClick={() => step(-1)}
+                aria-label="Previous project" onPointerDown={(e) => e.stopPropagation()}>
+                <ChevronLeft size={22} aria-hidden="true" />
+              </button>
+              <button type="button" className="orbit-arrow orbit-arrow--next" onClick={() => step(1)}
+                aria-label="Next project" onPointerDown={(e) => e.stopPropagation()}>
+                <ChevronRight size={22} aria-hidden="true" />
+              </button>
+            </>
+          )}
         </div>
 
-        <div className="vault-next">
+        <div className="orbit-controls">
+          <span className="orbit-counter" aria-live="polite">
+            {String(selectedIndex + 1).padStart(2, '0')} / {String(COUNT).padStart(2, '0')} · {(expanded || selected).title}
+          </span>
+          <div className="orbit-dots" role="tablist" aria-label="Choose project">
+            {projects.map((p, i) => (
+              <button key={p.id} type="button" role="tab" aria-selected={i === selectedIndex}
+                aria-label={p.title} title={p.title}
+                className={`orbit-dot${i === selectedIndex ? ' is-active' : ''}`}
+                style={{ '--orbit-accent': p.color }}
+                onClick={() => { setExpandedId(null); goToIndex(i); }} />
+            ))}
+          </div>
+          <span className="orbit-hint">Drag · Swipe · Arrow keys</span>
+        </div>
+
+        <div className="orbit-next">
           <a href="#opensource">Next section <ArrowDown size={16} aria-hidden="true" /></a>
         </div>
       </div>
-
-      {dialogOpen && <ProjectDetailsDialog project={project} onClose={() => setDialogOpen(false)} />}
     </section>
   );
 }
