@@ -1,5 +1,6 @@
 /* Every project fact lives here. Text, tech and links come from each project's own README or package.json.
-   To add a real demo video, put the file in public/projects/<id>/ and set `video: '/projects/<id>/demo.mp4'`:
+   Each project has a 10s preview at public/projects/<id>/preview.mp4 (Ken Burns over real screenshots;
+   identity motion graphic where no screenshot exists), wired via `video:` below:
    the cards and the detail panel pick it up on their own.
    shots: [file name without extension, alt text]. Each needs <name>.webp (1280px wide) and <name>-sm.webp (640px). */
 const shots = (id, list) => list.map(([name, alt, position]) => ({
@@ -17,7 +18,7 @@ export const projects = [
     features: ['Study rooms joined by invite code', 'Notes several people can edit at once', 'Room chat with reactions, typing indicators and voice messages', 'Peer-to-peer voice lounge', 'AI study buddy for explanations, formulas and code', 'Shared task list for each room'],
     highlights: ['Notes sync through Yjs CRDTs in a TipTap editor, so there is no document locking', 'Socket.IO carries messages and the signalling for WebRTC audio', 'Firebase Authentication, verified on the server with the Admin SDK'],
     screenshots: shots('studix', [['welcome', 'Studix sign-up screen with the line “Spark your creative potential”', '43% 50%'], ['dashboard', 'Studix dashboard with Join Room and Create Room buttons'], ['ai-buddy', 'StudyBuddy AI answering inside a Studix study room']]),
-    video: null, liveUrl: 'https://studix-frontend.onrender.com/', githubUrl: `${GH}/Studix-Web-App`,
+    video: '/projects/studix/preview.mp4', liveUrl: 'https://studix-frontend.onrender.com/', githubUrl: `${GH}/Studix-Web-App`,
     chiku: 'This is where teamwork meets technology!',
   },
   {
@@ -29,7 +30,7 @@ export const projects = [
     features: ['Animated 3D companion with moods and gestures', 'Chat about projects, skills and experience', 'Meeting booking inside the page', 'Music player CHIKU can dance to', 'Reduced-motion support'],
     highlights: ['The robot is modelled in Three.js code and moved by damped springs', 'Three.js loads only after the page has rendered', 'If the 3D robot fails to load, the rest of the site keeps working'],
     screenshots: shots('chiku', [['home', 'CHIKU Portfolio home page with the orange robot in the corner', '20% 50%'], ['entrance', 'CHIKU the robot making his entrance on the home page']]),
-    video: null, liveUrl: 'https://chiku-frontend.onrender.com/', githubUrl: `${GH}/CHIKU-Portfolio`,
+    video: '/projects/chiku/preview.mp4', liveUrl: 'https://chiku-frontend.onrender.com/', githubUrl: `${GH}/CHIKU-Portfolio`,
     chiku: 'Hey, that’s me!',
   },
   {
@@ -41,7 +42,7 @@ export const projects = [
     features: ['Leads as a list or drag-and-drop Kanban board', 'Customer profiles with CSV export', 'Task board with due dates and email reminders', 'Dashboard for pipeline value, conversion and workload', 'Team invites with role-based access'],
     highlights: ['Queries, cache keys and file storage are all scoped to one tenant', 'Short-lived JWTs with rotating refresh tokens and replay protection', 'Redis caches dashboard data and falls back to PostgreSQL'],
     screenshots: shots('vantora', [['sign-in', 'Vantora CRM sign-in page'], ['create-workspace', 'Vantora CRM form for creating a company workspace']]),
-    video: null, liveUrl: null, githubUrl: `${GH}/Vantora-CRM`,
+    video: '/projects/vantora/preview.mp4', liveUrl: null, githubUrl: `${GH}/Vantora-CRM`,
     chiku: 'Let’s make customer management smarter.',
   },
   {
@@ -54,7 +55,7 @@ export const projects = [
     highlights: ['Built on the Python standard library alone', 'ETag caching keeps repeat scans light on the API rate limit', 'If some data can’t be fetched, the report shows how much was covered'],
     screenshots: shots('github-doctor', [['report', 'GitHub Doctor HTML report for a made-up sample profile', '50% 0%'], ['analytics', 'Repository analytics in a GitHub Doctor sample report']]),
     shotNote: 'Report generated from the project’s sample profile, not a real user.',
-    video: null, liveUrl: null, githubUrl: `${GH}/github-doctor`,
+    video: '/projects/github-doctor/preview.mp4', liveUrl: null, githubUrl: `${GH}/github-doctor`,
     chiku: 'Even your repositories need a health check!',
   },
   {
@@ -66,7 +67,7 @@ export const projects = [
     features: ['PDF upload and document library', 'Page-level citations on answers', 'Follow-up questions with conversation history', 'Private documents for each user'],
     highlights: ['PDF text → chunks → Gemini embeddings → vector search → cited answer', 'Uses MongoDB’s native $vectorSearch', 'Every query is filtered by user at the database layer'],
     screenshots: shots('inquora', [['home', 'Inquora home page showing a cited answer about a research paper'], ['workspace', 'Inquora workspace preview with a question, an answer and its sources', '50% 0%']]),
-    video: null, liveUrl: 'https://inquora-puce.vercel.app', githubUrl: `${GH}/Inquora`,
+    video: '/projects/inquora/preview.mp4', liveUrl: 'https://inquora-puce.vercel.app', githubUrl: `${GH}/Inquora`,
     chiku: 'Ask questions. Discover knowledge.',
   },
   {
@@ -78,31 +79,32 @@ export const projects = [
     features: ['Map-based command centre with risk zones', 'Risk scores that show their contributing factors', 'Incident and field reporting', 'What-if rainfall scenarios'],
     highlights: ['Next.js frontend, Spring Boot API and a separate Python ML service', 'PostGIS for geospatial data', 'A decision-support tool; it does not replace official decisions'],
     screenshots: shots('ner-shield', [['home', 'NER-SHIELD home page: “Predict disasters. Before they become disasters.”']]),
-    video: null, liveUrl: 'https://frontend1-six-xi.vercel.app', githubUrl: `${GH}/NER-SHIELD`,
+    video: '/projects/ner-shield/preview.mp4', liveUrl: 'https://frontend1-six-xi.vercel.app', githubUrl: `${GH}/NER-SHIELD`,
     chiku: 'Hackathon build. Serious engineering inside.',
   },
   {
     id: 'alumnx', title: 'Alumnx FDE Agent', tagline: 'Answers with receipts. Jobs that fit.', accent: '#10b981',
-    kind: 'AI agent', status: 'source',
+    kind: 'AI agent', status: 'live',
     description: 'A WhatsApp-style assistant for Alumnx AI Labs that answers from a knowledge base, matches resumes to jobs, and shows what each conversation costs.',
     problem: 'Learners need trustworthy answers about programs, and the team needs to see what people ask and how satisfied they are.',
     technologies: ['FastAPI', 'React', 'Gemini', 'MCP', 'SQLite', 'BM25'],
     features: ['Answers with section citations', 'Says so when an answer isn’t in the knowledge base', 'Resume upload with ranked job matches', 'Analytics for questions, tokens and cost'],
     highlights: ['Jobs arrive over MCP and are re-ranked by skills, title and experience', 'Human feedback and AI-judged sentiment are kept separate', 'Without a job feed connected, it shows sample jobs labelled as demo data'],
     screenshots: shots('alumnx', [['chat', 'Alumnx AI Assistant welcome screen with suggested questions']]),
-    video: null, liveUrl: null, githubUrl: `${GH}/alumnx-fde-agent`,
+    video: '/projects/alumnx/preview.mp4', liveUrl: 'https://alumnx-fde-agent-jk0i.onrender.com', githubUrl: `${GH}/alumnx-fde-agent`,
     chiku: 'Another AI? Fine, this one’s worth meeting.',
   },
   {
     id: 'orbit', title: 'orbit.ai', tagline: 'Find the right AI. Not just another AI.', accent: '#2dd4bf',
-    kind: 'AI tool discovery', status: 'live',
+    kind: 'AI tool discovery', status: 'source',
     description: 'Describe the job you need done and orbit.ai suggests AI tools from its catalog, with pages to browse, save and compare them.',
     problem: 'There are too many AI tools to test one by one. orbit.ai starts from the task instead of the tool name.',
     technologies: ['React', 'Vite', 'Context API'],
     features: ['Search by describing a task', 'Browse by category', 'Save tools and compare them', 'Light and dark themes'],
     highlights: ['State lives in React Context, with preferences saved in the browser', 'A smoke test renders every screen'],
     screenshots: shots('orbit', [['home', 'orbit.ai home page: “Find the right AI. Not just another AI.”'], ['trending', 'orbit.ai categories and trending tools']]),
-    video: null, liveUrl: 'https://orbit-ai-git-main-abhishek102501s-projects.vercel.app/', githubUrl: `${GH}/orbit.ai`,
+    // liveUrl null: the Vercel deployment sits behind login protection; restore when a public URL exists.
+    video: '/projects/orbit/preview.mp4', liveUrl: null, githubUrl: `${GH}/orbit.ai`,
     chiku: 'Every AI tool, one orbit.',
   },
   {
@@ -114,7 +116,7 @@ export const projects = [
     features: ['Brand directory with search and filters', 'Compare up to four brands', 'Favourites', 'Dark mode'],
     highlights: ['One setting switches between mock data and a live API', 'The Spring Boot backend is still in development'],
     screenshots: shots('brandverse', [['home', 'BrandVerse home page: “Find the fashion brands worth your wardrobe”']]),
-    video: null, liveUrl: 'https://brand-verse-ten.vercel.app/', githubUrl: `${GH}/BrandVerse`,
+    video: '/projects/brandverse/preview.mp4', liveUrl: 'https://brand-verse-ten.vercel.app/', githubUrl: `${GH}/BrandVerse`,
     chiku: 'Fashion, but make it full-stack.',
   },
   {
@@ -126,7 +128,7 @@ export const projects = [
     features: ['Hash-only certificate registry — no personal data on-chain', 'Owner-authorized issuers can issue each certificate once', 'Revocation for certificates issued in error', 'Public verification flow for anyone with the certificate', 'Honest not-configured state that sends nothing until a contract address is set'],
     highlights: ['CertChainRegistry contract compiled with Solidity 0.8.28, but not yet deployed — on-chain issue/verify activates after Sepolia deployment', 'Deployment is paused while the hosting workspace is suspended, so no live demo link is shown', 'No auth, backend, IPFS, QR or admin panel yet; the local index is per-device only'],
     screenshots: [],
-    video: null, liveUrl: null, githubUrl: `${GH}/Blockchain_Based_Academic_Certification`, icon: 'certificate',
+    video: '/projects/blockchain/preview.mp4', liveUrl: null, githubUrl: `${GH}/Blockchain_Based_Academic_Certification`, icon: 'certificate',
     chiku: 'Trust, transparency, and verification — no fake hashes here.',
   },
   {
@@ -134,7 +136,7 @@ export const projects = [
     kind: 'University automation', status: 'private',
     description: 'University-admin automation that combines multi-agent workflows, RAG over institutional documents and RPA to handle student service requests.',
     technologies: ['Python', 'FastAPI', 'RAG', 'Multi-Agent', 'RPA'], features: [], highlights: [], screenshots: [],
-    video: null, liveUrl: null, githubUrl: null, icon: 'campus',
+    video: '/projects/campusbridge/preview.mp4', liveUrl: null, githubUrl: null, icon: 'campus',
     chiku: 'This one stays sealed. Ask Abhishek for a walkthrough.',
   },
   {
@@ -143,7 +145,7 @@ export const projects = [
     description: 'The website customers use to explore a catering company’s services and cuisines and ask for a quote. I built the frontend.',
     technologies: ['React', 'Vite', 'Vercel'],
     features: ['Services, cuisines and gallery', 'Testimonials and FAQ', 'Quote-request form'], highlights: [], screenshots: [],
-    video: null, liveUrl: 'https://www.lalatrivedicateringservice.com', liveLabel: 'Visit site', githubUrl: null, icon: 'catering',
+    video: '/projects/catering/preview.mp4', liveUrl: 'https://www.lalatrivedicateringservice.com', liveLabel: 'Visit site', githubUrl: null, icon: 'catering',
     chiku: 'Real client. Real customers. Live site.',
   },
 ];

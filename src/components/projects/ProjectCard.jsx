@@ -18,7 +18,8 @@ function ProjectCard({ project, onOpen, wide = false }) {
   return (
     <motion.article className={`pj-card${wide ? ' pj-card--wide' : ''}`} style={{ '--pj-accent': project.accent }}
       whileHover={{ scale: wide ? 1.01 : 1.04 }} transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      onPointerEnter={start} onPointerLeave={stop}>
+      onPointerEnter={start} onPointerLeave={stop}
+      onFocus={() => setActive(true)} onBlur={stop}>
       <div className="pj-thumb">
         <ProjectPreview project={project} active={active} decorative sizes={wide ? '(min-width: 768px) 560px, 90vw' : undefined} />
         <span className="pj-thumb-shade" aria-hidden="true" />

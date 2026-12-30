@@ -24,7 +24,7 @@ function Panel({ project, commentary, onClose }) {
         <div className="pj-modal-scroll">
           <div className="pj-banner">
             {video && shot === 0
-              ? <video src={video} poster={screenshots[0]?.src} controls muted playsInline preload="none" aria-label={`${project.title} demo video`} />
+              ? <video src={video} poster={screenshots[0]?.small} controls autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} loop muted playsInline preload="metadata" aria-label={`${project.title} preview video`} />
               : <ProjectPreview project={project} index={shot} eager sizes="(min-width: 1024px) 960px, 100vw" />}
           </div>
           <div className="pj-modal-body">

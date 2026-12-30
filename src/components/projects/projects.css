@@ -65,6 +65,7 @@
 .pj-card{position:relative;height:100%;border-radius:14px;overflow:hidden;background:#0b1026;border:1px solid var(--line);transition:border-color .25s,box-shadow .25s}
 .pj-card:hover,.pj-card:focus-within{border-color:color-mix(in srgb,var(--pj-accent) 75%,#fff);box-shadow:0 0 22px color-mix(in srgb,var(--pj-accent) 30%,transparent)}
 .pj-thumb{position:relative;aspect-ratio:16/9;overflow:hidden;background:#0b1026}
+.pj-preview-wrap{position:absolute;inset:0;display:block}
 .pj-thumb img,.pj-thumb video,.pj-hero-shot img,.pj-hero-shot video,.pj-banner img,.pj-banner video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .pj-second{animation:pj-fade .5s both}
 @keyframes pj-fade{from{opacity:0}}
