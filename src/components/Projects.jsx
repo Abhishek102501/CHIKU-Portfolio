@@ -4,7 +4,7 @@ import {
   Github, ExternalLink, Mountain, FileSearch, ArrowRight, ArrowDown,
   Satellite, Waves, TrendingUp, Upload, Scissors, Sparkles,
   Database, MessageSquare, Shirt, Sparkle, Users, UtensilsCrossed,
-  NotebookPen, Radio, Bot, Download, Landmark, Orbit, Briefcase,
+  NotebookPen, Radio, Bot, Download, Landmark, Orbit, Briefcase, Stethoscope,
 } from 'lucide-react';
 import './Projects.css';
 
@@ -31,6 +31,25 @@ const projects = [
     ],
     github: 'https://github.com/Abhishek102501/alumnx-fde-agent',
     demoSoon: true,
+  },
+  {
+    id: 'github-doctor',
+    title: 'GitHub Doctor',
+    subtitle: 'Diagnose. Improve. Stand Out.',
+    icon: Stethoscope,
+    color: '#00f5ff',
+    badge: 'OPEN SOURCE · v2.0',
+    description:
+      'Premium GitHub profile and repository audit platform: a zero-dependency Python CLI that scores profile and repository health across five categories and turns the findings into prioritized recommendations and quick wins.',
+    tech: ['Python', 'CLI', 'GitHub API', 'HTML Dashboard', 'Zero Dependencies'],
+    details: [
+      '5-category deterministic scoring with coverage reporting',
+      'Terminal, HTML, Markdown and JSON reports',
+      'Recruiter, compare, history and quick-wins commands',
+      '251 automated tests, standard library only',
+    ],
+    github: 'https://github.com/Abhishek102501/github-doctor',
+    // CLI tool — no live demo link; GitHub only.
   },
   {
     id: 'studix',
@@ -176,7 +195,8 @@ const projects = [
   },
 ];
 
-const shelves = [projects.slice(0, 3), projects.slice(3, 6), projects.slice(6, 9)];
+/* 10 projects across 3 shelves (3 / 4 / 3) — top shelf stays prominent. */
+const shelves = [projects.slice(0, 3), projects.slice(3, 7), projects.slice(7, 10)];
 
 function RobotMascot() {
   return (
@@ -368,7 +388,10 @@ export default function Projects() {
               <div className="vm-glass" aria-hidden="true" />
               {shelves.map((row, rowIdx) => (
                 <div key={rowIdx} className="vm-shelf-row">
-                  <div className="vm-shelf-items">
+                  <div
+                    className="vm-shelf-items"
+                    style={{ gridTemplateColumns: `repeat(${row.length}, minmax(0, 1fr))` }}
+                  >
                     {row.map((project) => (
                       <div key={project.id} className="vm-slot">
                         <ProjectBox
