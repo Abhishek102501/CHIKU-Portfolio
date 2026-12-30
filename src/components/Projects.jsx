@@ -198,42 +198,6 @@ const projects = [
 /* 10 projects across 3 shelves (3 / 4 / 3) — top shelf stays prominent. */
 const shelves = [projects.slice(0, 3), projects.slice(3, 7), projects.slice(7, 10)];
 
-function RobotMascot() {
-  return (
-    <svg className="vm-robot" viewBox="0 0 120 150" role="img" aria-label="CHIKU robot mascot">
-      <line x1="42" y1="26" x2="34" y2="8" stroke="#f59e0b" strokeWidth="4" strokeLinecap="round" />
-      <line x1="78" y1="26" x2="86" y2="8" stroke="#f59e0b" strokeWidth="4" strokeLinecap="round" />
-      <circle cx="33" cy="7" r="6" fill="#ffb020" />
-      <circle cx="87" cy="7" r="6" fill="#ffb020" />
-      <ellipse cx="60" cy="52" rx="42" ry="34" fill="#f97316" />
-      <ellipse cx="60" cy="52" rx="42" ry="34" fill="url(#vmRobotShade)" />
-      <defs>
-        <radialGradient id="vmRobotShade" cx="35%" cy="25%" r="90%">
-          <stop offset="0%" stopColor="#fff" stopOpacity="0.35" />
-          <stop offset="55%" stopColor="#fff" stopOpacity="0" />
-          <stop offset="100%" stopColor="#000" stopOpacity="0.35" />
-        </radialGradient>
-      </defs>
-      <circle cx="18" cy="54" r="8" fill="#ea580c" />
-      <circle cx="102" cy="54" r="8" fill="#ea580c" />
-      <circle cx="44" cy="50" r="13" fill="#082f3a" />
-      <circle cx="76" cy="50" r="13" fill="#082f3a" />
-      <circle cx="44" cy="50" r="8" fill="#00cfff" />
-      <circle cx="76" cy="50" r="8" fill="#00cfff" />
-      <circle cx="41" cy="46" r="3" fill="#e0fbff" />
-      <circle cx="73" cy="46" r="3" fill="#e0fbff" />
-      <path d="M50 70 Q60 78 70 70" stroke="#7c2d12" strokeWidth="3" fill="none" strokeLinecap="round" />
-      <rect x="42" y="88" width="36" height="30" rx="12" fill="#f97316" />
-      <circle cx="60" cy="102" r="7" fill="#00e5ff" />
-      <path d="M44 94 Q24 104 18 122" stroke="#ea580c" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <path d="M76 94 Q96 88 106 74" stroke="#ea580c" strokeWidth="9" fill="none" strokeLinecap="round" />
-      <rect x="42" y="118" width="13" height="20" rx="6" fill="#ea580c" />
-      <rect x="65" y="118" width="13" height="20" rx="6" fill="#ea580c" />
-      <ellipse cx="46" cy="142" rx="11" ry="5" fill="#c2410c" />
-      <ellipse cx="74" cy="142" rx="11" ry="5" fill="#c2410c" />
-    </svg>
-  );
-}
 
 function ProjectBox({ project, selected, onSelect }) {
   const Icon = project.icon;
@@ -474,7 +438,6 @@ export default function Projects() {
             >
               <TrayCard project={dispensed} />
             </motion.div>
-            <RobotMascot />
           </div>
 
           <div className="vm-base" aria-hidden="true">

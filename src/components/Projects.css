@@ -302,7 +302,7 @@
   position: relative;
   margin-top: clamp(10px, 1.6vw, 16px);
   border-radius: 16px;
-  padding: 22px clamp(16px, 3vw, 34px) 18px clamp(98px, 10.5vw, 126px);
+  padding: 22px clamp(16px, 3vw, 34px) 18px;
   background:
     radial-gradient(ellipse 80% 46% at 50% 0%, rgba(255,236,190,0.16), transparent 62%),
     linear-gradient(180deg, #05080b, #0b1015 78%);
@@ -471,16 +471,6 @@
 }
 .vm-no-links { color: #64748b; font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-style: italic; }
 
-.vm-robot {
-  position: absolute;
-  left: clamp(8px, 1.4vw, 18px);
-  bottom: 12px;
-  width: clamp(58px, 7vw, 80px);
-  height: auto;
-  z-index: 5;
-  filter: drop-shadow(0 12px 16px rgba(0,0,0,0.6));
-  pointer-events: none;
-}
 .vm-base { display: flex; justify-content: center; padding-top: 9px; }
 .vm-speaker {
   width: min(420px, 70%);
@@ -522,8 +512,6 @@
   .vm-dispense { flex-direction: row; padding: 12px 78px 12px 14px; }
   .vm-vents { display: none; }
   .vm-tray { padding: 18px 12px 14px; }
-  /* No mascot overlap on mobile at all. */
-  .vm-robot { display: none; }
 }
 @media (max-width: 640px) {
   .vm-machine { padding: 10px; border-radius: 18px; }
