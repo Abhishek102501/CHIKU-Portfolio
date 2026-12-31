@@ -121,14 +121,14 @@ export const projects = [
   },
   {
     id: 'blockchain', title: 'Academic Certification', tagline: 'Certificates anyone can verify.', accent: '#38bdf8',
-    kind: 'Blockchain-based · CertChain', status: 'source',
+    kind: 'Blockchain-based · CertChain', status: 'live',
     description: 'CertChain is a blockchain-based academic certification platform with a premium dark interface for issuing, revoking and publicly verifying certificate records.',
     problem: 'Paper and PDF certificates are easy to forge and slow to check. CertChain anchors a certificate hash in a smart-contract registry so anyone can verify it without trusting a screenshot.',
     technologies: ['Next.js', 'React 19', 'TypeScript', 'Solidity', 'wagmi', 'Ethereum Sepolia'],
     features: ['Hash-only certificate registry — no personal data on-chain', 'Owner-authorized issuers can issue each certificate once', 'Revocation for certificates issued in error', 'Public verification flow for anyone with the certificate', 'Honest not-configured state that sends nothing until a contract address is set'],
-    highlights: ['CertChainRegistry contract compiled with Solidity 0.8.28, but not yet deployed — on-chain issue/verify activates after Sepolia deployment', 'Deployment is paused while the hosting workspace is suspended, so no live demo link is shown', 'No auth, backend, IPFS, QR or admin panel yet; the local index is per-device only'],
+    highlights: ['CertChainRegistry contract compiled with Solidity 0.8.28, but not yet deployed — on-chain issue/verify activates after Sepolia deployment', 'Live demo deployed on Render with the new CertChain logo', 'No auth, backend, IPFS, QR or admin panel yet; the local index is per-device only'],
     screenshots: [],
-    video: '/projects/blockchain/preview.mp4', liveUrl: null, githubUrl: `${GH}/Blockchain_Based_Academic_Certification`, icon: 'certificate',
+    video: '/projects/blockchain/preview.mp4', liveUrl: 'https://certchain-mjjo.onrender.com/', githubUrl: `${GH}/Blockchain_Based_Academic_Certification`, icon: 'certificate',
     chiku: 'Trust, transparency, and verification — no fake hashes here.',
   },
   {
