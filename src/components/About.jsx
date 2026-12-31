@@ -141,8 +141,31 @@ export default function About() {
             </motion.div>
           </div>
 
-          {/* Right — Facts */}
+          {/* Right — Photo + Facts */}
           <div className="lg:col-span-2 space-y-4">
+            <motion.figure
+              custom={1}
+              variants={fadeUp}
+              initial="hidden"
+              animate={inView ? 'visible' : 'hidden'}
+              className="glass-card relative overflow-hidden p-4 text-center"
+              style={{ border: '1px solid rgba(0,245,255,0.28)', boxShadow: '0 0 42px rgba(0,245,255,0.14)' }}
+            >
+              <div className="absolute top-0 left-0 w-full h-0.5" style={{ background: 'linear-gradient(90deg, #00f5ff, #00ff87, transparent)' }} />
+              <img
+                src="/abhishek.jpg"
+                alt="Abhishek Dubey"
+                width="150"
+                height="150"
+                loading="lazy"
+                className="mx-auto block w-full max-w-[260px] aspect-square object-cover"
+                style={{ borderRadius: '999px 999px 24px 24px', border: '2px solid rgba(0,245,255,0.55)', boxShadow: '0 18px 44px rgba(0,0,0,0.45), 0 0 28px rgba(0,255,135,0.18)' }}
+              />
+              <figcaption className="pt-4">
+                <p className="text-white font-bold text-lg" style={{ fontFamily: 'Syne, sans-serif' }}>Abhishek Dubey</p>
+                <p className="text-cyan-300/80 text-xs font-mono tracking-[0.22em] uppercase mt-1">Java Backend · Applied AI</p>
+              </figcaption>
+            </motion.figure>
             {facts.map(({ label, value, sub }, i) => (
               <motion.div
                 key={label}
