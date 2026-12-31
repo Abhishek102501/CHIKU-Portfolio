@@ -155,10 +155,10 @@ export default function About() {
               <img
                 src="/abhishek.jpg"
                 alt="Abhishek Dubey"
-                width="150"
-                height="150"
+                width="800"
+                height="1000"
                 loading="lazy"
-                className="mx-auto block w-full max-w-[260px] aspect-square object-cover"
+                className="mx-auto block w-full max-w-[280px] aspect-[4/5] object-cover object-[50%_18%]"
                 style={{ borderRadius: '999px 999px 24px 24px', border: '2px solid rgba(0,245,255,0.55)', boxShadow: '0 18px 44px rgba(0,0,0,0.45), 0 0 28px rgba(0,255,135,0.18)' }}
               />
               <figcaption className="pt-4">
