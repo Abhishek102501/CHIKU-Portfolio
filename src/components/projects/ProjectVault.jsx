@@ -93,6 +93,11 @@ export default function ProjectVault({ commentary }) {
   }, [rot, p, draw, expand]);
 
   const seen = useInView(stage, { once: true, amount: 0.35 });
+  const inView = useInView(stage, { amount: 0.25 });
+  useEffect(() => { // CHIKU shrinks aside while the vault is on screen (projects.css, mobile)
+    if (inView) document.documentElement.dataset.projects = 'inview'; else delete document.documentElement.dataset.projects;
+    return () => { delete document.documentElement.dataset.projects; };
+  }, [inView]);
   useEffect(() => { if (seen && !still && aim.current === 0) turnTo(0); }, [seen, still, turnTo]);
 
   // Tell screen readers which project is in front once the ring settles
@@ -215,7 +220,7 @@ export default function ProjectVault({ commentary }) {
       <div className="pv-hud" inert={locked ? '' : undefined}>
         <div className="pv-nav">
           <button type="button" onClick={() => move(-1)} aria-label="Previous project"><ChevronLeft size={22} aria-hidden="true" /></button>
-          <p><b>{now.title}</b><span>{now.kind}</span></p>
+          <p><b>{now.title}</b><span>{now.kind}</span><span className="pv-count" aria-hidden="true">{front + 1} / {N}</span></p>
           <button type="button" onClick={() => move(1)} aria-label="Next project"><ChevronRight size={22} aria-hidden="true" /></button>
         </div>
         <div className="pv-index" role="group" aria-label="Jump to a project">

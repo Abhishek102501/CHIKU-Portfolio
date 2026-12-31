@@ -100,14 +100,15 @@
 .pv-nav button{width:48px;height:48px;flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;border:1px solid rgba(148,163,220,.35);transition:background .2s,border-color .2s}
 .pv-nav button:hover{background:rgba(148,163,220,.2);border-color:#cdd8ff}
 .pv-index{display:none}
+.pv-count{display:none}
 .pv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Small stages: picture on top, everything else scrolls underneath it */
 .pv-stage.is-small .pv-details{display:block;overflow-y:auto;height:calc(var(--ph) - var(--ih));top:var(--ih)}
 .is-small .pv-lead{margin-top:0;padding:16px 18px 0;overflow:visible}
 .is-small .pv-text{-webkit-mask-image:none;mask-image:none;padding:20px 18px 26px;border:0;overflow:visible}
-.is-small .pv-title b{font-size:1.08rem}.is-small .pv-title span{font-size:.84rem}
-.is-small .pv-close{top:calc(var(--ih) - 56px)}
+.is-small .pv-title{padding:64px 20px 18px}.is-small .pv-title b{font-size:1.32rem}.is-small .pv-title span{font-size:.96rem;line-height:1.35}
+.is-small .pv-close{top:calc(var(--ih) - 60px);left:auto;right:12px;width:48px;height:48px}
 
 @media (max-width:1259px){.companion-dock{transition:opacity .3s,visibility .3s}html[data-vault=open] .companion-dock{opacity:0!important;visibility:hidden}}
 @media (min-width:768px){
@@ -119,6 +120,41 @@
 }
 @media (min-width:1024px){.pj{--edge:48px}}
 @media (max-width:767px){
-  .pv-nav{justify-content:flex-start;gap:12px}.pv-nav p{order:3;flex:1;text-align:left;padding-right:84px}
-  .pv-stage{height:clamp(500px,calc(100svh - 150px),640px)}}
+  .pj{--edge:16px;padding:56px 0 44px}
+  .pj-head h2{font-size:clamp(1.65rem,8.2vw,2.3rem);line-height:1.16}
+  .pj-label{font-size:.7rem;letter-spacing:.22em}
+  .pj-head-foot{gap:12px;margin-top:14px}
+  .pj-head-foot p{font-size:.99rem;line-height:1.55}
+  .pj-talk{min-height:44px;font-size:.86rem}
+  .pv-stage{height:clamp(520px,calc(100svh - 128px),680px)}
+  .pv-reflect{display:none}
+  .pv-skin{border-radius:18px}
+  .pv-hud{padding:10px 0 0}
+  .pv-nav{gap:10px;padding:0 var(--edge)}
+  .pv-nav button{width:48px;height:48px}
+  .pv-nav p{flex:1;width:auto;text-align:center}
+  .pv-nav b{font-size:1.08rem;line-height:1.25}
+  .pv-nav span{font-size:.86rem}
+  .pv-count{display:inline-block!important;margin-left:8px;padding:2px 9px;border-radius:99px;background:rgba(148,163,220,.16);color:#e2e8f0!important;font-weight:700;font-size:.8rem!important;vertical-align:1px}
+  .pv-index{display:flex;flex-wrap:nowrap;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;
+    margin-top:14px;padding:2px var(--edge) 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .pv-index::-webkit-scrollbar{display:none}
+  .pv-index button{flex:none;scroll-snap-align:center;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid rgba(148,163,220,.28);
+    font-size:.9rem;color:#c4cfe2;background:rgba(10,15,36,.55)}
+  .pv-index button[aria-current]{color:#fff;background:rgba(148,163,220,.24);border-color:rgba(205,216,255,.55)}
+  .is-small .pv-lead{padding:18px 18px 0}
+  .is-small .pv-lead h3{font-size:1.6rem}
+  .is-small .pv-tag{font-size:1rem}
+  .is-small .pv-actions{gap:10px}
+  .is-small .pv-actions .pj-btn{flex:1 1 140px;min-height:52px;font-size:1rem;border-radius:12px}
+  .is-small .pv-shots{gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .is-small .pv-shots::-webkit-scrollbar{display:none}
+  .is-small .pv-shots button{width:76px;height:46px}
+  .is-small .pv-shots .pv-shots-play{min-height:46px}
+  .is-small .pv-text{padding:20px 18px 30px;font-size:1rem}
+  .is-small .pv-desc{font-size:1.02rem}
+  .is-small .pv-chiku{font-size:.95rem;line-height:1.5}
+  /* CHIKU steps back while the vault is on screen: smaller robot, narrower bubble, never over controls */
+  html[data-projects=inview] .companion-dock{transform:scale(.58)!important;transform-origin:100% 100%}
+}
 @media (prefers-reduced-motion:reduce){.pj-second{animation:none}.pj *{transition-duration:.01ms!important}}

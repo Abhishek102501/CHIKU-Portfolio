@@ -8,14 +8,14 @@ export const offset = (i, rot, n) => mod(i - rot + n / 2, n) - n / 2;
 
 export function measure(W, H) {
   const small = W < 860;
-  const w = Math.round(small ? Math.min(W * 0.76, 400) : clamp(Math.min(W * 0.38, H * 0.82), 340, 560));
-  const pw = Math.round(small ? W - 24 : W >= 1180 ? Math.min(W - 380, 1120) : W - 48); // wide screens leave CHIKU his corner
-  const ph = Math.round(H - (small ? 20 : 36));
+  const w = Math.round(small ? Math.min(W * 0.86, 430) : clamp(Math.min(W * 0.38, H * 0.82), 340, 560));
+  const pw = Math.round(small ? W - 16 : W >= 1180 ? Math.min(W - 380, 1120) : W - 48); // wide screens leave CHIKU his corner
+  const ph = Math.round(H - (small ? 12 : 36));
   const iw = small ? pw : Math.round(pw * 0.56);
   return {
     small, w, h: Math.round((w * 9) / 16), pw, ph, iw, ih: Math.round((iw * 9) / 16),
-    rx: small ? W * 0.66 : W * 0.56, rz: small ? 420 : 640, lift: small ? 250 : 370,
-    cy: H * (small ? 0.55 : 0.61), H, persp: 1500, step: small ? W * 0.42 : W * 0.2,
+    rx: small ? W * 0.8 : W * 0.56, rz: small ? 540 : 640, lift: small ? 205 : 370,
+    cy: H * (small ? 0.52 : 0.61), H, persp: 1500, step: small ? W * 0.5 : W * 0.2,
   };
 }
 
@@ -25,8 +25,8 @@ export function pose(i, n, rot, p, chosen, g) {
   const front = Math.max(0, 1 - Math.abs(d));
   const o = {
     x: s * g.rx, y: g.cy - g.H / 2 - back * g.lift, z: -2 * back * g.rz, ry: s * 30,
-    scale: 0.82 + 0.18 * front, w: g.w, h: g.h, iw: g.w, ih: g.h,
-    shade: back * 0.8 + (1 - front) * 0.14, blur: back > 0.75 ? 2 : back > 0.35 ? 1 : 0, order: Math.round((1 - back) * 100), front, e: 0,
+    scale: g.small ? 0.56 + 0.44 * front : 0.82 + 0.18 * front, w: g.w, h: g.h, iw: g.w, ih: g.h,
+    shade: g.small ? Math.min(0.94, back * 0.9 + (1 - front) * 0.3) : back * 0.8 + (1 - front) * 0.14, blur: back > 0.75 ? 2 : back > 0.2 ? 1 : 0, order: Math.round((1 - back) * 100), front, e: 0,
   };
   if (!chosen) { o.shade = Math.min(0.92, o.shade + clamp(p) * 0.4); if (p > 0.25) o.blur = 5; return o; }
   // First it comes towards the viewer, then it opens out
