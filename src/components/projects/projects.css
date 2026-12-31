@@ -30,6 +30,7 @@
 /* Preview media */
 .pj-preview-wrap{position:absolute;inset:0;display:block}
 .pj-preview-wrap img,.pj-preview-wrap video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pj-preview-wrap video.pj-video-controls{object-fit:contain;background:#04060f}
 .pj-second{animation:pj-fade .5s both}
 @keyframes pj-fade{from{opacity:0}}
 .pj-art{position:absolute;inset:0;display:grid;place-items:center;color:color-mix(in srgb,var(--pj-accent) 75%,#fff);
@@ -64,7 +65,7 @@
 .pv-details>*{pointer-events:auto}
 .pv-lead{margin-top:var(--ih);padding:18px 28px 20px;overflow-y:auto}
 .pv-text{-webkit-mask-image:linear-gradient(0deg,transparent,#000 46px);mask-image:linear-gradient(0deg,transparent,#000 46px);padding:30px 30px 54px;overflow-y:auto;border-left:1px solid rgba(148,163,220,.14);scrollbar-width:thin;scrollbar-color:rgba(148,163,220,.4) transparent}
-.pv-shots{display:flex;gap:9px;margin-bottom:16px}
+.pv-shots{display:flex;gap:9px;margin-bottom:16px;max-width:100%}
 .pv-shots button{position:relative;width:84px;height:48px;flex:none;border-radius:8px;overflow:hidden;opacity:.65;border:2px solid transparent;transition:opacity .2s,border-color .2s}
 .pv-shots button:hover{opacity:1}
 .pv-shots button[aria-pressed=true]{opacity:1;border-color:var(--pj-accent)}
@@ -106,7 +107,7 @@
 .is-small .pv-lead{margin-top:0;padding:16px 18px 0;overflow:visible}
 .is-small .pv-text{-webkit-mask-image:none;mask-image:none;padding:20px 18px 26px;border:0;overflow:visible}
 .is-small .pv-title{padding:64px 20px 18px}.is-small .pv-title b{font-size:1.32rem}.is-small .pv-title span{font-size:.96rem;line-height:1.35}
-.is-small .pv-close{top:calc(var(--ih) - 22px);left:auto;right:12px;width:44px;height:44px;background:rgba(10,15,36,.78);backdrop-filter:blur(8px);z-index:3}
+.is-small .pv-close{top:10px;left:auto;right:10px;width:44px;height:44px;background:rgba(10,15,36,.78);backdrop-filter:blur(8px);z-index:3}
 
 @media (max-width:1259px){
   .companion-dock{transition:opacity .3s,visibility .3s}
@@ -150,10 +151,9 @@
   .is-small .pv-tag{font-size:1rem}
   .is-small .pv-actions{gap:10px}
   .is-small .pv-actions .pj-btn{flex:1 1 140px;min-height:48px;font-size:.98rem;border-radius:12px}
-  .is-small .pv-shots{gap:8px;overflow-x:auto;padding:2px 18px 6px 2px;scroll-padding-right:18px;scrollbar-width:none}
-  .is-small .pv-shots::-webkit-scrollbar{display:none}
-  .is-small .pv-shots button{width:64px;height:40px}
-  .is-small .pv-shots .pv-shots-play{min-height:40px;padding:0 12px;font-size:.82rem}
+  .is-small .pv-shots{gap:6px;width:100%;overflow:visible;padding:2px 0 4px}
+  .is-small .pv-shots button{flex:1 1 0;width:auto;min-width:0;height:44px}
+  .is-small .pv-shots .pv-shots-play{flex:1.35 1 0;min-width:0;min-height:44px;padding:0 6px;gap:5px;font-size:.8rem;white-space:nowrap}
   .is-small .pv-text{padding:20px 18px 30px;font-size:1rem}
   .is-small .pv-desc{font-size:1.02rem}
   /* CHIKU steps back while the vault is on screen: smaller robot, bubble stays readable above him */

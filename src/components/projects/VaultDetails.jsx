@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Play } from 'lucide-react';
+import { Image as ImageIcon, Play } from 'lucide-react';
 import { STATUS, categoriesOf } from '../../data/projects';
 import ProjectLinks from './ProjectLinks';
 import ProjectTechBadges from './ProjectTechBadges';
@@ -17,7 +17,7 @@ export default function VaultDetails({ project, media, onMedia }) {
             {shots.map((s, i) => (
               <button key={s.src} type="button" aria-pressed={media === i} aria-label={`Show screenshot ${i + 1}: ${s.alt}`} onClick={() => onMedia(i)}><img src={s.small} alt="" /></button>
             ))}
-            {video && <button type="button" className="pv-shots-play" aria-pressed={media === 'video'} aria-label={`Play the ${project.title} preview video`} onClick={() => onMedia('video')}><Play size={15} fill="currentColor" aria-hidden="true" /> Preview</button>}
+            {video && <button type="button" className="pv-shots-play" aria-pressed={media === 'video'} aria-label={media === 'video' ? `Back to ${project.title} screenshot` : `Play the ${project.title} preview video`} onClick={() => onMedia(media === 'video' ? 0 : 'video')}>{media === 'video' ? <><ImageIcon size={15} aria-hidden="true" /> Screenshot</> : <><Play size={15} fill="currentColor" aria-hidden="true" /> Preview</>}</button>}
           </div>
         )}
         <h3 id={`pv-t-${project.id}`}>{project.title}</h3>

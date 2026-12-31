@@ -10,13 +10,13 @@ const reducedMotion = () => typeof window !== 'undefined'
    `active` (card hover/focus, featured hero) fades in the 10s preview video if one exists,
    otherwise the second screenshot. The video only loads while active and on screen,
    never autoplays for reduced-motion visitors, and pauses when scrolled away. */
-export default function ProjectPreview({ project, index = 0, active = false, eager = false, sizes = '(min-width: 1024px) 330px, 75vw', decorative = false }) {
+export default function ProjectPreview({ project, index = 0, active = false, eager = false, sizes = '(min-width: 1024px) 330px, 75vw', decorative = false, controls = false }) {
   const video = useRef(null);
   const wrap = useRef(null);
   const [visible, setVisible] = useState(false);
   const shot = project.screenshots[index];
   const second = project.screenshots[1];
-  const showVideo = active && visible && project.video && !reducedMotion();
+  const showVideo = active && visible && project.video && (controls || !reducedMotion());
 
   useEffect(() => {
     const el = wrap.current;
@@ -39,8 +39,9 @@ export default function ProjectPreview({ project, index = 0, active = false, eag
       loading={eager ? 'eager' : 'lazy'} decoding="async" draggable="false" style={{ objectPosition: s.position }} {...extra} />
   );
   const preview = showVideo && (
-    <video ref={video} className="pj-second" src={project.video} poster={shot?.small}
-      muted loop playsInline preload="none" aria-hidden="true" />
+    <video ref={video} className={`pj-second${controls ? ' pj-video-controls' : ''}`} src={project.video} poster={shot?.small}
+      muted loop playsInline preload={controls ? 'metadata' : 'none'} controls={controls}
+      aria-hidden={controls ? undefined : 'true'} aria-label={controls ? `${project.title} preview video` : undefined} />
   );
 
   if (!shot) {
