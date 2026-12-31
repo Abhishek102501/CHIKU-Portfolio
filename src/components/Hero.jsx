@@ -158,7 +158,7 @@ export default function Hero({ onBook }) {
           className="flex items-center gap-2 text-slate-500 text-xs font-mono mb-8"
         >
           <MapPinIcon size={12} />
-          Ghaziabad, India <span className="mx-1 text-slate-700">•</span> AWS Certified Cloud Practitioner
+          Ghaziabad, India <span className="mx-1 text-slate-700">•</span> AWS Academy Graduate – Cloud Developing
         </motion.p>
 
         {/* CTA Buttons */}

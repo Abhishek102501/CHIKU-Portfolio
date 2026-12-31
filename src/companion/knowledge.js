@@ -35,7 +35,7 @@ export const facts = {
     'Tools and cloud': 'Git, Maven, JUnit 5, Postman, Swagger, Docker, AWS, Render, Vercel, Supabase, Firebase',
   },
   openSource: 'GirlScript Summer of Code 2026 contributor to 3 projects: power-food and scared-ghost logic for a Java Pac-Man game, a "Clear All Search History" feature for Eventra (React), and a merged pull request in EaseMotion CSS',
-  other: ['Editor of the KIET college newspaper', 'Certifications: AWS Certified Cloud Practitioner; Certified Essentials Automation Professional (Automation Anywhere)'],
+  other: ['Editor of the KIET college newspaper', 'Certifications: AWS Academy Graduate – Cloud Developing; Certified Essentials Automation Professional (Automation Anywhere)'],
 };
 
 const UNKNOWN = "I don't have verified information about that, but Abhishek can tell you directly. The contact section has a form and his email.";

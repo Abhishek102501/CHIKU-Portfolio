@@ -103,7 +103,7 @@ export default function Education() {
               </div>
               <div>
                 <h3 className="text-white font-bold text-lg" style={{ fontFamily: 'Syne, sans-serif' }}>
-                  AWS Certified Cloud Practitioner
+                  AWS Academy Graduate – Cloud Developing
                 </h3>
                 <p className="text-xs font-mono mt-1" style={{ color: '#FFA116' }}>Amazon Web Services</p>
               </div>

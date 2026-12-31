@@ -6,7 +6,7 @@ import { GraduationCap, Target, ShieldCheck, GitPullRequest, Newspaper } from 'l
 const facts = [
   { label: 'Focus', value: 'Java · Spring Boot', sub: 'Backend Engineering' },
   { label: 'Applied AI', value: 'RAG · Geospatial', sub: 'Hands-on Projects' },
-  { label: 'Certified', value: 'AWS CCP', sub: 'Cloud Practitioner' },
+  { label: 'AWS Academy', value: 'Cloud', sub: 'Developing' },
   { label: 'Studying', value: 'MCA', sub: 'KIET, 2025–2027' },
 ];
 
@@ -14,7 +14,7 @@ const highlights = [
   { icon: GraduationCap, text: 'MCA Student — KIET Group of Institutions', color: '#00f5ff' },
   { icon: Target, text: 'Backend Focus: Java, Spring Boot, REST APIs', color: '#00ff87' },
   { icon: GitPullRequest, text: 'Open Source Contributor — GSSoC 2026', color: '#bf00ff' },
-  { icon: ShieldCheck, text: 'AWS Certified Cloud Practitioner', color: '#ff6b35' },
+  { icon: ShieldCheck, text: 'AWS Academy Graduate – Cloud Developing', color: '#ff6b35' },
 ];
 
 const fadeUp = {
@@ -79,7 +79,7 @@ export default function About() {
                 <span className="text-slate-200 font-medium">retrieval-augmented AI</span> applications
                 and <span className="text-slate-200 font-medium">geospatial platforms</span> — combining
                 clean API design with practical machine learning integrations. I'm an{' '}
-                <span className="text-slate-200 font-medium">AWS Certified Cloud Practitioner</span>{' '}
+                <span className="text-slate-200 font-medium">AWS Academy Graduate – Cloud Developing</span>{' '}
                 and an active open-source contributor.
               </p>
             </motion.div>
