@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { AnimatePresence, MotionConfig, motion } from 'framer-motion';
 import { X } from 'lucide-react';
@@ -11,10 +11,9 @@ import ProjectTechBadges from './ProjectTechBadges';
 const List = ({ title, items }) => (items.length > 0 ? <section><h4>{title}</h4><ul className="pj-list">{items.map((t) => <li key={t}>{t}</li>)}</ul></section> : null);
 
 function Panel({ project, commentary, onClose }) {
-  const [shot, setShot] = useState(0);
   const close = useRef(null);
   useEffect(() => { close.current?.focus({ preventScroll: true }); }, []);
-  const { screenshots, video } = project;
+  const { video } = project;
   return (
     <motion.div className="pj-overlay" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.22 }}
       onPointerDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>
@@ -23,18 +22,11 @@ function Panel({ project, commentary, onClose }) {
         <button ref={close} type="button" className="pj-close" onClick={onClose} aria-label="Close project details"><X size={20} aria-hidden="true" /></button>
         <div className="pj-modal-scroll">
           <div className="pj-banner">
-            {video && shot === 0
-              ? <video src={video} poster={screenshots[0]?.small} controls autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} loop muted playsInline preload="none" aria-label={`${project.title} preview video`} />
-              : <ProjectPreview project={project} index={shot} eager sizes="(min-width: 1024px) 960px, 100vw" />}
+            {video
+              ? <video src={video} controls autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} loop muted playsInline preload="auto" aria-label={`${project.title} preview video`} />
+              : <ProjectPreview project={project} active controls />}
           </div>
           <div className="pj-modal-body">
-            {screenshots.length > 1 && (
-              <div className="pj-shots" role="group" aria-label="Screenshots">
-                {screenshots.map((s, i) => (
-                  <button key={s.src} type="button" aria-pressed={i === shot} aria-label={`Show screenshot ${i + 1}: ${s.alt}`} onClick={() => setShot(i)}><img src={s.small} alt="" loading="lazy" decoding="async" /></button>
-                ))}
-              </div>
-            )}
             {project.shotNote && <p className="pj-note">{project.shotNote}</p>}
             <p className="pj-hero-meta"><span className={`pj-status pj-status--${project.status}`}>{STATUS[project.status]}</span><span className="pj-kind">{project.kind}</span></p>
             <h3 id="pj-modal-title">{project.title}</h3>
