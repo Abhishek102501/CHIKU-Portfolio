@@ -7,20 +7,28 @@ const reducedMotion = () => typeof window !== 'undefined'
   && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* Video-only project picture — no screenshots anywhere in the card UI.
-   Only the front/selected (or open) card is `active`: it autoplays its muted,
-   looping preview video inline (mobile-safe). Non-selected cards render just
-   branded accent art and load zero video bytes; the video pauses and unloads
-   when the card leaves the front or scrolls off screen. */
-export default function ProjectPreview({ project, active = false, controls = false }) {
+   The front card plus its two neighbours are `near`: their <video> mounts
+   immediately with preload="auto", so the first frame is already there when
+   a card swings to the front — no plain art cover, no late pop-in. Only the
+   front/open card actually plays; neighbours sit paused on frame one.
+   Cards farther away mount no video at all, so at most three preview files
+   ever load at once. */
+export default function ProjectPreview({ project, active = false, near, controls = false }) {
   const video = useRef(null);
   const wrap = useRef(null);
-  const [visible, setVisible] = useState(false);
-  const showVideo = active && visible && project.video && (controls || !reducedMotion());
+  // Start optimistic so the front video plays on first paint instead of
+  // waiting for IntersectionObserver; the observer then pauses it offscreen.
+  const [visible, setVisible] = useState(true);
+  const [ready, setReady] = useState(false);
+  const isNear = (near ?? active) && project.video;
+  const showVideo = isNear && (controls || !reducedMotion());
+  const playing = active && visible && showVideo;
 
   useEffect(() => {
     const el = wrap.current;
-    if (!el || typeof IntersectionObserver === 'undefined') { setVisible(true); return undefined; }
-    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { threshold: 0.15 });
+    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
+    const io = new IntersectionObserver(([e]) => setVisible(e.isIntersecting),
+      { threshold: 0.05, rootMargin: '240px 0px' });
     io.observe(el);
     return () => io.disconnect();
   }, []);
@@ -29,20 +37,35 @@ export default function ProjectPreview({ project, active = false, controls = fal
     const v = video.current;
     if (!v) return undefined;
     v.muted = true; // React's muted prop alone doesn't always reach the DOM; mobile autoplay needs it set
-    if (showVideo) v.play().catch(() => { /* autoplay refused: accent art stays behind */ });
-    else v.pause();
+    if (playing) {
+      v.play().catch(() => { /* autoplay refused: first frame still shows */ });
+    } else {
+      v.pause();
+      // Park neighbours on an actual frame, not a black box.
+      if (v.readyState >= 1 && v.currentTime === 0) {
+        try { v.currentTime = 0.01; } catch { /* metadata not ready yet; onLoadedMetadata retries */ }
+      }
+    }
     return () => v.pause();
-  }, [showVideo]);
+  }, [playing, showVideo]);
 
   const Icon = ICONS[project.icon] ?? FolderGit2;
   return (
-    <span ref={wrap} className="pj-preview-wrap">
-      <span className="pj-art" style={{ '--pj-accent': project.accent }} aria-hidden="true">
-        <Icon strokeWidth={1.25} />
-      </span>
+    <span ref={wrap} className={`pj-preview-wrap${showVideo ? ' has-video' : ''}${ready ? ' is-ready' : ''}`}>
+      {/* Plain art only for far cards / no-video projects — never as a cover
+          that a near card's video has to replace a second later. */}
+      {!showVideo && (
+        <span className="pj-art" style={{ '--pj-accent': project.accent }} aria-hidden="true">
+          <Icon strokeWidth={1.25} />
+        </span>
+      )}
       {showVideo && (
-        <video ref={video} className={`pj-second${controls ? ' pj-video-controls' : ''}`} src={project.video}
-          autoPlay muted loop playsInline preload="auto" controls={controls}
+        <video ref={video} src={`${project.video}#t=0.01`}
+          className={controls ? 'pj-video-controls' : undefined}
+          autoPlay={playing} muted loop playsInline preload="auto" controls={controls}
+          onLoadedMetadata={(e) => { if (!playing && e.currentTarget.currentTime === 0) e.currentTarget.currentTime = 0.01; }}
+          onLoadedData={() => setReady(true)}
+          onCanPlay={() => setReady(true)}
           aria-hidden={controls ? undefined : 'true'} aria-label={controls ? `${project.title} preview video` : undefined} />
       )}
     </span>

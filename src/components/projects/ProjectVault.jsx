@@ -20,7 +20,7 @@ export default function ProjectVault({ commentary }) {
   const aim = useRef(0);          // where the ring is heading, in cards
   const waiting = useRef(null);   // a card on its way to the front, about to open
   const chosen = useRef(null);
-  const [front, setFront] = useState(0);
+  const [front, setFront] = useState(() => mod(Math.round(still ? 0 : -2.4), N)); // match the ring's starting pose so its visible cards preload first
   const [openIndex, setOpenIndex] = useState(null);
   const [leaving, setLeaving] = useState(false);
   const [said, setSaid] = useState('');
@@ -225,10 +225,15 @@ export default function ProjectVault({ commentary }) {
         onClick={(e) => { if (locked && !e.target.closest('.pv-card.is-open')) close(); }}>
         <div className="pv-floor" aria-hidden="true" />
         <ul className="pv-ring">
-          {projects.map((project, i) => (
-            <VaultCard key={project.id} ref={(el) => { cards.current[i] = el; }} project={project} index={i} total={N} front={i === front} open={i === openIndex} dimmed={locked && i !== openIndex}
-              onPick={pick} onClose={close} closeRef={closeRef} />
-          ))}
+          {projects.map((project, i) => {
+            // Front + both neighbours preload their video (3 files max), so a
+            // card arrives at the front already showing its first frame.
+            const dist = Math.min(mod(i - front, N), mod(front - i, N));
+            return (
+              <VaultCard key={project.id} ref={(el) => { cards.current[i] = el; }} project={project} index={i} total={N} front={i === front} near={openIndex === null && dist <= 1} open={i === openIndex} dimmed={locked && i !== openIndex}
+                onPick={pick} onClose={close} closeRef={closeRef} />
+            );
+          })}
         </ul>
       </div>
       <div className="pv-hud" inert={locked ? '' : undefined}>
