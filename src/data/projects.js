@@ -1,7 +1,7 @@
 /* Every project fact lives here. Text, tech and links come from each project's own README or package.json.
    Each project has a 10s preview at public/projects/<id>/preview.mp4 (Ken Burns over real screenshots;
    identity motion graphic where no screenshot exists), wired via `video:` below:
-   the cards and the detail panel pick it up on their own.
+   the front card plays it on hover and the open card offers it.
    shots: [file name without extension, alt text]. Each needs <name>.webp (1280px wide) and <name>-sm.webp (640px). */
 const shots = (id, list) => list.map(([name, alt, position]) => ({
   src: `/projects/${id}/${name}.webp`, small: `/projects/${id}/${name}-sm.webp`, alt, position,
@@ -127,7 +127,7 @@ export const projects = [
     technologies: ['Next.js', 'React 19', 'TypeScript', 'Solidity', 'wagmi', 'Ethereum Sepolia'],
     features: ['Hash-only certificate registry — no personal data on-chain', 'Owner-authorized issuers can issue each certificate once', 'Revocation for certificates issued in error', 'Public verification flow for anyone with the certificate', 'Honest not-configured state that sends nothing until a contract address is set'],
     highlights: ['CertChainRegistry contract compiled with Solidity 0.8.28, but not yet deployed — on-chain issue/verify activates after Sepolia deployment', 'Live demo deployed on Render with the new CertChain logo', 'No auth, backend, IPFS, QR or admin panel yet; the local index is per-device only'],
-    screenshots: [],
+    screenshots: shots('blockchain', [['home', 'CertChain home page: “Academic credentials, secured by blockchain.”']]),
     video: '/projects/blockchain/preview.mp4', liveUrl: 'https://certchain-mjjo.onrender.com/', githubUrl: `${GH}/Blockchain_Based_Academic_Certification`, icon: 'certificate',
     chiku: 'Trust, transparency, and verification — no fake hashes here.',
   },
@@ -151,21 +151,18 @@ export const projects = [
   },
 ];
 
-export const byId = Object.fromEntries(projects.map((p) => [p.id, p]));
-
 export const STATUS = {
   live: 'Live', source: 'Source available', 'open-source': 'Open source',
   'in-progress': 'In progress', 'details-soon': 'Details coming', private: 'Private repo',
 };
 
-export const FEATURED = ['studix', 'chiku', 'vantora'];
-
-/* A row with one project is shown as a single wide card. */
-export const rows = [
-  { id: 'featured', title: 'Featured Projects', subtitle: 'Start here', items: FEATURED },
-  { id: 'fullstack', title: 'Full-Stack Originals', subtitle: 'Frontend, backend and everything between', items: ['studix', 'vantora', 'chiku', 'brandverse'] },
-  { id: 'tools', title: 'Developer Tools', subtitle: 'Built for people who build', items: ['github-doctor'] },
-  { id: 'ai', title: 'AI & Intelligence', subtitle: 'Retrieval, agents and risk models', items: ['inquora', 'chiku', 'ner-shield', 'alumnx', 'orbit'] },
-  { id: 'experimental', title: 'Experimental Projects', subtitle: 'Ideas being tested', items: ['blockchain', 'campusbridge'] },
-  { id: 'client', title: 'Client Work', subtitle: 'Shipped for a real business', items: ['catering'] },
+/* Shown in the details, and nothing else depends on it. */
+const CATEGORIES = [
+  ['Featured', ['studix', 'chiku', 'vantora']],
+  ['Full-stack', ['studix', 'vantora', 'chiku', 'brandverse']],
+  ['Developer tools', ['github-doctor']],
+  ['AI', ['inquora', 'chiku', 'ner-shield', 'alumnx', 'orbit']],
+  ['Experimental', ['blockchain', 'campusbridge']],
+  ['Client work', ['catering']],
 ];
+export const categoriesOf = (id) => CATEGORIES.filter(([, ids]) => ids.includes(id)).map(([name]) => name);

@@ -140,7 +140,7 @@ export default function Companion({ activeSection, musicController, dancing = tr
     const line = cfg.remarks[activeSection];
     if (!line || (activeSection === 'projects' && !commentaryOn()) || hidden || busy || menu || openRef.current || webgl !== 'ready' || store.get(`seen-${activeSection}`)) return undefined;
     const t = setTimeout(() => {
-      if (openRef.current) return;
+      if (openRef.current || document.documentElement.dataset.vault) return; // a project is open: its card carries his line
       store.set(`seen-${activeSection}`, '1'); setBubble(line);
       if (!act()?.busy) act()?.play('curious');
     }, 1400);
