@@ -8,12 +8,14 @@ export const offset = (i, rot, n) => mod(i - rot + n / 2, n) - n / 2;
 
 export function measure(W, H) {
   const small = W < 860;
+  const compact = W <= 640; // phones: panel, CHIKU's bubble and the robot share one screen
   const w = Math.round(small ? Math.min(W * 0.86, 430) : clamp(Math.min(W * 0.38, H * 0.82), 340, 560));
-  const pw = Math.round(small ? W - 24 : W >= 1180 ? Math.min(W - 380, 1120) : W - 48); // wide screens leave CHIKU his corner
-  const ph = Math.round(H - (small ? 96 : 36)); // small: panel sits below the fixed controls, clear of the HUD
+  const pw = Math.round(compact ? Math.min(W * 0.92, 400) : small ? W - 24 : W >= 1180 ? Math.min(W - 380, 1120) : W - 48); // wide screens leave CHIKU his corner
+  // compact: shorter panel, lifted (openY) so a clear strip stays below it for the bubble + robot
+  const ph = Math.round(compact ? Math.min(H - 216, 540) : H - (small ? 96 : 36));
   const iw = small ? pw : Math.round(pw * 0.56);
   return {
-    small, w, h: Math.round((w * 9) / 16), pw, ph, iw, ih: Math.round(small ? Math.min((iw * 9) / 16, H * 0.36) : (iw * 9) / 16),
+    small, compact, openY: compact ? -58 : 0, w, h: Math.round((w * 9) / 16), pw, ph, iw, ih: Math.round(compact ? Math.min((iw * 9) / 16, H * 0.27) : small ? Math.min((iw * 9) / 16, H * 0.36) : (iw * 9) / 16),
     rx: small ? W * 0.8 : W * 0.56, rz: small ? 540 : 640, lift: small ? 205 : 370,
     cy: H * (small ? 0.52 : 0.61), H, persp: 1500, step: small ? W * 0.5 : W * 0.2,
   };
@@ -32,7 +34,7 @@ export function pose(i, n, rot, p, chosen, g) {
   // First it comes towards the viewer, then it opens out
   const e = smooth(clamp((p - 0.18) / 0.82));
   o.e = e; o.order = 200; o.blur = 0;
-  o.x = lerp(o.x, 0, e); o.y = lerp(o.y, 0, e); o.ry *= 1 - e;
+  o.x = lerp(o.x, 0, e); o.y = lerp(o.y, g.openY || 0, e); o.ry *= 1 - e;
   o.z = lerp(o.z, 0, clamp(p * 3)) + Math.sin(Math.PI * clamp(p)) * 190;
   o.scale = lerp(o.scale, 1, clamp(p * 3)); o.shade *= 1 - clamp(p * 3);
   o.w = lerp(g.w, g.pw, e); o.h = lerp(g.h, g.ph, e); o.iw = lerp(g.w, g.iw, e); o.ih = lerp(g.h, g.ih, e);

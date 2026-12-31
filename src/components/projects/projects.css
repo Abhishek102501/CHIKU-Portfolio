@@ -161,8 +161,38 @@
   html[data-projects=inview] .companion-bubble--point{bottom:66%;width:min(272px,74vw)}
   html[data-projects=inview] .companion-bubble--point button{font-size:14.5px}
   html[data-projects=inview] .companion-point-beam{top:auto;bottom:52px;right:46px;width:118px}
-  html[data-vault=open] .companion-dock canvas,html[data-vault=open] .companion-hit{transform:scale(.52)}
+  html[data-vault=open] .companion-dock canvas,html[data-vault=open] .companion-hit{transform:scale(.74)}
   html[data-vault=open] .companion-bubble--point{bottom:60%}
   .is-small .pv-text{padding-bottom:210px}
+}
+/* Phones: compact panel + CHIKU docked below it, never over its buttons or text */
+@media (max-width:640px){
+  .pj:has(.pv.is-open) .pj-head{opacity:.32;filter:blur(1px);transition:opacity .35s,filter .35s}
+  .pv.is-open .pv-stage{background:radial-gradient(ellipse at 50% 42%,rgba(3,5,18,.25),rgba(2,4,14,.78) 78%)}
+  .is-small .pv-lead{padding:12px 16px 0}
+  .is-small .pv-shots{gap:6px;margin-bottom:10px}
+  .is-small .pv-shots button{height:38px}
+  .is-small .pv-shots .pv-shots-play{min-height:38px;font-size:.78rem}
+  .is-small .pv-lead h3{font-size:1.35rem;line-height:1.15}
+  .is-small .pv-tag{margin-top:4px;font-size:.92rem;line-height:1.35}
+  .is-small .pv-actions{margin-top:12px;gap:8px}
+  .is-small .pv-actions .pj-btn{flex:1 1 120px;min-height:44px;padding:0 14px;font-size:.92rem}
+  .is-small .pv-meta{font-size:.82rem;gap:6px 10px}
+  .is-small .pv-text{padding:14px 16px 104px;font-size:.94rem} /* bottom pad: last lines scroll clear of the bubble */
+  .is-small .pv-desc{margin-top:12px;font-size:.95rem;line-height:1.55}
+  .is-small .pv-text section{margin-top:16px}
+  .is-small .pv-text h4{font-size:.95rem;margin-bottom:7px}
+  .is-small .pv-text section>p{line-height:1.55}
+  .is-small .pv-list{gap:6px;line-height:1.45}
+  .is-small .pj-tech{gap:6px}
+  .is-small .pj-tech li{font-size:.72rem;padding:6px 8px}
+  .is-small .pv-note{margin-top:14px;font-size:.82rem}
+  .is-small .pv-close{top:8px;right:8px;width:40px;height:40px}
+  /* Bubble leaves the panel: anchored bottom-left, robot bottom-right pointing up at the panel edge */
+  html[data-vault=open] .companion-bubble--point{position:fixed;left:12px;right:auto;bottom:calc(14px + env(safe-area-inset-bottom));
+    width:min(62vw,252px);z-index:46}
+  html[data-vault=open] .companion-bubble--point button{font-size:14px;line-height:1.4;padding-top:10px;padding-bottom:10px}
+  html[data-vault=open] .companion-bubble--point::after{right:-7px;bottom:20px;transform:rotate(-45deg)}
+  html[data-projects=inview] .companion-point-beam{width:52px;right:64px;bottom:66px;transform:rotate(24deg);opacity:.75}
 }
 @media (prefers-reduced-motion:reduce){.pj-second{animation:none}.pj *{transition-duration:.01ms!important}}
