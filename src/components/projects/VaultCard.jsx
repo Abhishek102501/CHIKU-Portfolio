@@ -5,7 +5,7 @@ import VaultDetails from './VaultDetails';
 
 /* One physical card. Closed, it is a thumbnail in the orbit. Open, the same element holds the whole showcase;
    its size and position are written by the vault on every frame (see orbit.js). */
-const VaultCard = forwardRef(function VaultCard({ project, index, total, front, open, dimmed, commentary, onPick, onClose, closeRef }, ref) {
+const VaultCard = forwardRef(function VaultCard({ project, index, total, front, open, dimmed, onPick, onClose, closeRef }, ref) {
   const [media, setMedia] = useState(0);
   const [hover, setHover] = useState(false);
   const timer = useRef(null);
@@ -22,7 +22,7 @@ const VaultCard = forwardRef(function VaultCard({ project, index, total, front, 
           <ProjectPreview key={media === 'video' ? 'video' : 'shot'} project={project} index={media === 'video' ? 0 : media} active={open ? media === 'video' : hover && front} decorative={!open} eager={open} sizes={open ? '(min-width: 1000px) 640px, 96vw' : '(min-width: 1000px) 520px, 88vw'} />
           <div className="pv-title" data-part="title" aria-hidden="true"><b>{project.title}</b><span>{project.tagline}</span></div>
         </div>
-        {open && <div className="pv-details" data-part="details"><VaultDetails project={project} media={media} onMedia={setMedia} commentary={commentary} /></div>}
+        {open && <div className="pv-details" data-part="details"><VaultDetails project={project} media={media} onMedia={setMedia} /></div>}
         {open && <button ref={closeRef} type="button" className="pv-close" onClick={onClose} aria-label={`Close ${project.title} and return it to the orbit`}><X size={20} aria-hidden="true" /></button>}
         <span className="pv-shade" data-part="shade" aria-hidden="true" />
       </div>

@@ -57,7 +57,6 @@ export default function ProjectVault({ commentary }) {
   const expand = useCallback((i) => {
     waiting.current = null; chosen.current = i;
     setLeaving(false); setOpenIndex(i);
-    chikuSay(null); // his bubble would sit on top of the text; his line is on the card instead
     animate(p, 1, still ? { duration: 0 } : OPEN);
   }, [p, still]);
 
@@ -100,6 +99,21 @@ export default function ProjectVault({ commentary }) {
   }, [inView]);
   useEffect(() => { if (seen && !still && aim.current === 0) turnTo(0); }, [seen, still, turnTo]);
 
+  /* CHIKU points at the selected project and says its line himself: the front card in the
+     orbit, the open card in the showcase, and back to the front card when it closes.
+     Settled first, so spinning the ring does not make him stutter through every card. */
+  const saidLine = useRef(false);
+  useEffect(() => {
+    if (!commentary || !inView) {
+      if (saidLine.current) { saidLine.current = false; chikuSay(null); }
+      return undefined;
+    }
+    const project = projects[openIndex ?? front];
+    const t = setTimeout(() => { saidLine.current = true; chikuSay(project.chiku, { point: true, sticky: true, accent: project.accent }); }, openIndex !== null ? 200 : 450);
+    return () => clearTimeout(t);
+  }, [commentary, inView, front, openIndex]);
+  useEffect(() => () => { if (saidLine.current) chikuSay(null); }, []);
+
   // Tell screen readers which project is in front once the ring settles
   useEffect(() => {
     if (!seen) return undefined;
@@ -112,7 +126,7 @@ export default function ProjectVault({ commentary }) {
   const pick = useCallback((i) => {
     if (chosen.current !== null) return;
     const box = stage.current.getBoundingClientRect();
-    if (box.top < -8 || box.bottom > window.innerHeight + 8) stage.current.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
+    if (box.top < 84 || box.bottom > window.innerHeight - 8) stage.current.scrollIntoView({ block: 'center', behavior: still ? 'auto' : 'smooth' });
     const by = offset(i, rot.get(), N);
     if (Math.abs(by) < 0.06) { turnTo(rot.get() + by); expand(i); return; }
     waiting.current = i;
@@ -213,7 +227,7 @@ export default function ProjectVault({ commentary }) {
         <ul className="pv-ring">
           {projects.map((project, i) => (
             <VaultCard key={project.id} ref={(el) => { cards.current[i] = el; }} project={project} index={i} total={N} front={i === front} open={i === openIndex} dimmed={locked && i !== openIndex}
-              commentary={commentary} onPick={pick} onClose={close} closeRef={closeRef} />
+              onPick={pick} onClose={close} closeRef={closeRef} />
           ))}
         </ul>
       </div>

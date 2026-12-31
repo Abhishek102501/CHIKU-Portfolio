@@ -86,13 +86,11 @@
 .pv-list li::before{content:'';position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:2px;background:var(--pj-accent)}
 .pv-note{margin-top:20px;font-size:.85rem;color:#93a1bb}
 .pv-note+.pv-note{margin-top:6px}
-.pv-chiku{display:flex;align-items:center;gap:10px;margin-top:20px;padding:12px 14px;border-radius:12px;font-size:.92rem;color:#fff;background:rgba(255,138,31,.1)}
-.pv-chiku svg{flex:none;color:#ff8a1f}.pv-chiku b{color:#ffb266}
 .pv-close{position:absolute;top:14px;left:calc(var(--iw) - 58px);opacity:0;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:#fff;background:rgba(10,15,36,.92);border:1px solid rgba(190,205,255,.35);transition:background .2s}
 .pv-close:hover{background:#26315c}
 
 .pv-hud{padding:6px var(--edge) 0;transition:opacity .35s}
-.pv.is-open .pv-hud{opacity:.25}
+.pv.is-open .pv-hud{opacity:0;visibility:hidden;pointer-events:none}
 .pv-nav{display:flex;align-items:center;justify-content:center;gap:20px}
 .pv-nav p{width:min(320px,56vw);text-align:center;line-height:1.35}
 .pv-nav b{display:block;font-size:1.1rem;color:#fff}
@@ -108,9 +106,14 @@
 .is-small .pv-lead{margin-top:0;padding:16px 18px 0;overflow:visible}
 .is-small .pv-text{-webkit-mask-image:none;mask-image:none;padding:20px 18px 26px;border:0;overflow:visible}
 .is-small .pv-title{padding:64px 20px 18px}.is-small .pv-title b{font-size:1.32rem}.is-small .pv-title span{font-size:.96rem;line-height:1.35}
-.is-small .pv-close{top:calc(var(--ih) - 60px);left:auto;right:12px;width:48px;height:48px}
+.is-small .pv-close{top:calc(var(--ih) - 22px);left:auto;right:12px;width:44px;height:44px;background:rgba(10,15,36,.78);backdrop-filter:blur(8px);z-index:3}
 
-@media (max-width:1259px){.companion-dock{transition:opacity .3s,visibility .3s}html[data-vault=open] .companion-dock{opacity:0!important;visibility:hidden}}
+@media (max-width:1259px){
+  .companion-dock{transition:opacity .3s,visibility .3s}
+  html[data-vault=open] .companion-dock canvas,html[data-vault=open] .companion-hit{transform:scale(.72);transform-origin:100% 100%}
+  html[data-vault=open] .companion-bubble--point{bottom:76%}
+  html[data-vault=open] .pv-text{padding-bottom:200px} /* last lines scroll clear of CHIKU */
+}
 @media (min-width:768px){
   .pj{--edge:36px;padding-left:80px}
   .pv-index{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;max-width:980px;margin:16px auto 0}
@@ -146,15 +149,20 @@
   .is-small .pv-lead h3{font-size:1.6rem}
   .is-small .pv-tag{font-size:1rem}
   .is-small .pv-actions{gap:10px}
-  .is-small .pv-actions .pj-btn{flex:1 1 140px;min-height:52px;font-size:1rem;border-radius:12px}
-  .is-small .pv-shots{gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+  .is-small .pv-actions .pj-btn{flex:1 1 140px;min-height:48px;font-size:.98rem;border-radius:12px}
+  .is-small .pv-shots{gap:8px;overflow-x:auto;padding:2px 18px 6px 2px;scroll-padding-right:18px;scrollbar-width:none}
   .is-small .pv-shots::-webkit-scrollbar{display:none}
-  .is-small .pv-shots button{width:76px;height:46px}
-  .is-small .pv-shots .pv-shots-play{min-height:46px}
+  .is-small .pv-shots button{width:64px;height:40px}
+  .is-small .pv-shots .pv-shots-play{min-height:40px;padding:0 12px;font-size:.82rem}
   .is-small .pv-text{padding:20px 18px 30px;font-size:1rem}
   .is-small .pv-desc{font-size:1.02rem}
-  .is-small .pv-chiku{font-size:.95rem;line-height:1.5}
-  /* CHIKU steps back while the vault is on screen: smaller robot, narrower bubble, never over controls */
-  html[data-projects=inview] .companion-dock{transform:scale(.58)!important;transform-origin:100% 100%}
+  /* CHIKU steps back while the vault is on screen: smaller robot, bubble stays readable above him */
+  html[data-projects=inview] .companion-dock canvas,html[data-projects=inview] .companion-hit{transform:scale(.58);transform-origin:100% 100%}
+  html[data-projects=inview] .companion-bubble--point{bottom:66%;width:min(272px,74vw)}
+  html[data-projects=inview] .companion-bubble--point button{font-size:14.5px}
+  html[data-projects=inview] .companion-point-beam{top:auto;bottom:52px;right:46px;width:118px}
+  html[data-vault=open] .companion-dock canvas,html[data-vault=open] .companion-hit{transform:scale(.52)}
+  html[data-vault=open] .companion-bubble--point{bottom:60%}
+  .is-small .pv-text{padding-bottom:210px}
 }
 @media (prefers-reduced-motion:reduce){.pj-second{animation:none}.pj *{transition-duration:.01ms!important}}

@@ -338,3 +338,29 @@ textarea:focus-visible {
     scroll-behavior: auto;
   }
 }
+
+/* CHIKU pointing at the selected project: speech-bubble tail + a soft beam toward it */
+.companion-bubble--point::after {
+  content: ''; position: absolute; right: 34px; bottom: -7px; width: 14px; height: 14px;
+  background: rgba(4,11,18,.96); border-right: 1px solid color-mix(in srgb, var(--bubble-accent) 55%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--bubble-accent) 55%, transparent);
+  transform: rotate(45deg); border-bottom-right-radius: 3px;
+}
+.companion-point-beam {
+  position: absolute; top: 36%; right: 92px; width: 168px; height: 3px; border-radius: 99px;
+  pointer-events: none; transform: rotate(11deg); transform-origin: 100% 50%;
+  background: linear-gradient(90deg, var(--bubble-accent), color-mix(in srgb, var(--bubble-accent) 35%, transparent) 55%, transparent);
+  filter: drop-shadow(0 0 6px var(--bubble-accent)); opacity: .85;
+  animation: companion-beam 1.6s ease-in-out infinite;
+}
+.companion-point-beam::before {
+  content: ''; position: absolute; left: -4px; top: 50%; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--bubble-accent); transform: translateY(-50%); box-shadow: 0 0 14px 3px color-mix(in srgb, var(--bubble-accent) 65%, transparent);
+}
+.companion-point-beam.is-flipped {
+  right: auto; left: 92px; transform: rotate(-11deg); transform-origin: 0 50%;
+  background: linear-gradient(270deg, var(--bubble-accent), color-mix(in srgb, var(--bubble-accent) 35%, transparent) 55%, transparent);
+}
+.companion-point-beam.is-flipped::before { left: auto; right: -4px; }
+@keyframes companion-beam { 0%,100% { opacity: .45 } 50% { opacity: .95 } }
+@media (prefers-reduced-motion: reduce) { .companion-point-beam { animation: none; opacity: .7 } }

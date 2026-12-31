@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bot, Play } from 'lucide-react';
+import { Play } from 'lucide-react';
 import { STATUS, categoriesOf } from '../../data/projects';
 import ProjectLinks from './ProjectLinks';
 import ProjectTechBadges from './ProjectTechBadges';
@@ -7,7 +7,7 @@ import ProjectTechBadges from './ProjectTechBadges';
 const List = ({ title, items }) => (items.length > 0 ? <section><h4>{title}</h4><ul className="pv-list">{items.map((t) => <li key={t}>{t}</li>)}</ul></section> : null);
 
 /* What the chosen card reveals around its own picture. `media` is a screenshot number or 'video'. */
-export default function VaultDetails({ project, media, onMedia, commentary }) {
+export default function VaultDetails({ project, media, onMedia }) {
   const { screenshots: shots, video } = project;
   return (
     <>
@@ -23,7 +23,6 @@ export default function VaultDetails({ project, media, onMedia, commentary }) {
         <h3 id={`pv-t-${project.id}`}>{project.title}</h3>
         <p className="pv-tag">{project.tagline}</p>
         {(project.liveUrl || project.githubUrl) && <div className="pv-actions"><ProjectLinks project={project} /></div>}
-        {commentary && <p className="pv-chiku"><Bot size={18} aria-hidden="true" /><span><b>CHIKU:</b> {project.chiku}</span></p>}
       </div>
       <div className="pv-text">
         <p className="pv-meta"><span className={`pj-status pj-status--${project.status}`}>{STATUS[project.status]}</span><span>{project.kind}</span></p>

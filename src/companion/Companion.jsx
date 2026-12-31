@@ -88,7 +88,7 @@ export default function Companion({ activeSection, musicController, dancing = tr
       if (!introRef.current) robot.current.controller.play('greeting');
       onRobotRef.current?.(robot.current);
       setMounted((n) => n + 1);
-      if (!introRef.current && !store.get('greeted')) { store.set('greeted', '1'); if (!openRef.current) setBubble(cfg.opening); }
+      if (!introRef.current && !store.get('greeted')) { store.set('greeted', '1'); if (!openRef.current) setBubble({ text: cfg.opening }); }
     }).catch(() => { if (!dead) { setWebgl('failed'); onRobotRef.current?.(null, true); } });
     return () => { dead = true; onRobotRef.current?.(null); robot.current?.dispose(); robot.current = null; };
   }, [hidden]);
@@ -124,7 +124,7 @@ export default function Companion({ activeSection, musicController, dancing = tr
   const wasIntro = useRef(intro);
   useEffect(() => {
     if (intro) { setOpen(false); setBubble(null); setHidden(false); setShift(0); }
-    else if (wasIntro.current) { store.set('greeted', '1'); store.set('hidden', '0'); setBubble(cfg.afterIntro); }
+    else if (wasIntro.current) { store.set('greeted', '1'); store.set('hidden', '0'); setBubble({ text: cfg.afterIntro }); }
     wasIntro.current = intro;
   }, [intro]);
 
@@ -140,28 +140,38 @@ export default function Companion({ activeSection, musicController, dancing = tr
     const line = cfg.remarks[activeSection];
     if (!line || (activeSection === 'projects' && !commentaryOn()) || hidden || busy || menu || openRef.current || webgl !== 'ready' || store.get(`seen-${activeSection}`)) return undefined;
     const t = setTimeout(() => {
-      if (openRef.current || document.documentElement.dataset.vault) return; // a project is open: its card carries his line
-      store.set(`seen-${activeSection}`, '1'); setBubble(line);
+      if (openRef.current || document.documentElement.dataset.projects) return; // the vault hands him each project's line itself
+      store.set(`seen-${activeSection}`, '1'); setBubble({ text: line });
       if (!act()?.busy) act()?.play('curious');
     }, 1400);
     return () => clearTimeout(t);
   }, [activeSection, hidden, webgl, busy, menu]);
 
   useEffect(() => {
-    if (!bubble) return undefined;
+    if (!bubble || bubble.sticky) return undefined;
     const t = setTimeout(() => setBubble(null), activeSection === 'projects' ? 5000 : 9000); // short where cards sit behind it
     return () => clearTimeout(t);
   }, [bubble]);
 
   // Lines sent by the page, such as a remark about the project just picked. null clears the bubble.
   const free = !hidden && !busy && !menu && !open;
+  const pointAtProject = useCallback(() => {
+    const me = canvas.current?.getBoundingClientRect();
+    act()?.play('pointing', { direction: { x: me && me.left + me.width / 2 < window.innerWidth / 2 ? 1 : -1, y: 0.55 } });
+  }, []);
   useEffect(() => onChikuSay((line) => {
     if (!line) { setBubble(null); return; }
     if (!free) return;
-    setBubble(line);
-    const me = canvas.current?.getBoundingClientRect();
-    act()?.play('pointing', { direction: { x: me && me.left + me.width / 2 < window.innerWidth / 2 ? 1 : -1, y: 0.55 } });
-  }), [free]);
+    setBubble(typeof line === 'string' ? { text: line } : line);
+    pointAtProject();
+  }), [free, pointAtProject]);
+  // While a project line is up he keeps gesturing at it: point, rest, point again.
+  const pointing = !!bubble?.point && free;
+  useEffect(() => {
+    if (!pointing || reduced()) return undefined;
+    const t = setInterval(() => { if (!act()?.busy) pointAtProject(); }, 4600);
+    return () => clearInterval(t);
+  }, [pointing, pointAtProject]);
 
   const openMenu = () => { setBubble(null); setMenu(true); act()?.poke(); act()?.play('greeting'); };
   const openChat = () => { setBubble(null); setMenu(false); setOpen(true); act()?.poke(); if (!act()?.busy) act()?.play('happy'); };
@@ -222,10 +232,11 @@ export default function Companion({ activeSection, musicController, dancing = tr
         style={{ right, bottom: `calc(${cfg.position.bottom}px + env(safe-area-inset-bottom))`, width: size.width, height: size.height, opacity: away ? 0 : 1, transform: away ? 'translateY(40%)' : 'none', visibility: away ? 'hidden' : 'visible' }}>
         <AnimatePresence>
           {bubble && !open && !busy && !menu && (
-            <motion.div key={bubble} initial={{ opacity: 0, y: 8, scale: 0.95 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4 }} transition={{ duration: 0.25 }}
-              className="absolute flex items-start pointer-events-auto rounded-2xl w-[min(300px,80vw)]"
-              style={{ bottom: '102%', [onLeft ? 'left' : 'right']: 0, background: 'rgba(4,11,18,.96)', border: '1px solid rgba(0,245,255,.3)', boxShadow: '0 10px 30px rgba(0,0,0,.5)' }}>
-              <button type="button" onClick={openChat} className="flex-1 text-left pl-4 py-3 text-[15px] leading-snug text-slate-100">{bubble}</button>
+            <motion.div key={bubble.text} initial={{ opacity: 0, y: 10, scale: 0.9 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 4 }}
+              transition={reduced() ? { duration: 0 } : { type: 'spring', stiffness: 380, damping: 24 }}
+              className={`companion-bubble${bubble.point ? ' companion-bubble--point' : ''} absolute flex items-start pointer-events-auto rounded-2xl w-[min(300px,80vw)]`}
+              style={{ bottom: '102%', [onLeft ? 'left' : 'right']: 0, '--bubble-accent': bubble.accent || '#00f5ff', background: 'rgba(4,11,18,.96)', border: `1px solid ${bubble.point ? 'color-mix(in srgb, var(--bubble-accent) 55%, transparent)' : 'rgba(0,245,255,.3)'}`, boxShadow: '0 10px 30px rgba(0,0,0,.5)' }}>
+              <button type="button" onClick={openChat} className="flex-1 text-left pl-4 py-3 text-[15px] leading-snug text-slate-100">{bubble.point && <b className="text-[#ffb266]">CHIKU: </b>}{bubble.text}</button>
               <button type="button" onClick={() => setBubble(null)} aria-label="Dismiss" className="w-9 h-9 grid place-items-center text-slate-400 hover:text-white shrink-0"><X size={14} /></button>
             </motion.div>
           )}
@@ -245,6 +256,7 @@ export default function Companion({ activeSection, musicController, dancing = tr
           )}
         </AnimatePresence>
 
+        {bubble?.point && !open && !busy && !menu && <span aria-hidden="true" className={`companion-point-beam${onLeft ? ' is-flipped' : ''}`} style={{ '--bubble-accent': bubble.accent || '#00f5ff' }} />}
         <canvas ref={canvas} aria-hidden="true" className="absolute inset-0 w-full h-full transition-opacity duration-700" style={{ opacity: webgl === 'ready' ? 1 : 0 }} />
         {webgl === 'failed' && !busy && <Bot aria-hidden="true" size={52} className="absolute right-4 bottom-6 text-[#ff8a1f]" />}
         {mood === 'sleeping' && !busy && <span aria-hidden="true" className="companion-zzz">z</span>}
@@ -254,7 +266,7 @@ export default function Companion({ activeSection, musicController, dancing = tr
           hidden={busy} onClick={() => { if (suppressClick.current) { suppressClick.current = false; return; } if (open) closeChat(); else if (menu) setMenu(false); else if (chat.messages.length) openChat(); else openMenu(); }}
           onPointerDown={down} onPointerMove={moveDrag} onPointerUp={up} onPointerCancel={up} onDragStart={(e) => e.preventDefault()}
           onPointerEnter={() => { if (act()?.state === 'idle') act().play('attention'); }}
-          className="absolute pointer-events-auto rounded-[28px] cursor-pointer" style={{ left: '18%', right: '18%', top: '19%', bottom: '8%' }} />
+          className="companion-hit absolute pointer-events-auto rounded-[28px] cursor-pointer" style={{ left: '18%', right: '18%', top: '19%', bottom: '8%' }} />
         {!open && !busy && !menu && (
           <button type="button" onClick={hide} aria-label={`Hide ${cfg.name}`} title="Hide"
             className="companion-hide absolute right-0 bottom-0 w-8 h-8 grid place-items-center rounded-full pointer-events-auto text-slate-300 border border-white/20 hover:text-white" style={{ background: 'rgba(4,11,18,.9)' }}>

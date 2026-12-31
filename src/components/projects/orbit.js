@@ -9,11 +9,11 @@ export const offset = (i, rot, n) => mod(i - rot + n / 2, n) - n / 2;
 export function measure(W, H) {
   const small = W < 860;
   const w = Math.round(small ? Math.min(W * 0.86, 430) : clamp(Math.min(W * 0.38, H * 0.82), 340, 560));
-  const pw = Math.round(small ? W - 16 : W >= 1180 ? Math.min(W - 380, 1120) : W - 48); // wide screens leave CHIKU his corner
-  const ph = Math.round(H - (small ? 12 : 36));
+  const pw = Math.round(small ? W - 24 : W >= 1180 ? Math.min(W - 380, 1120) : W - 48); // wide screens leave CHIKU his corner
+  const ph = Math.round(H - (small ? 96 : 36)); // small: panel sits below the fixed controls, clear of the HUD
   const iw = small ? pw : Math.round(pw * 0.56);
   return {
-    small, w, h: Math.round((w * 9) / 16), pw, ph, iw, ih: Math.round((iw * 9) / 16),
+    small, w, h: Math.round((w * 9) / 16), pw, ph, iw, ih: Math.round(small ? Math.min((iw * 9) / 16, H * 0.36) : (iw * 9) / 16),
     rx: small ? W * 0.8 : W * 0.56, rz: small ? 540 : 640, lift: small ? 205 : 370,
     cy: H * (small ? 0.52 : 0.61), H, persp: 1500, step: small ? W * 0.5 : W * 0.2,
   };
