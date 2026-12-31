@@ -40,7 +40,7 @@ export default function ProjectPreview({ project, index = 0, active = false, eag
   );
   const preview = showVideo && (
     <video ref={video} className={`pj-second${controls ? ' pj-video-controls' : ''}`} src={project.video} poster={shot?.small}
-      muted loop playsInline preload={controls ? 'metadata' : 'none'} controls={controls}
+      muted loop playsInline preload="none" controls={controls}
       aria-hidden={controls ? undefined : 'true'} aria-label={controls ? `${project.title} preview video` : undefined} />
   );
 

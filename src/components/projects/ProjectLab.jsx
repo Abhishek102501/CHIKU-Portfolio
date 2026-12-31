@@ -21,12 +21,12 @@ function ProjectScreen({ p, active, interactive }) {
   return (<div className="lab-screen">
     {interactive && p.liveUrl ? (<>
       {!loaded && <div className="lab-loading" role="status">Loading live preview…</div>}
-      <iframe title={`${p.title} live preview`} src={p.liveUrl} loading="lazy"
+      <iframe title={`${p.title} live preview`} src={p.liveUrl} loading="lazy" decoding="async"
         sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
         onLoad={()=>setLoaded(true)} />
       {slow && !loaded && <div className="lab-blocked">This site may block embedding. <a href={p.liveUrl} target="_blank" rel="noreferrer">Open Live Website</a></div>}
     </>) : (<>
-      {shot && <img src={shot.small} srcSet={`${shot.small} 640w, ${shot.src} 1280w`} alt={shot.alt} loading="lazy" />}
+      {shot && <img src={shot.small} srcSet={`${shot.small} 640w, ${shot.src} 1280w`} alt={shot.alt} loading="lazy" decoding="async" />}
       <video ref={vid} src={p.video} muted loop playsInline preload="none" aria-hidden="true"
         poster={shot?.small} className={active?'on':''} />
       {!shot && <span className="lab-identity">{p.title}</span>}

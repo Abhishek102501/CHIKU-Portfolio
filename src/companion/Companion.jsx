@@ -80,8 +80,8 @@ export default function Companion({ activeSection, musicController, dancing = tr
   // Three.js is fetched only here, after the page has rendered.
   useEffect(() => {
     if (hidden) return undefined;
-    let dead = false;
-    import('./robot/mountRobot').then(({ mountRobot }) => {
+    let dead = false, idleId, timer;
+    const load = () => import('./robot/mountRobot').then(({ mountRobot }) => {
       if (dead) return;
       robot.current = mountRobot(canvas.current, { palette: cfg.palette, reducedMotion: reduced(), sleepAfter: cfg.sleepAfterSeconds, onChange: setMood });
       setWebgl('ready');
@@ -90,7 +90,9 @@ export default function Companion({ activeSection, musicController, dancing = tr
       setMounted((n) => n + 1);
       if (!introRef.current && !store.get('greeted')) { store.set('greeted', '1'); if (!openRef.current) setBubble({ text: cfg.opening }); }
     }).catch(() => { if (!dead) { setWebgl('failed'); onRobotRef.current?.(null, true); } });
-    return () => { dead = true; onRobotRef.current?.(null); robot.current?.dispose(); robot.current = null; };
+    if (window.requestIdleCallback) idleId = window.requestIdleCallback(load, { timeout: 2000 });
+    else timer = setTimeout(load, 600);
+    return () => { dead = true; if (idleId) window.cancelIdleCallback(idleId); clearTimeout(timer); onRobotRef.current?.(null); robot.current?.dispose(); robot.current = null; };
   }, [hidden]);
 
   useEffect(() => (musicController && act() ? connectMusic(musicController, act()) : undefined), [musicController, mounted]);

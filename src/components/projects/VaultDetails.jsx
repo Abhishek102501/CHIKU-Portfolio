@@ -15,7 +15,7 @@ export default function VaultDetails({ project, media, onMedia }) {
         {shots.length + (video ? 1 : 0) > 1 && (
           <div className="pv-shots" role="group" aria-label="Screenshots and preview">
             {shots.map((s, i) => (
-              <button key={s.src} type="button" aria-pressed={media === i} aria-label={`Show screenshot ${i + 1}: ${s.alt}`} onClick={() => onMedia(i)}><img src={s.small} alt="" /></button>
+              <button key={s.src} type="button" aria-pressed={media === i} aria-label={`Show screenshot ${i + 1}: ${s.alt}`} onClick={() => onMedia(i)}><img src={s.small} alt="" loading="lazy" decoding="async" /></button>
             ))}
             {video && <button type="button" className="pv-shots-play" aria-pressed={media === 'video'} aria-label={media === 'video' ? `Back to ${project.title} screenshot` : `Play the ${project.title} preview video`} onClick={() => onMedia(media === 'video' ? 0 : 'video')}>{media === 'video' ? <><ImageIcon size={15} aria-hidden="true" /> Screenshot</> : <><Play size={15} fill="currentColor" aria-hidden="true" /> Preview</>}</button>}
           </div>

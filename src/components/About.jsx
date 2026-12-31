@@ -157,7 +157,7 @@ export default function About() {
                 alt="Abhishek Dubey"
                 width="800"
                 height="1000"
-                loading="lazy"
+                loading="lazy" decoding="async"
                 className="mx-auto block w-full max-w-[280px] aspect-[4/5] object-cover object-[50%_18%]"
                 style={{ borderRadius: '999px 999px 24px 24px', border: '2px solid rgba(0,245,255,0.55)', boxShadow: '0 18px 44px rgba(0,0,0,0.45), 0 0 28px rgba(0,255,135,0.18)' }}
               />

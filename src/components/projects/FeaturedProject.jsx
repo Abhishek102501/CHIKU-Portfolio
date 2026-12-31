@@ -12,7 +12,7 @@ export default function FeaturedProject({ project, onSelect, onOpen }) {
     <div className="pj-hero" style={{ '--pj-accent': project.accent }}>
       <AnimatePresence initial={false}>
         <motion.div key={project.id} className="pj-hero-bg" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.7 }} aria-hidden="true">
-          <img src={project.screenshots[0].small} alt="" loading="lazy" />
+          <img src={project.screenshots[0].small} alt="" loading="lazy" decoding="async" />
         </motion.div>
       </AnimatePresence>
 

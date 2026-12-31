@@ -23,7 +23,7 @@ export class MusicController extends EventTarget {
   // Created on the first press of play: browsers only allow audio after a click, and nothing downloads before that.
   setup() {
     if (this.audio) return;
-    const a = new Audio(); a.preload = 'metadata'; this.audio = a; // stream progressively; never wait for the full file
+    const a = new Audio(); a.preload = 'none'; this.audio = a; // stream progressively; never wait for the full file
     a.addEventListener('waiting', () => { if (this.wanted) { this.set({ status: 'loading' }); this.armLoadTimeout(); } });
     a.addEventListener('stalled', () => { if (this.wanted) this.armLoadTimeout(); });
     a.addEventListener('playing', () => { this.clearLoadTimeout(); this.failedTracks.clear(); this.set({ status: 'playing', error: null }); this.emit('MUSIC_PLAY', { track: this.track }); this.listen(); });
@@ -51,12 +51,7 @@ export class MusicController extends EventTarget {
   clearLoadTimeout() { clearTimeout(this.loadTimer); this.loadTimer = 0; }
 
   // Warm up metadata/first bytes on hover or focus, before the actual press.
-  preload() {
-    if (!this.playlist.length || this.audio?.getAttribute('src')) return;
-    this.setup();
-    this.audio.preload = 'metadata';
-    this.audio.src = this.track.src;
-  }
+  preload() { /* intentionally no-op: no music bytes download before explicit play */ }
 
   // A broken track skips to the next one; only when every track failed do we show an error.
   trackFailed() {

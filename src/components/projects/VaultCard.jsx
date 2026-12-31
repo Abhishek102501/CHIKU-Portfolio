@@ -26,7 +26,7 @@ const VaultCard = forwardRef(function VaultCard({ project, index, total, front, 
         {open && <button ref={closeRef} type="button" className="pv-close" onClick={onClose} aria-label={`Close ${project.title} and return it to the orbit`}><X size={20} aria-hidden="true" /></button>}
         <span className="pv-shade" data-part="shade" aria-hidden="true" />
       </div>
-      <div className="pv-reflect" data-part="reflect" aria-hidden="true">{reflection && <img src={reflection.small} alt="" loading="lazy" draggable="false" style={{ objectPosition: reflection.position }} />}</div>
+      <div className="pv-reflect" data-part="reflect" aria-hidden="true">{reflection && <img src={reflection.small} alt="" loading="lazy" decoding="async" draggable="false" style={{ objectPosition: reflection.position }} />}</div>
       {!open && <button type="button" className="pv-hit" tabIndex={front ? 0 : -1} aria-expanded="false" aria-label={`${project.title}, ${index + 1} of ${total}. ${project.tagline} Open details`} onClick={() => onPick(index)} />}
     </li>
   );

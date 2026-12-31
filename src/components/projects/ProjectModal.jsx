@@ -24,14 +24,14 @@ function Panel({ project, commentary, onClose }) {
         <div className="pj-modal-scroll">
           <div className="pj-banner">
             {video && shot === 0
-              ? <video src={video} poster={screenshots[0]?.small} controls autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} loop muted playsInline preload="metadata" aria-label={`${project.title} preview video`} />
+              ? <video src={video} poster={screenshots[0]?.small} controls autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches} loop muted playsInline preload="none" aria-label={`${project.title} preview video`} />
               : <ProjectPreview project={project} index={shot} eager sizes="(min-width: 1024px) 960px, 100vw" />}
           </div>
           <div className="pj-modal-body">
             {screenshots.length > 1 && (
               <div className="pj-shots" role="group" aria-label="Screenshots">
                 {screenshots.map((s, i) => (
-                  <button key={s.src} type="button" aria-pressed={i === shot} aria-label={`Show screenshot ${i + 1}: ${s.alt}`} onClick={() => setShot(i)}><img src={s.small} alt="" loading="lazy" /></button>
+                  <button key={s.src} type="button" aria-pressed={i === shot} aria-label={`Show screenshot ${i + 1}: ${s.alt}`} onClick={() => setShot(i)}><img src={s.small} alt="" loading="lazy" decoding="async" /></button>
                 ))}
               </div>
             )}
