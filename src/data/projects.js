@@ -64,7 +64,7 @@ export const projects = [
     description: 'Upload PDFs, ask questions, and get answers drawn only from your documents, each with a link back to the document and page.',
     problem: 'Chatbots can make things up about a document. Inquora answers only from the text it retrieved, and says so when it finds nothing reliable.',
     technologies: ['Next.js', 'TypeScript', 'FastAPI', 'Python', 'MongoDB Atlas Vector Search', 'Gemini', 'PyMuPDF'],
-    features: ['PDF upload and document library', 'Page-level citations on answers', 'Follow-up questions with conversation history', 'Private documents for each user'],
+    features: ['PDF upload and document library', 'Page-level citations on answers', 'Follow-up questions with conversation history', 'Private documents for each user with login/logout'],
     highlights: ['PDF text → chunks → Gemini embeddings → vector search → cited answer', 'Uses MongoDB’s native $vectorSearch', 'Every query is filtered by user at the database layer'],
     screenshots: shots('inquora', [['home', 'Inquora home page showing a cited answer about a research paper'], ['workspace', 'Inquora workspace preview with a question, an answer and its sources', '50% 0%']]),
     video: '/projects/inquora/preview.mp4', liveUrl: 'https://inquora-puce.vercel.app', githubUrl: `${GH}/Inquora`,
