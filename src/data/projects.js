@@ -35,14 +35,14 @@ export const projects = [
   },
   {
     id: 'vantora', title: 'Vantora CRM', tagline: 'A clearer way to run every customer relationship.', accent: '#14b8a6',
-    kind: 'Multi-tenant CRM', status: 'source',
+    kind: 'Multi-tenant CRM', status: 'live',
     description: 'A CRM where each organization gets its own workspace for leads, customers, tasks, teammates, files and pipeline reporting.',
     problem: 'Teams need their pipeline, customers and tasks in one place, and companies sharing the same system must never see each other’s data.',
     technologies: ['Java 21', 'Spring Boot', 'Spring Security', 'React 19', 'TypeScript', 'PostgreSQL', 'Redis', 'Flyway', 'Docker'],
-    features: ['Leads as a list or drag-and-drop Kanban board', 'Customer profiles with CSV export', 'Task board with due dates and email reminders', 'Dashboard for pipeline value, conversion and workload', 'Team invites with role-based access'],
+    features: ['Leads as a list or drag-and-drop Kanban board', 'Customer profiles with CSV import and export', 'Task board with due dates and email reminders', 'Dashboard for pipeline value, conversion and workload', 'Team invites with role-based access'],
     highlights: ['Queries, cache keys and file storage are all scoped to one tenant', 'Short-lived JWTs with rotating refresh tokens and replay protection', 'Redis caches dashboard data and falls back to PostgreSQL'],
     screenshots: shots('vantora', [['sign-in', 'Vantora CRM sign-in page'], ['create-workspace', 'Vantora CRM form for creating a company workspace']]),
-    video: '/projects/vantora/preview.mp4', liveUrl: null, githubUrl: `${GH}/Vantora-CRM`,
+    video: '/projects/vantora/preview.mp4', liveUrl: 'https://vantora-crm-ptbb.onrender.com/', githubUrl: `${GH}/vantora-crm-app`,
     chiku: 'Let’s make customer management smarter.',
   },
   {
