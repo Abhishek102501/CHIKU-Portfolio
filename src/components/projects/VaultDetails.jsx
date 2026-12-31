@@ -23,6 +23,7 @@ export default function VaultDetails({ project, media, onMedia }) {
         <h3 id={`pv-t-${project.id}`}>{project.title}</h3>
         <p className="pv-tag">{project.tagline}</p>
         {(project.liveUrl || project.githubUrl) && <div className="pv-actions"><ProjectLinks project={project} /></div>}
+        <p className="pv-scroll-hint" aria-hidden="true">Scroll for description, tech &amp; features ↓</p>
       </div>
       <div className="pv-text">
         <p className="pv-meta"><span className={`pj-status pj-status--${project.status}`}>{STATUS[project.status]}</span><span>{project.kind}</span></p>

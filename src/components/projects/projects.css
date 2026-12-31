@@ -63,8 +63,8 @@
 /* Showcase inside the open card: laid out once at its final size, so text never reflows while the card grows */
 .pv-details{position:absolute;left:0;top:0;width:var(--pw);height:var(--ph);opacity:0;display:grid;grid-template-columns:var(--iw) minmax(0,1fr);color:#cbd5e1;user-select:text;-webkit-user-select:text;cursor:auto;pointer-events:none}
 .pv-details>*{pointer-events:auto}
-.pv-lead{margin-top:var(--ih);padding:18px 28px 20px;overflow-y:auto}
-.pv-text{-webkit-mask-image:linear-gradient(0deg,transparent,#000 46px);mask-image:linear-gradient(0deg,transparent,#000 46px);padding:30px 30px 54px;overflow-y:auto;border-left:1px solid rgba(148,163,220,.14);scrollbar-width:thin;scrollbar-color:rgba(148,163,220,.4) transparent}
+.pv-lead{margin-top:var(--ih);padding:18px 28px 20px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+.pv-text{-webkit-mask-image:linear-gradient(0deg,transparent,#000 46px);mask-image:linear-gradient(0deg,transparent,#000 46px);padding:30px 30px 54px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;border-left:1px solid rgba(148,163,220,.14);scrollbar-width:thin;scrollbar-color:rgba(148,163,220,.4) transparent}
 .pv-shots{display:flex;gap:9px;margin-bottom:16px;max-width:100%}
 .pv-shots button{position:relative;width:84px;height:48px;flex:none;border-radius:8px;overflow:hidden;opacity:.65;border:2px solid transparent;transition:opacity .2s,border-color .2s}
 .pv-shots button:hover{opacity:1}
@@ -103,7 +103,11 @@
 .pv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 
 /* Small stages: picture on top, everything else scrolls underneath it */
-.pv-stage.is-small .pv-details{display:block;overflow-y:auto;height:calc(var(--ph) - var(--ih));top:var(--ih)}
+.pv-stage.is-small .pv-details{display:block;overflow-y:auto;height:calc(var(--ph) - var(--ih));top:var(--ih);
+  pointer-events:auto;touch-action:pan-y;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:rgba(148,163,220,.55) transparent}
+.pv-scroll-hint{display:none}
+.is-small .pv-scroll-hint{display:block;margin-top:14px;font-size:.82rem;font-weight:600;letter-spacing:.04em;color:#8fd8e8}
 .is-small .pv-lead{margin-top:0;padding:16px 18px 0;overflow:visible}
 .is-small .pv-text{-webkit-mask-image:none;mask-image:none;padding:20px 18px 26px;border:0;overflow:visible}
 .is-small .pv-title{padding:64px 20px 18px}.is-small .pv-title b{font-size:1.32rem}.is-small .pv-title span{font-size:.96rem;line-height:1.35}
@@ -178,7 +182,7 @@
   .is-small .pv-actions{margin-top:12px;gap:8px}
   .is-small .pv-actions .pj-btn{flex:1 1 120px;min-height:44px;padding:0 14px;font-size:.92rem}
   .is-small .pv-meta{font-size:.82rem;gap:6px 10px}
-  .is-small .pv-text{padding:14px 16px 104px;font-size:.94rem} /* bottom pad: last lines scroll clear of the bubble */
+  .is-small .pv-text{padding:14px 16px 150px;font-size:.94rem} /* bottom pad: last lines scroll clear of the bubble */
   .is-small .pv-desc{margin-top:12px;font-size:.95rem;line-height:1.55}
   .is-small .pv-text section{margin-top:16px}
   .is-small .pv-text h4{font-size:.95rem;margin-bottom:7px}

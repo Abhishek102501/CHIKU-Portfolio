@@ -12,10 +12,10 @@ export function measure(W, H) {
   const w = Math.round(small ? Math.min(W * 0.86, 430) : clamp(Math.min(W * 0.38, H * 0.82), 340, 560));
   const pw = Math.round(compact ? Math.min(W * 0.92, 400) : small ? W - 24 : W >= 1180 ? Math.min(W - 380, 1120) : W - 48); // wide screens leave CHIKU his corner
   // compact: shorter panel, lifted (openY) so a clear strip stays below it for the bubble + robot
-  const ph = Math.round(compact ? Math.min(H - 216, 540) : H - (small ? 96 : 36));
+  const ph = Math.round(compact ? Math.min(H - 116, 620) : H - (small ? 96 : 36));
   const iw = small ? pw : Math.round(pw * 0.56);
   return {
-    small, compact, openY: compact ? -58 : 0, w, h: Math.round((w * 9) / 16), pw, ph, iw, ih: Math.round(compact ? Math.min((iw * 9) / 16, H * 0.27) : small ? Math.min((iw * 9) / 16, H * 0.36) : (iw * 9) / 16),
+    small, compact, openY: compact ? -34 : 0, w, h: Math.round((w * 9) / 16), pw, ph, iw, ih: Math.round(compact ? Math.min((iw * 9) / 16, H * 0.24) : small ? Math.min((iw * 9) / 16, H * 0.36) : (iw * 9) / 16),
     rx: small ? W * 0.8 : W * 0.56, rz: small ? 540 : 640, lift: small ? 205 : 370,
     cy: H * (small ? 0.52 : 0.61), H, persp: 1500, step: small ? W * 0.5 : W * 0.2,
   };
