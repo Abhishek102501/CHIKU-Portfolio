@@ -59,6 +59,18 @@ export const projects = [
     chiku: 'Even your repositories need a health check!',
   },
   {
+    id: 'peerfile', title: 'PeerFile', tagline: 'Files travel peer to peer. No server storage.', accent: '#38bdf8',
+    kind: 'P2P file distribution', status: 'live',
+    description: 'A BitTorrent-style file distribution app: the Spring Boot tracker only introduces peers, then file chunks travel directly browser-to-browser over WebRTC.',
+    problem: 'Sharing a file usually means uploading it to a server first. PeerFile skips the storage step and verifies every chunk cryptographically.',
+    technologies: ['Java 21', 'Spring Boot', 'WebRTC', 'WebSocket', 'React', 'Vite', 'IndexedDB'],
+    features: ['256KB chunking with per-chunk and whole-file SHA-256 verification', 'Rarest-first multi-peer chunk scheduling', 'QR code and shareable room link', 'Resumable downloads after page refresh via IndexedDB', 'Tracker relay fallback when strict NAT blocks WebRTC', 'Pause, resume, cancel, speed and ETA'],
+    highlights: ['Tracker stores only metadata — file bytes stay peer-to-peer', '16KiB DataChannel sub-framing for Firefox/Safari compatibility', 'Room expiry, rate limiting and structured API errors'],
+    screenshots: shots('peerfile', [['home', 'PeerFile: P2P file distribution, browser to browser']]),
+    video: '/projects/peerfile/preview.mp4', liveUrl: 'https://peerfile.vercel.app', githubUrl: `${GH}/peerfile`,
+    chiku: 'No server. Just peers passing chunks.',
+  },
+  {
     id: 'inquora', title: 'Inquora', tagline: 'Ask your PDFs. See the page it came from.', accent: '#34d399',
     kind: 'Document Q&A with RAG', status: 'live',
     description: 'Upload PDFs, ask questions, and get answers drawn only from your documents, each with a link back to the document and page.',
@@ -159,10 +171,10 @@ export const STATUS = {
 /* Shown in the details, and nothing else depends on it. */
 const CATEGORIES = [
   ['Featured', ['studix', 'chiku', 'vantora']],
-  ['Full-stack', ['studix', 'vantora', 'chiku', 'brandverse']],
+  ['Full-stack', ['studix', 'vantora', 'peerfile', 'chiku', 'brandverse']],
   ['Developer tools', ['github-doctor']],
   ['AI', ['inquora', 'chiku', 'ner-shield', 'alumnx', 'orbit']],
-  ['Experimental', ['blockchain', 'campusbridge']],
+  ['Experimental', ['peerfile', 'blockchain', 'campusbridge']],
   ['Client work', ['catering']],
 ];
 export const categoriesOf = (id) => CATEGORIES.filter(([, ids]) => ids.includes(id)).map(([name]) => name);
