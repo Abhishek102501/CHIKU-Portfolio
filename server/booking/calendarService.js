@@ -1,7 +1,6 @@
 // The calendar event is the booking. Its private properties also record which follow-up steps are done,
 // which is what makes a retry safe on a serverless host with no database of its own.
 import { calendar as calendarApi } from '@googleapis/calendar';
-import { zonedToUtc } from '../../src/companion/booking/rules.js';
 import { callGoogle, clientOptions } from './googleAuth.js';
 import { settings } from './config.js';
 
@@ -28,12 +27,13 @@ async function list(query) {
   return { items: all.filter((e) => e.status !== 'cancelled'), timeZone };
 }
 
-/** [start, end] of everything that blocks time between two instants. */
+/** [start, end] of timed busy events between two instants. All-day reminders (date, no dateTime)
+ *  and free/transparent events never block a slot; a daily all-day practice block must not hide
+ *  every weekday. Only a timed, opaque event the host has not declined counts as busy. */
 export async function busy(from, to, ignoreId) {
-  const { items, timeZone } = await list({ timeMin: iso(from), timeMax: iso(to) });
-  const at = (t) => (t.dateTime ? Date.parse(t.dateTime) : zonedToUtc(t.date, '00:00', timeZone || 'UTC')); // all-day events carry only a date
-  return items.filter((e) => e.id !== ignoreId && e.transparency !== 'transparent' && !e.attendees?.some((a) => a.self && a.responseStatus === 'declined'))
-    .map((e) => ({ id: e.id, start: at(e.start), end: at(e.end), created: e.created ?? '', ours: e.extendedProperties?.private?.source === SOURCE }));
+  const { items } = await list({ timeMin: iso(from), timeMax: iso(to) });
+  return items.filter((e) => e.id !== ignoreId && e.start?.dateTime && e.end?.dateTime && e.transparency !== 'transparent' && !e.attendees?.some((a) => a.self && a.responseStatus === 'declined'))
+    .map((e) => ({ id: e.id, start: Date.parse(e.start.dateTime), end: Date.parse(e.end.dateTime), created: e.created ?? '', ours: e.extendedProperties?.private?.source === SOURCE }));
 }
 
 export async function upcoming() {

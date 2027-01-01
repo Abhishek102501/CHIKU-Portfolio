@@ -14,7 +14,8 @@ const google = createServer(async (req, res) => {
   if (g.fail[kind]) { const status = g.fail[kind].shift?.() ?? g.fail[kind]; if (status) return json(status, { error: { status: 'TEST' } }); }
   if (kind === 'calendar.GET' && p.endsWith('/events')) {
     const lo = Date.parse(u.searchParams.get('timeMin')), hi = Date.parse(u.searchParams.get('timeMax') ?? '2100-01-01'), prop = u.searchParams.get('privateExtendedProperty');
-    return json(200, { timeZone: 'Asia/Kolkata', items: [...g.events.values()].filter((e) => e.status !== 'cancelled' && Date.parse(e.start.dateTime) < hi && Date.parse(e.end.dateTime) > lo && (!prop || e.extendedProperties?.private.source === 'chiku')) });
+    const at = (t) => Date.parse(t.dateTime ?? `${t.date}T00:00:00+05:30`); // all-day events carry only a date, like Google
+    return json(200, { timeZone: 'Asia/Kolkata', items: [...g.events.values()].filter((e) => e.status !== 'cancelled' && at(e.start) < hi && at(e.end) > lo && (!prop || e.extendedProperties?.private.source === 'chiku')) });
   }
   if (kind === 'calendar.GET') return g.events.has(id) ? json(200, g.events.get(id)) : json(404, {});
   if (kind === 'calendar.POST') {
@@ -91,6 +92,19 @@ test('taken times are refused and disappear from the list', async () => {
   const f = form(); await create(f);
   assert.equal((await create(form({ start: f.start }))).error, 'slot_taken');
   const next = await request('GET', '/availability', undefined, { 'x-forwarded-for': '10.2.2.2' }); assert.ok(!Object.values(next.days).flat().includes(f.start));
+});
+test('all-day and free events do not block slots, timed busy events do', async () => {
+  const slots = Object.values(days).flat(), dates = Object.keys(days).sort();
+  const dayAfterLast = new Date(Date.parse(dates.at(-1)) + 864e5).toISOString().slice(0, 10);
+  // A daily all-day practice block spanning every candidate day, plus a free timed event on slot 0.
+  g.events.set('allday', { id: 'allday', status: 'confirmed', summary: 'Accenture Practice', start: { date: dates[0] }, end: { date: dayAfterLast } });
+  g.events.set('free', { id: 'free', status: 'confirmed', transparency: 'transparent', start: { dateTime: new Date(slots[0]).toISOString() }, end: { dateTime: new Date(slots[0] + 36e5).toISOString() } });
+  g.events.set('busy', { id: 'busy', status: 'confirmed', transparency: 'opaque', start: { dateTime: new Date(slots[1]).toISOString() }, end: { dateTime: new Date(slots[1] + 18e5).toISOString() } });
+  const next = await request('GET', '/availability', undefined, { 'x-forwarded-for': '10.3.3.3' });
+  const offered = Object.values(next.days).flat();
+  assert.ok(offered.includes(slots[0])); // all-day + free did not hide it
+  assert.ok(!offered.includes(slots[1])); // timed busy still blocks
+  assert.ok(offered.length > 1); // not days:{} despite the all-day block
 });
 test('two people racing for one time: the later one is undone and never emailed', async () => {
   const f = form(); g.onInsert = (b) => { g.onInsert = null; g.events.set('rival', { ...g.events.get(b.id), id: 'rival', created: '2000-01-01T00:00:00Z' }); };
