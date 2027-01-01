@@ -9,7 +9,7 @@
   "rewrites": [
     {
       "source": "/api/booking/:path*",
-      "destination": "/api/booking"
+      "destination": "/api/booking?__path=:path*"
     },
     {
       "source": "/(.*)",
