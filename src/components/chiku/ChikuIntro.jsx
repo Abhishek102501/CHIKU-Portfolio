@@ -87,7 +87,7 @@ export default function ChikuIntro({ robot, robotFailed, onReveal, onDone }) {
           {phase === 'INTRO_LOADING' && <p className="chiku-wait text-sm text-[#A0A0A0]">Waking CHIKU…</p>}
           {line && (
             <p key={line.id} className="chiku-say" data-leaving={leaving} aria-hidden="true">
-              {line.text.split(' ').map((w, i) => <span key={i} className={/CHIKU|sidekick|explore/.test(w) ? 'text-[#FF7A00]' : undefined} style={{ animationDelay: `${i * 0.09}s` }}>{w}{' '}</span>)}
+              {line.text.split(' ').map((w, i) => <span key={i} className={/chiku/i.test(w) ? 'text-[#FF7A00]' : undefined} style={{ animationDelay: `${i * 0.09}s` }}>{w}{' '}</span>)}
             </p>
           )}
           <p className="sr-only" aria-live="polite">{line?.text}</p>
