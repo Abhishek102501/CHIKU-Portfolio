@@ -10,12 +10,12 @@ const smooth = (t, a, b) => { const x = clamp((t - a) / (b - a)); return x * x *
 
 // CHIKU's framing: centre and height as fractions of the screen, blended between keys.
 const WIDE = [[0, 0.5, 0.54, 0.58], [0.9, 0.5, 0.49, 0.62], [2.2, 0.5, 0.44, 0.74], [3.1, 0.7, 0.55, 1.08], [3.9, 0.7, 0.55, 1.08], [4.8, 0.5, 0.45, 0.8], [6.2, 0.5, 0.44, 0.72]];
-const TALL = [[0, 0.5, 0.56, 0.46], [0.9, 0.5, 0.52, 0.5], [2.2, 0.5, 0.5, 0.58], [3.1, 0.5, 0.58, 0.56], [3.9, 0.5, 0.58, 0.56], [4.8, 0.5, 0.49, 0.62], [6.2, 0.5, 0.49, 0.58]];
+const TALL = [[0, 0.5, 0.44, 0.66], [0.9, 0.5, 0.43, 0.72], [2.6, 0.5, 0.43, 0.74], [3.4, 0.5, 0.5, 0.68], [6.2, 0.5, 0.49, 0.62]];
 function framing(t, w, h) {
   const tall = w < 768 || w < h, keys = tall ? TALL : WIDE;
   let i = 0; while (i < keys.length - 2 && t > keys[i + 1][0]) i += 1;
   const a = keys[i], b = keys[i + 1], k = smooth(t, a[0], b[0]), at = (n) => a[n] + (b[n] - a[n]) * k;
-  const fh = tall ? Math.min(at(3) * h, w * 1.35) : at(3) * h, fw = fh * 0.8; // on phones his arms must fit the width
+  const fh = tall ? Math.min(at(3) * h, w * 1.65) : at(3) * h, fw = fh * 0.8; // on phones his arms must fit the width
   return { x: at(1) * w - fw / 2, y: at(2) * h - fh / 2, w: fw, h: fh };
 }
 
@@ -37,7 +37,7 @@ export default function ChikuIntro({ robot, robotFailed, onReveal, onDone }) {
   const skip = useCallback(() => finish(true), [finish]);
 
   // Asleep in the dark before the first frame is drawn
-  useEffect(() => { if (robot) { robot.controller.settle('sleeping'); woke.current = false; } }, [robot]);
+  useEffect(() => { if (robot) { robot.controller.settle('sleeping'); woke.current = false; if (current.current) robot.controller.play(current.current.animation); } }, [robot]);
   useEffect(() => { ui.current?.focus({ preventScroll: true }); }, []);
   useEffect(() => {
     const key = (e) => { if (e.key === 'Escape') skip(); };

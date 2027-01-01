@@ -74,7 +74,14 @@
 
 /* dialogue: words rise in one after another, then the line lifts away */
 .chiku-say {
-  font-size: clamp(34px, 4.2vw, 58px);
+  display: inline-block;
+  max-width: 92vw;
+  padding: 14px 22px;
+  border-radius: 999px;
+  background: rgba(8, 8, 8, 0.78);
+  border: 1px solid rgba(255, 179, 71, 0.45);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.55);
+  font-size: clamp(30px, 4.2vw, 58px);
   font-weight: 600;
   line-height: 1.25;
   letter-spacing: -0.01em;
