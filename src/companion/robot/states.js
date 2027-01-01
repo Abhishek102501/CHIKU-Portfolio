@@ -139,6 +139,18 @@ export const STATES = {
     pose: { smile: 0.95, mouthW: 0.85, headX: -0.09, headZ: -0.09, bodyX: -0.05, browAsym: 0.7, lid: 0.2, lidLow: 0.25, ...arm('r', { Ab: 0.95, Tw: -1.35, El: 1.75, Curl: 0.7 }), ...arm('l', { Ab: 0.95, Tw: -1.35, El: 1.75, Curl: 0.7 }) },
     tick: (t, p) => { p.headX += 0.07 * pulse(t, 0.7, 1.1, 0.15); p.lift += 0.012 * ramp(t, 0, 0.5); },
   },
+  introWave: { // intro greeting: right arm high, big fast wave readable on a phone
+    for: 2.1, look: 'visitor',
+    pose: { smile: 1.1, open: 0.35, browY: 0.55, lidLow: 0.3, antPerk: 0.8 },
+    tick: (t, p) => {
+      wave(t, p, 2.0);
+      const w = pulse(t, 0.45, 1.75, 0.15); // extra swing on top of the standard wave
+      p.rEl += sin((t - 0.45) * 12) * 0.22 * w;
+      p.rRoll += sin((t - 0.45) * 12 - 0.8) * 0.2 * w;
+      p.rAb += 0.12 * w; // arm held well clear of the head/body silhouette
+      p.headZ += sin((t - 0.45) * 6) * 0.05 * w;
+    },
+  },
   welcoming: { // one arm sweeps open, a small bow
     for: 2, look: 'visitor',
     pose: { smile: 1.1, browY: 0.5, lidLow: 0.3, antPerk: 0.6, ...arm('l', { Ab: 0.45, Tw: 0.6, El: 1.5, Curl: 0.2 }) },

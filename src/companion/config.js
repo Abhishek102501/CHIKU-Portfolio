@@ -1,8 +1,8 @@
 // Everything you are likely to tweak lives here.
 export const companionConfig = {
   name: 'CHIKU',
-  opening: "Hey I'm chiku get in",
-  afterIntro: "Hey I'm chiku get in",
+  opening: "Yo, I'm CHIKU. Step inside.",
+  afterIntro: "Yo, I'm CHIKU. Step inside.",
 apiUrl: import.meta.env.VITE_API_URL || '/api',
   zIndex: 45, // above the page, below the mobile menu button (50) and loader (9999)
   size: { desktop: { width: 176, height: 220 }, mobile: { width: 108, height: 135 } },
